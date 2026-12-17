@@ -74,3 +74,116 @@ written when they happened.
   id to the mock chat model under test (6 lines). It is an app fix, not a
   migration change; logged in `MAPPING.md` (notes).
 - Suggested fix: none for Putnami.
+
+## F6: `putnami init` in an existing repository fails on its first sync
+- When: 23:26 UTC (turn ~95)
+- Category: error-message
+- What happened: `putnami init --extension typescript` at the root of the
+  Next.js repository wrote the workspace files, then failed:
+  `workspace-sync received no resolved project selection; refusing to rewrite package workspaces from an unknown membership (the task must run with activation: workspace-once)`,
+  and `Try: putnami projects sync` failed the same way. The message names an
+  internal task property; the actual state (no project yet: the root
+  `package.json` is not a project) is not said.
+- Cost: ~2 turns, 3 minutes.
+- Workaround: ignore it; `putnami projects create chatbot --template typescript-web --path apps/chatbot`
+  then worked, and the sync with it.
+- Suggested fix: when the workspace has no project, say so and name
+  `putnami projects create`; never surface `activation: workspace-once`.
+
+## F7: Route group layouts overwrite the root layout
+- When: 23:40 UTC (turn ~150)
+- Category: missing-feature
+- What happened: with `src/app/layout.tsx`, `src/app/(auth)/layout.tsx` and
+  `src/app/(chat)/layout.tsx`, every page rendered the `(chat)` layout without
+  the root one (`Error: \`Tooltip\` must be used within \`TooltipProvider\``,
+  the provider being in the root layout), `/login` included. The generated
+  `.react-application.gen.tsx` registers the three with
+  `.reactLayout('/', ...)`, and `ensureLayoutRoute('/')` returns one route
+  whose element each call overwrites: the last group wins. The docs
+  (`file-based-routing.md`, "Route Groups") list "Sharing layouts within a
+  group" as a use.
+- Cost: ~5 turns, 10 minutes.
+- Workaround: the group layouts became plain components
+  (`components/shells/auth-layout.tsx`, `chat-layout.tsx`); the root layout
+  picks one by path name.
+- Suggested fix: key layout routes by file path, not URL path, so that two
+  groups under one URL prefix keep their own layout; until then, fail the
+  build when two layouts map to one path.
+
+## F8: The build's type step ignores the project tsconfig
+- When: 23:32 UTC (turn ~120)
+- Category: tooling
+- What happened: `tsc --noEmit -p apps/chatbot` passed, `putnami build`
+  (`build~types`) failed. The step emits declarations in-process for an
+  `application` project (`--types` defaults to false, yet the step runs), so
+  TS2742 errors appeared ("The inferred type of 'createDocument' cannot be
+  named without a reference to '.bun/@ai-sdk+provider-utils@5.0.5+.../node_modules/@ai-sdk/provider-utils'"),
+  and it ignored the project's `"declaration": false` and `"lib": [... "dom.iterable"]`
+  (errors on `[...fileList]`). It also reports only the first error of a file,
+  so each fix revealed the next one: four build rounds for four spreads.
+- Cost: ~12 turns, 20 minutes.
+- Workaround: `@ai-sdk/provider-utils` became a direct dependency (so TS can
+  name the types), `Array.from()` in four places, `DOM.Iterable` added to the
+  root `tsconfig.json`, and `tsc --noEmit --lib esnext,dom` to list every
+  error at once.
+- Suggested fix: type-check an application with `--noEmit` and the project's
+  tsconfig as is; report every diagnostic; say which tsconfig the step reads.
+
+## F9: Dependency versions drift when the pnpm lockfile is dropped
+- When: 23:33 UTC (turn ~125)
+- Category: tooling
+- What happened: the workspace installs with Bun (`packageManager: bun`);
+  the `pnpm-lock.yaml` of the Next.js app is not read, so `^` ranges resolved
+  to newer versions (`@ai-sdk/provider` 4.0.43 next to the 4.0.2 that `ai`
+  7.0.15 pins), which broke type identity between the two copies.
+- Cost: ~3 turns, 6 minutes.
+- Workaround: a script pinned each direct dependency to the version the old
+  lockfile resolved (65 packages).
+- Suggested fix: `putnami init` in a repository with a `pnpm-lock.yaml`,
+  `package-lock.json` or `yarn.lock` could migrate it (`bun pm migrate`) or
+  pin the resolved versions, and say it did.
+
+## F10: The session cookie secret must be 64 hex characters
+- When: 23:39 UTC (turn ~140)
+- Category: convention
+- What happened: `session.cookieSecret: ${AUTH_SECRET}` failed at the first
+  cookie: `Invalid session cookieSecret for aes-256-gcm: expected a 64-character hex string (32 bytes), received 44 characters`.
+  The Next.js app's `AUTH_SECRET` is base64 (`openssl rand -base64 32`). The
+  message is clear and names the fix.
+- Cost: 1 turn, 2 minutes.
+- Workaround: `src/server/env.ts` derives `SESSION_COOKIE_SECRET` as the
+  SHA-256 hex of `AUTH_SECRET` when it is not set.
+- Suggested fix: accept any secret of enough entropy and derive the key (HKDF),
+  as Auth.js does.
+
+## F11: Client code has no `process`
+- When: 23:42 UTC (turn ~160)
+- Category: doc
+- What happened: the page did not hydrate:
+  `[putnami:hydration] uncaught {message: process is not defined ...}`. Client
+  modules read `process.env.NODE_ENV` and `process.env.PLAYWRIGHT`, which
+  Next.js inlines. The docs (`advanced-patterns.md`, "Environment Variables")
+  show `process.env` in `src/main.ts` only and do not say what the client
+  bundle does with it.
+- Cost: ~2 turns, 4 minutes.
+- Workaround: `src/lib/env.ts` exports `process.env` where `process` exists,
+  `{}` elsewhere; the three client-reachable modules read it.
+- Suggested fix: say in `styling.md`'s sibling for scripts (or the client
+  guide) how client code reads configuration, and define `process.env.NODE_ENV`
+  in the client bundle as other bundlers do.
+
+## F12: The page CSP cannot be turned off from `http()`
+- When: 23:45 UTC (turn ~170)
+- Category: missing-feature
+- What happened: the default CSP of pages blocked the app's inline theme
+  script (next-themes), Pyodide from jsDelivr, model logos from models.dev
+  and KaTeX's data: fonts. `http({ securityHeaders: { contentSecurityPolicy: false } })`
+  left the page header unchanged: the React plugin sets its own
+  nonce-based policy. `buildCspHeader()` exists but the docs do not say how to
+  hand a custom policy to the renderer.
+- Cost: ~4 turns, 8 minutes.
+- Workaround: the app middleware replaces the header of HTML responses with
+  a policy that allows those sources.
+- Suggested fix: a `react({ csp })` option taking `CspOptions` (extra sources,
+  merged with the nonce), and a note in `document-management.md` on scripts
+  that a third-party library injects inline.

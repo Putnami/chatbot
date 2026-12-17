@@ -1,0 +1,348 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-http-routes-v1.json",
+  "protocol": "putnami.http-routes.v1",
+  "routes": [
+    {
+      "match": "exact",
+      "path": "/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/web",
+        "sourceKind": "file-route",
+        "evidencePath": "src/app/(chat)/page.tsx"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/actions/delete-trailing-messages",
+      "methods": [
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/actions/delete-trailing-messages/post.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/actions/get-suggestions",
+      "methods": [
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/actions/get-suggestions/post.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/actions/login",
+      "methods": [
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/actions/login/post.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/actions/register",
+      "methods": [
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/actions/register/post.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/actions/update-chat-visibility",
+      "methods": [
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/actions/update-chat-visibility/post.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/auth/guest",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/auth/guest/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/auth/session",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/auth/session/get.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/auth/signout",
+      "methods": [
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/auth/signout/post.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/chat",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/chat/route.ts"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/api/chat/{id}/stream",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/chat/[id]/stream/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/document",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/document/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/files/upload",
+      "methods": [
+        "POST"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/files/upload/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/history",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/history/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/messages",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/messages/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/models",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/models/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/suggestions",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/suggestions/route.ts"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/api/vote",
+      "methods": [
+        "GET",
+        "HEAD",
+        "PATCH"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/vote/route.ts"
+      }
+    },
+    {
+      "match": "template",
+      "path": "/chat/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/web",
+        "sourceKind": "file-route",
+        "evidencePath": "src/app/(chat)/chat/[id]/page.tsx"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/login",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/web",
+        "sourceKind": "file-route",
+        "evidencePath": "src/app/(auth)/login/page.tsx"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/react-vendor/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/web",
+        "sourceKind": "static-mount",
+        "evidencePath": ".gen/public/react-vendor"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/react/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/web",
+        "sourceKind": "static-mount",
+        "evidencePath": ".gen/public/react"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/register",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/web",
+        "sourceKind": "file-route",
+        "evidencePath": "src/app/(auth)/register/page.tsx"
+      }
+    }
+  ]
+}
