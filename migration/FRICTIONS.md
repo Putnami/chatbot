@@ -45,3 +45,32 @@ written when they happened.
 - Suggested fix: say in the template's `AGENTS.md` which strict flags beyond
   `strict` the root tsconfig sets, so a migrated codebase can relax them in its
   own project `tsconfig.json`.
+
+## F4: The Next.js dev server hangs after being killed mid-run
+- When: 22:58 UTC (turn ~40)
+- Category: environment
+- What happened: after a Playwright run was stopped, `next dev --turbo`
+  restarted but hung forever on `○ Compiling /api/auth/guest ...`, with no
+  CPU used; every request timed out after 240 s. The cause was the Turbopack
+  file-system cache (`experimental.turbopackFileSystemCacheForDev`) left
+  inconsistent by the kill. Not a Putnami friction, but a cost of the
+  characterization phase.
+- Cost: ~6 turns, 15 minutes.
+- Workaround: `rm -rf .next` before restarting the dev server.
+- Suggested fix: none for Putnami; for the replay (phase C), start the
+  characterization run from a clean `.next`.
+
+## F5: The mock models answer an error for every model of the selector
+- When: 23:07 UTC (turn ~50)
+- Category: environment
+- What happened: under `PLAYWRIGHT=True`, `getLanguageModel(modelId)` asks
+  the mock provider for the gateway id (`moonshotai/kimi-k2.5`), which it does
+  not know (`chat-model` and `title-model` only): every chat stream was
+  `data-waiting-status`, then `{"type":"error","errorText":"Oops, an error occurred!"}`.
+  The existing E2E suite passes anyway, because it only checks that the
+  assistant message has some text, and the error is text.
+- Cost: ~2 turns, 5 minutes.
+- Workaround: before the oracle, `lib/ai/providers.ts` maps every chat model
+  id to the mock chat model under test (6 lines). It is an app fix, not a
+  migration change; logged in `MAPPING.md` (notes).
+- Suggested fix: none for Putnami.

@@ -39,6 +39,16 @@ const nextConfig: NextConfig = {
         hostname: "*.public.blob.vercel-storage.com",
         protocol: "https",
       },
+      // The local stand-in for Vercel Blob of the tests (tests/support/fake-blob-server.mjs)
+      ...(process.env.VERCEL_BLOB_API_URL
+        ? [
+            {
+              hostname: new URL(process.env.VERCEL_BLOB_API_URL).hostname,
+              port: new URL(process.env.VERCEL_BLOB_API_URL).port,
+              protocol: "http" as const,
+            },
+          ]
+        : []),
     ],
   },
   logging: {
