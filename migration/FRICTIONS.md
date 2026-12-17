@@ -187,3 +187,26 @@ written when they happened.
 - Suggested fix: a `react({ csp })` option taking `CspOptions` (extra sources,
   merged with the nonce), and a note in `document-management.md` on scripts
   that a third-party library injects inline.
+
+## F13: Duplicate package versions froze the streamed answer at its first word
+- When: 23:52 UTC (turn ~185)
+- Category: tooling
+- What happened: in the browser, the assistant message stopped at its first
+  word ("Hello!") although the full stream reached the browser and the full
+  text was saved (a reload showed it). The Bun install held two versions of
+  `streamdown` (2.3.0 for the app, 2.8.3 for the `@streamdown/*` plugins),
+  three of `ai`, two of `radix-ui` and some 280 other drifts against the pnpm
+  lockfile: `^` ranges of transitive dependencies resolved to the newest
+  versions, and the `.bun` store kept the versions of the first, unpinned
+  install. Pinning the direct dependencies (F9) was not enough.
+- Cost: ~12 turns, 25 minutes (the symptom pointed at the router and the
+  React tree first).
+- Workaround: root `package.json` `overrides` with every package the pnpm
+  lockfile resolved to a single version (709 entries, generated from
+  `pnpm-lock.yaml`), then `rm -rf node_modules apps/chatbot/node_modules bun.lock`
+  and `putnami install`. One version of each package remained, and the
+  stream rendered whole.
+- Suggested fix: the same as F9, at the level of the whole tree: when a
+  workspace adopts a repository with a lockfile of another package manager,
+  carry the resolved versions over (`bun pm migrate` does it for a layout that
+  does not move), or warn that every transitive version will be re-resolved.

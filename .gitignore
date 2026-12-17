@@ -32,3 +32,5 @@ tsconfig.tsbuildinfo
 
 # Local data of the file storage backend
 .data/
+# Assistant guidance file that Putnami regenerates
+/CLAUDE.md
