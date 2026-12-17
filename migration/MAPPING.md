@@ -65,3 +65,7 @@ commit, so that the oracle runs green on it locally:
   against `pnpm dev` and a local PostgreSQL 16 (`POSTGRES_URL` in `.env.local`).
   No Redis: the app runs without it (resumable streams and the IP rate limit
   are off), and no test needs it.
+- One fix after the first oracle commit, before any migration change: the
+  sidebar deletion test read `/api/history` right after the optimistic
+  "Chat deleted" toast, a race; it now polls. The oracle is the commit
+  "migration: oracle, fix a race in the sidebar deletion test".

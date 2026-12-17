@@ -178,10 +178,13 @@ test.describe("Chat in the browser", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(page.getByText("Chat deleted")).toBeVisible();
 
-    const history = await (await page.request.get("/api/history")).json();
-    expect(history.chats.map((c: { id: string }) => c.id)).not.toContain(
-      chatId
-    );
+    // The toast is optimistic: the deletion request may still be in flight.
+    await expect
+      .poll(async () => {
+        const history = await (await page.request.get("/api/history")).json();
+        return history.chats.map((c: { id: string }) => c.id);
+      })
+      .not.toContain(chatId);
   });
 
   test("attaches an image and sends it with the message", async ({ page }) => {
