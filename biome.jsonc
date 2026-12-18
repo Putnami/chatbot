@@ -1,10 +1,6 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": [
-    "ultracite/biome/core",
-    "ultracite/biome/next",
-    "ultracite/biome/react"
-  ],
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"],
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2
@@ -12,11 +8,16 @@
   "files": {
     "includes": [
       "**/*",
-      "!components/ai-elements",
-      "!components/elements",
-      "!components/ui",
-      "!lib/utils.ts",
-      "!hooks/use-mobile.ts"
+      "!apps/chatbot/src/components/ai-elements",
+      "!apps/chatbot/src/components/elements",
+      "!apps/chatbot/src/components/ui",
+      "!apps/chatbot/src/lib/utils.ts",
+      "!apps/chatbot/src/hooks/use-mobile.ts",
+      "!**/.putnami",
+      "!**/.gen",
+      "!**/schema/http-routes.json",
+      "!.agents",
+      "!.claude"
     ]
   },
   "linter": {

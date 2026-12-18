@@ -1,4 +1,13 @@
+packages:
+  - apps/chatbot
 allowBuilds:
+  bun: true
   bufferutil: false
   esbuild: false
   sharp: false
+catalog:
+  '@putnami/application': 0.7.2-20261218165805-ea16836d9
+  '@putnami/runtime': 0.7.2-20261218165805-ea16836d9
+  '@putnami/ui': 0.7.2-20261218165805-ea16836d9
+  '@putnami/web': 0.7.2-20261218165805-ea16836d9
+  '@putnami/storage': 0.7.2-20261218165805-ea16836d9
