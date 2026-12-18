@@ -1,0 +1,5 @@
+{
+  "name": "y1",
+  "dependencies": { "react": "^18.2.0", "left-pad": "npm:pad-left@^1.0.0" },
+  "devDependencies": { "typescript": "~5.4.0" }
+}
