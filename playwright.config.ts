@@ -38,6 +38,9 @@ export default defineConfig({
       testMatch: /e2e\/.*.test.ts/,
       use: {
         ...devices["Desktop Chrome"],
+        launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH
+          ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }
+          : {},
       },
     },
 
@@ -72,7 +75,7 @@ export default defineConfig({
     // },
   ],
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  reporter: process.env.CI ? "line" : "html",
   /* Retry on CI only */
   retries: 0,
   testDir: "./tests",
@@ -85,12 +88,14 @@ export default defineConfig({
     baseURL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "retain-on-failure",
+    trace: process.env.PLAYWRIGHT_TRACE === "off" ? "off" : "retain-on-failure",
   },
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: "pnpm dev",
+    // The oracle runs against whichever app ORACLE_SERVER_COMMAND starts
+    // (Next.js by default, the Putnami app after the migration).
+    command: process.env.ORACLE_SERVER_COMMAND ?? "pnpm dev",
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
     url: `${baseURL}/ping`,
