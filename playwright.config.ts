@@ -38,6 +38,12 @@ export default defineConfig({
       testMatch: /e2e\/.*.test.ts/,
       use: {
         ...devices["Desktop Chrome"],
+        // The sandbox ships one Chromium; point Playwright at it when set.
+        ...(process.env.PW_CHROMIUM_PATH
+          ? {
+              launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH },
+            }
+          : {}),
       },
     },
 
@@ -72,7 +78,7 @@ export default defineConfig({
     // },
   ],
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  reporter: process.env.CI ? "line" : "html",
   /* Retry on CI only */
   retries: 0,
   testDir: "./tests",
@@ -89,12 +95,26 @@ export default defineConfig({
   },
 
   /* Run your local dev server before starting the tests */
-  webServer: {
-    command: "pnpm dev",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
-    url: `${baseURL}/ping`,
-  },
+  webServer: [
+    {
+      // The app under test: the Next.js app by default, or any server command
+      // (the oracle runs unchanged against the migrated app).
+      command: process.env.E2E_SERVER_COMMAND ?? "pnpm dev",
+      env: {
+        // Next.js baseline only: @vercel/blob talks to the local fake below.
+        BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_fakestore_fakesecret",
+        VERCEL_BLOB_API_URL: "http://localhost:3999",
+      },
+      reuseExistingServer: !process.env.CI,
+      timeout: 120 * 1000,
+      url: `${baseURL}/ping`,
+    },
+    {
+      command: "node tests/support/fake-blob-server.mjs",
+      reuseExistingServer: true,
+      url: "http://localhost:3999/ping",
+    },
+  ],
   /* Limit workers to prevent browser crashes */
   workers: process.env.CI ? 2 : 2,
 });
