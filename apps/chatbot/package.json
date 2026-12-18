@@ -13,7 +13,8 @@
     "db:generate": "drizzle-kit generate",
     "db:studio": "drizzle-kit studio",
     "db:push": "drizzle-kit push",
-    "db:check": "drizzle-kit check"
+    "db:check": "drizzle-kit check",
+    "db:migrate": "bun src/lib/db/migrate.ts"
   },
   "dependencies": {
     "@ai-sdk/otel": "^1.0.15",
