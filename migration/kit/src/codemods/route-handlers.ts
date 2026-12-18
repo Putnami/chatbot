@@ -24,7 +24,7 @@ export function routeHandlers(ctx: CodemodContext) {
 }
 
 function isRouteFile(ctx: CodemodContext, path: string): boolean {
-  if (ctx.state) return path.startsWith(`${ctx.apiDir}/`);
+  if (ctx.state) return path.startsWith(`${ctx.apiDir}/`) || path.startsWith(`${ctx.state.srcDir}/routes/`);
   const appDir = ctx.appDir();
   return Boolean(appDir && path.startsWith(`${appDir}/`));
 }

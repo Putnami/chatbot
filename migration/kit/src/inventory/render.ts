@@ -20,7 +20,7 @@ export function renderMarkdown(plan: Plan, title = "Migration plan"): string {
   p(`| Path aliases | ${plan.app.aliases.map((a) => `${code(`${a.prefix}*`)} → ${code(`${a.target || "."}/*`)}`).join(", ") || "none"} |`);
   p(`| Package manager | ${plan.app.packageManager ?? "unknown"} (${plan.app.lockfile ? code(plan.app.lockfile) : "no lockfile"}) |`);
   p(
-    `| Route handler mount | ${plan.app.routeHandlerPrefix === null ? "no route handlers" : plan.app.routeHandlerPrefix ? "all under `/api`: `src/api/` with `api({ prefix: \"/api\" })`" : "not all under `/api`: `src/api/` mirrors the full URL path, `api()` without prefix"} |`,
+    `| Route handler mount | ${plan.app.routeHandlerPrefix === null ? "no route handlers" : plan.app.routeHandlerPrefix ? "all under `/api`: `src/api/` with `api({ prefix: \"/api\" })`" : "some outside `/api`: those go to `src/routes/`, a second `api({ scanFolder: \"routes\" })`"} |`,
   );
   p();
 

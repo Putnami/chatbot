@@ -1,0 +1,39 @@
+import-paths (M2): 1 file(s) changed
+  - 1 import specifier(s) rewritten
+cwd-paths (M2): 4 file(s) changed
+  - 7 path string(s) rebased on the project directory
+react-types (M2): 1 file(s) changed
+  - 1 useRef<T>() call(s) given an initial value; RefObject<T | null> mismatches stay for tsc to list (cast them)
+route-handlers (M3, M4, X5): 11 file(s) changed
+  - apps/chatbot/src/api/auth/[...nextauth]/route.ts: GET is re-exported from another module: wrap it there or write `export const GET = fetchHandler(...)`
+  - apps/chatbot/src/api/auth/[...nextauth]/route.ts: POST is re-exported from another module: wrap it there or write `export const POST = fetchHandler(...)`
+  - apps/chatbot/src/api/chat/route.ts: dropped route segment config `maxDuration`
+  - 15 handler(s) wrapped in fetchHandler
+pages (M11, X1, X2): 4 file(s) changed
+  - 4 file(s) wrapped
+next-imports (M12, M13, M15): 20 file(s) changed
+  - apps/chatbot/src/app/(chat)/layout.tsx: next/script: load the script in a useEffect (strategy lazyOnload/afterInteractive) or a <script> in the layout (M15)
+  - @vercel/functions: 2 file(s)
+  - next/link: 6 file(s)
+  - next/navigation: 8 file(s)
+  - next/form: 2 file(s)
+  - next/image: 1 file(s)
+auth-imports (M5, M6): 34 file(s) changed
+  - apps/chatbot/src/api/auth/guest/route.ts: imports signIn of the NextAuth module: port by hand (signIn → signInAs / authorizeCredentials; handlers → the auth routes)
+  - apps/chatbot/src/app/(auth)/actions.ts: imports signIn of the NextAuth module: port by hand (signIn → signInAs / authorizeCredentials; handlers → the auth routes)
+  - apps/chatbot/src/lib/ai/entitlements.ts: types UserType of the NextAuth module: add them to lib/auth/types.ts
+  - 27 import(s) rewritten; NextAuth module(s): apps/chatbot/src/app/(auth)/auth.ts (delete once ported)
+server-actions (M8): 14 file(s) changed
+  - apps/chatbot/src/app/(auth)/actions.ts: 2 action(s) → apps/chatbot/src/server/auth-actions.ts, endpoints under apps/chatbot/src/api/actions/, client stub kept at apps/chatbot/src/app/(auth)/actions.ts
+  - apps/chatbot/src/app/(chat)/actions.ts: 3 action(s) → apps/chatbot/src/server/chat-actions.ts, endpoints under apps/chatbot/src/api/actions/, client stub kept at apps/chatbot/src/app/(chat)/actions.ts
+  - apps/chatbot/src/artifacts/actions.ts: 1 action(s) → apps/chatbot/src/server/artifacts-actions.ts, endpoints under apps/chatbot/src/api/actions/, client stub kept at apps/chatbot/src/artifacts/actions.ts
+client-env (M14): 19 file(s) changed
+  - 7 client read(s) of process.env → env (undefined in the browser unless published in window.__PUBLIC_ENV__)
+  - 32 use(s) of the base path NEXT_PUBLIC_BASE_PATH removed
+fetch-cache (M16): 2 file(s) changed
+  - 3 fetch call(s) rewritten
+server-only (M15): 2 file(s) changed
+  - 2 import(s) removed
+prune-deps (M15, M19): 1 file(s) changed
+  - removed @vercel/analytics, @vercel/functions, server-only
+  - still imported, kept: @vercel/blob, @vercel/otel, botid, next, next-auth (finish the guided steps, then run prune-deps again)

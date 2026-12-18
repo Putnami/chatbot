@@ -10,7 +10,8 @@ go to a loader beside it.
 1. **The page only reads `params` or `searchParams`** to pick what to show:
    drop the props, read them with `useParams()` / `useSearchParams()` of the
    compat navigation module (or of `@putnami/web`). Wrap with
-   `page().render()`.
+   `page().render()`. The codemod `pages` does it when the page's only
+   awaits are `await params` / `await searchParams`.
 2. **The page awaits data** (database, fetch, the session): move the reads
    to `loader.ts` in the same folder:
 

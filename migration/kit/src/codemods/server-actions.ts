@@ -35,7 +35,7 @@ export function serverActions(ctx: CodemodContext) {
   const client = graph.clientModules();
   const usedNames = new Map<string, string>();
   const srcPrefix = ctx.srcDir ? `${ctx.srcDir}/` : "";
-  const apiRoot = ctx.apiPrefix ? ctx.apiDir : `${ctx.apiDir}/api`;
+  const apiRoot = ctx.apiDir;
   const fileSet = new Set(ctx.repo.files());
   const aliases = ctx.repo.aliases();
 

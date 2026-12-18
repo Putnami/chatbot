@@ -40,6 +40,8 @@ export function authImports(ctx: CodemodContext) {
           touched = true;
           continue;
         }
+        const appTypes = imp.named.filter((n) => n.typeOnly && !SERVER_NAMES.has(n.name));
+        if (appTypes.length) ctx.note(`${path}: types ${appTypes.map((n) => n.name).join(", ")} of the NextAuth module: add them to lib/auth/types.ts and import them from there`);
         const others = imp.named.filter((n) => !SERVER_NAMES.has(n.name) && !n.typeOnly && !imp.typeOnly);
         if (others.length) ctx.note(`${path}: imports ${others.map((n) => n.name).join(", ")} of the NextAuth module: port by hand (signIn → signInAs / authorizeCredentials; handlers → the auth routes)`);
         rewritten++;
@@ -63,7 +65,7 @@ export function authImports(ctx: CodemodContext) {
     ctx.ensureTemplate("auth/server.ts", "lib/auth/server.ts");
     ctx.ensureTemplate("auth/client.tsx", "lib/auth/client.tsx");
     ctx.ensureTemplate("auth/session-secret.ts", "server/session-secret.ts");
-    const apiRoot = ctx.apiPrefix ? ctx.apiDir : `${ctx.apiDir}/api`;
+    const apiRoot = ctx.apiDir;
     ctx.ensureTemplateAt("auth/session-endpoint.ts", `${apiRoot}/auth/session/get.ts`);
     ctx.ensureTemplateAt("auth/signout-endpoint.ts", `${apiRoot}/auth/signout/post.ts`);
     const confPath = ctx.state ? `${ctx.state.projectDir}/conf/.env.yaml` : "conf/.env.yaml";

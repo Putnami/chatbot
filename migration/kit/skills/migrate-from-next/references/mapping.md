@@ -29,7 +29,7 @@ or the layout does it), **guided** (a rule below, applied by you),
 | M19 | Package manager and lockfile | mechanical | `freeze-deps` |
 | M20 | Lint and TypeScript config | mechanical | `layout`, [tooling.md](tooling.md) |
 | X1 | `error.tsx`, `not-found.tsx` | mechanical | codemod `pages` |
-| X2 | Async pages, pages reading `params`/`searchParams` | guided | [pages.md](pages.md) |
+| X2 | Async pages, pages reading `params`/`searchParams` | guided (mechanical when only the props are awaited) | codemod `pages`, [pages.md](pages.md) |
 | X3 | `next/headers` | guided | [pages.md](pages.md) |
 | X4 | Nested layouts outside groups | guided | [layouts.md](layouts.md) |
 | X5 | Route segment config (`maxDuration`, `dynamic`...) | mechanical | codemod `route-handlers` |
@@ -139,8 +139,10 @@ See [layouts.md](layouts.md).
 - Rule: `export default function Page() {...}` →
   `export default page().render(function Page() {...});`; `error.tsx` →
   `error().render(...)`, `not-found.tsx` → `notFound().render(...)`.
-- The codemod leaves async pages, pages with props and error pages reading
-  `{ error, reset }`: see [pages.md](pages.md).
+- A page async only to await `params`/`searchParams` reads them with
+  `useParams()`/`useSearchParams()` instead. The codemod leaves other async
+  pages, other props and error pages reading `{ error, reset }`: see
+  [pages.md](pages.md).
 
 ## M12: next/navigation
 

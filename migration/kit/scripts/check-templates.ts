@@ -28,7 +28,7 @@ const files: Record<string, string> = {
   "src/lib/actions/server-action.ts": renderTemplate("actions/server-action.ts", {}),
   "src/server/migrations.ts": renderTemplate("server/migrations.ts", { migrationsFolder: "src/lib/db/migrations", databaseUrlEnv: "DATABASE_URL" }),
   "src/server/session-gate.ts": renderTemplate("server/session-gate.ts", { source: "middleware.ts", matcherJson: '["/api/:path*"]', matchers: "  /^\\/api(?:\\/[^\\/]+)*\\/?$/,", body: "  // {}" }),
-  "src/main.ts": renderTemplate("workspace/main.ts", { apiUse: '.use(api({ prefix: "/api" }))' }),
+  "src/main.ts": renderTemplate("workspace/main.ts", { apiUse: '.use(api({ prefix: "/api" }))\n    .use(api({ scanFolder: "routes" }))' }),
   "src/serve.ts": renderTemplate("workspace/serve.ts", {}),
   // a route handler and a server action endpoint, as the codemods write them
   "src/api/items/[id]/route.ts": 'import { fetchHandler } from "@/lib/http/fetch-handler";\n\nexport const DELETE = fetchHandler(async (_request: Request, { params }: { params: Promise<{ id: string }> }) => {\n  const { id } = await params;\n  return new Response(null, { status: 204, headers: { "x-deleted": id } });\n});\n',

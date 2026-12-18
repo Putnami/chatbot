@@ -1817,6 +1817,18 @@
       ]
     },
     {
+      "entry": "M7",
+      "construct": "middleware outside the app's root (a build step copies it in?)",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "docker/proxy.ts",
+          "lines": 105,
+          "detail": "exports config.matcher and a middleware function"
+        }
+      ]
+    },
+    {
       "entry": "M9",
       "construct": "async server layout (data → layout.loader.ts)",
       "kind": "guided",
@@ -2987,6 +2999,113 @@
     },
     {
       "entry": "M14",
+      "construct": "client base path read (drop with codemod client-env --drop-base-path NAME)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 65,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 128,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 134,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 145,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/TestConsolePage.tsx",
+          "line": 116,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/TestConsolePage.tsx",
+          "line": 123,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/ShareEditForm.tsx",
+          "line": 45,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
+          "line": 57,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteTrackingCode.tsx",
+          "line": 27,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/logout/LogoutPage.tsx",
+          "line": 22,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/common/TypeIcon.tsx",
+          "line": 18,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/common/TypeIcon.tsx",
+          "line": 28,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/queries/useTwoFactorVerifyMutation.ts",
+          "line": 12,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/useCountryNames.ts",
+          "line": 13,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/useLanguageNames.ts",
+          "line": 13,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/useLocale.ts",
+          "line": 37,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/metrics/WorldMap.tsx",
+          "line": 83,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/share/SharedSharesTable.tsx",
+          "line": 41,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/share/SimpleShareEditForm.tsx",
+          "line": 36,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/lib/api-url.ts",
+          "line": 38,
+          "detail": "basePath"
+        }
+      ]
+    },
+    {
+      "entry": "M14",
       "construct": "client process.env inlined by Next.js (NEXT_PUBLIC_* or next.config env): needs a value in the browser",
       "kind": "guided",
       "items": [
@@ -3002,16 +3121,6 @@
         },
         {
           "file": "src/app/(main)/App.tsx",
-          "line": 65,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/app/(main)/App.tsx",
-          "line": 128,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/app/(main)/App.tsx",
           "line": 130,
           "detail": "selfTrack"
         },
@@ -3019,11 +3128,6 @@
           "file": "src/app/(main)/App.tsx",
           "line": 133,
           "detail": "selfTrack"
-        },
-        {
-          "file": "src/app/(main)/App.tsx",
-          "line": 134,
-          "detail": "basePath"
         },
         {
           "file": "src/app/(main)/App.tsx",
@@ -3036,11 +3140,6 @@
           "detail": "selfRecord"
         },
         {
-          "file": "src/app/(main)/App.tsx",
-          "line": 145,
-          "detail": "basePath"
-        },
-        {
           "file": "src/app/(main)/UpdateNotice.tsx",
           "line": 21,
           "detail": "cloudMode"
@@ -3049,16 +3148,6 @@
           "file": "src/app/(main)/admin/AdminLayout.tsx",
           "line": 9,
           "detail": "cloudMode"
-        },
-        {
-          "file": "src/app/(main)/console/[websiteId]/TestConsolePage.tsx",
-          "line": 116,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/app/(main)/console/[websiteId]/TestConsolePage.tsx",
-          "line": 123,
-          "detail": "basePath"
         },
         {
           "file": "src/app/(main)/links/LinksUpgradePlaceholder.tsx",
@@ -3111,19 +3200,9 @@
           "detail": "cloudUrl"
         },
         {
-          "file": "src/app/(main)/websites/[websiteId]/settings/ShareEditForm.tsx",
-          "line": 45,
-          "detail": "basePath"
-        },
-        {
           "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
           "line": 56,
           "detail": "cloudUrl"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
-          "line": 57,
-          "detail": "basePath"
         },
         {
           "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
@@ -3136,16 +3215,6 @@
           "detail": "cloudUrl"
         },
         {
-          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteTrackingCode.tsx",
-          "line": 27,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/app/logout/LogoutPage.tsx",
-          "line": 22,
-          "detail": "basePath"
-        },
-        {
           "file": "src/app/page.tsx",
           "line": 15,
           "detail": "cloudMode"
@@ -3154,16 +3223,6 @@
           "file": "src/components/common/Link.tsx",
           "line": 5,
           "detail": "cloudMode"
-        },
-        {
-          "file": "src/components/common/TypeIcon.tsx",
-          "line": 18,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/components/common/TypeIcon.tsx",
-          "line": 28,
-          "detail": "basePath"
         },
         {
           "file": "src/components/hooks/queries/useAdsConnectionsQuery.ts",
@@ -3179,26 +3238,6 @@
           "file": "src/components/hooks/queries/useSearchConsoleQuery.ts",
           "line": 29,
           "detail": "cloudUrl"
-        },
-        {
-          "file": "src/components/hooks/queries/useTwoFactorVerifyMutation.ts",
-          "line": 12,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/components/hooks/useCountryNames.ts",
-          "line": 13,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/components/hooks/useLanguageNames.ts",
-          "line": 13,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/components/hooks/useLocale.ts",
-          "line": 37,
-          "detail": "basePath"
         },
         {
           "file": "src/components/input/ProfileButton.tsx",
@@ -3221,39 +3260,19 @@
           "detail": "cloudUrl"
         },
         {
-          "file": "src/components/metrics/WorldMap.tsx",
-          "line": 83,
-          "detail": "basePath"
-        },
-        {
           "file": "src/components/share/SharedSharesTable.tsx",
-          "line": 36,
-          "detail": "cloudUrl"
-        },
-        {
-          "file": "src/components/share/SharedSharesTable.tsx",
-          "line": 41,
-          "detail": "basePath"
-        },
-        {
-          "file": "src/components/share/SimpleShareEditForm.tsx",
           "line": 36,
           "detail": "cloudUrl"
         },
         {
           "file": "src/components/share/SimpleShareEditForm.tsx",
           "line": 36,
-          "detail": "basePath"
+          "detail": "cloudUrl"
         },
         {
           "file": "src/lib/api-url.ts",
           "line": 38,
           "detail": "apiUrl"
-        },
-        {
-          "file": "src/lib/api-url.ts",
-          "line": 38,
-          "detail": "basePath"
         },
         {
           "file": "src/lib/constants.ts",
@@ -3381,6 +3400,61 @@
       ]
     },
     {
+      "entry": "M17",
+      "construct": "build steps besides next build",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "package.json",
+          "detail": "scripts.check:env: node scripts/check-env.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.generate:db:client: prisma generate"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:prisma:client: node scripts/build-prisma-client.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.check:db: node scripts/check-db.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.check:tracker: tsc -p tsconfig.tracker.json --noEmit"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:tracker:script: rollup -c rollup.tracker.config.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:tracker:types: tsc -p tsconfig.tracker.types.json && biome format --write src/tracker/index.d.ts src/tracker/errors.d.ts src/tracker/error-utils.d.ts"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:recorder: rollup -c rollup.recorder.config.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:geo: node scripts/build-geo.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.openapi:generate: tsx scripts/generate-openapi.ts"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.generate:api:client: tsx scripts/generate-api-client.ts"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:packages: pnpm --filter \"./packages/**\" -r build"
+        }
+      ]
+    },
+    {
       "entry": "M18",
       "construct": "layout streaming a shell behind Suspense",
       "kind": "guided",
@@ -3431,6 +3505,17 @@
       ]
     },
     {
+      "entry": "M20",
+      "construct": "unit test runner",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "vitest.config.ts",
+          "detail": "`putnami test` runs bun test: most vitest/jest APIs work; port mocks and the config's setup files"
+        }
+      ]
+    },
+    {
       "entry": "X1",
       "construct": "error file",
       "kind": "mechanical",
@@ -3467,40 +3552,136 @@
     },
     {
       "entry": "X2",
+      "construct": "page async only to read params/searchParams (codemod pages: hooks)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/admin/teams/[teamId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/admin/users/[userId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/[websiteId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/design/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/edit/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/dashboard/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/[teamId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/[websiteId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/attribution/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/breakdown/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/funnels/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/goals/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/journeys/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/performance/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/retention/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/utm/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)replays/[sessionId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/cohorts/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/compare/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/[issueId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/events/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/realtime/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/[replayId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/segments/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/page.tsx"
+        },
+        {
+          "file": "src/app/login/page.tsx"
+        },
+        {
+          "file": "src/app/login/two-factor/page.tsx"
+        }
+      ]
+    },
+    {
+      "entry": "X2",
       "construct": "page with server data",
       "kind": "guided",
       "items": [
         {
-          "file": "src/app/(main)/admin/teams/[teamId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/admin/users/[userId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/admin/websites/[websiteId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/boards/[boardId]/design/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/boards/[boardId]/edit/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/boards/[boardId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
           "file": "src/app/(main)/console/[websiteId]/page.tsx",
           "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/dashboard/page.tsx",
-          "detail": "async server component"
         },
         {
           "file": "src/app/(main)/links/[linkId]/edit/page.tsx",
@@ -3517,134 +3698,6 @@
         {
           "file": "src/app/(main)/pixels/[pixelId]/page.tsx",
           "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/settings/teams/[teamId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/settings/websites/[websiteId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/settings/websites/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/attribution/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/breakdown/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/funnels/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/goals/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/journeys/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/performance/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/retention/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/(reports)/utm/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)replays/[sessionId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/cohorts/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/compare/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/errors/[issueId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/errors/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/events/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/realtime/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/replays/[replayId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/replays/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/segments/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/sessions/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/(main)/websites/[websiteId]/settings/page.tsx",
-          "detail": "async server component, reads props (params/searchParams)"
-        },
-        {
-          "file": "src/app/login/page.tsx",
-          "detail": "async server component"
-        },
-        {
-          "file": "src/app/login/two-factor/page.tsx",
-          "detail": "async server component"
         }
       ]
     },
@@ -3710,6 +3763,23 @@
         {
           "file": "src/app/mcp/route.ts",
           "line": 10,
+          "detail": "dynamic"
+        }
+      ]
+    },
+    {
+      "entry": "X5",
+      "construct": "route segment config in pages and layouts",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/login/page.tsx",
+          "line": 4,
+          "detail": "dynamic"
+        },
+        {
+          "file": "src/app/logout/page.tsx",
+          "line": 4,
           "detail": "dynamic"
         }
       ]
@@ -3978,12 +4048,12 @@
   "estimate": {
     "basis": "Estimate, at phase A's manual rates (MAPPING.md costs: a fixed cost per entry met, plus a cost per file or occurrence); unknown constructs at a flat 15 minutes each. The codemods should cut the mechanical share; phase C measures by how much.",
     "byKind": {
-      "mechanical": 195,
-      "guided": 269,
+      "mechanical": 196,
+      "guided": 201,
       "rewrite": 0
     },
     "unknownMinutes": 300,
-    "totalMinutes": 764,
+    "totalMinutes": 696,
     "byEntry": [
       {
         "entry": "M2",
@@ -3996,6 +4066,10 @@
       {
         "entry": "M4",
         "minutes": 2
+      },
+      {
+        "entry": "M7",
+        "minutes": 5
       },
       {
         "entry": "M9",
@@ -4026,6 +4100,10 @@
         "minutes": 15
       },
       {
+        "entry": "M17",
+        "minutes": 24
+      },
+      {
         "entry": "M18",
         "minutes": 25
       },
@@ -4043,7 +4121,7 @@
       },
       {
         "entry": "X2",
-        "minutes": 135
+        "minutes": 37.5
       },
       {
         "entry": "X3",
@@ -4055,7 +4133,7 @@
       },
       {
         "entry": "X5",
-        "minutes": 0.4
+        "minutes": 0.6
       },
       {
         "entry": "X7",

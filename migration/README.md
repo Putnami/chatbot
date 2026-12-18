@@ -13,4 +13,5 @@ replay the migration with them and measure the gain.
 | C | Replay of A with the tooling, from the same start | The same oracle green, at a lower cost |
 
 The brief of phase A is [`BRIEF.md`](BRIEF.md), the brief of phase B
-[`BRIEF-B.md`](BRIEF-B.md).
+[`BRIEF-B.md`](BRIEF-B.md). Phase B's kit and its report are in
+[`kit/`](kit/README.md).

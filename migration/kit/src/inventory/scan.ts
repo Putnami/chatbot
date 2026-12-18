@@ -15,6 +15,7 @@ import {
 import { ModuleGraph } from "../core/graph";
 import { parseJsonc, Repo } from "../core/repo";
 import { type AppFile, classifyAppFile, HTTP_METHODS, SEGMENT_CONFIG } from "../core/routes";
+import { propsOnlyAwaited } from "../codemods/pages";
 import { CATALOG, type Kind, UNKNOWN_MINUTES_PER_ITEM } from "./catalog";
 
 export type Item = { file: string; lines?: number; line?: number; detail?: string };
@@ -239,11 +240,14 @@ export function inventory(root: string): Plan {
       }
       case "page": {
         add("M11", "pages", { file: af.path, lines: lines(af.path), detail: af.url });
+        segmentConfig(sf, af.path, add);
         if (sf) {
           const def = defaultExportFunction(sf);
           const isAsync = def ? hasModifier(def, ts.SyntaxKind.AsyncKeyword) : false;
           const readsProps = def ? def.parameters.length > 0 : false;
-          if (isAsync || readsProps) {
+          if ((isAsync || readsProps) && def && ts.isFunctionDeclaration(def) && propsOnlyAwaited(sf, def)) {
+            add("X2", "page async only to read params/searchParams (codemod pages: hooks)", { file: af.path }, "mechanical");
+          } else if (isAsync || readsProps) {
             add("X2", "page with server data", { file: af.path, detail: [isAsync && "async server component", readsProps && "reads props (params/searchParams)"].filter(Boolean).join(", ") });
           }
           metadataExports(sf, af.path, add);
@@ -258,6 +262,7 @@ export function inventory(root: string): Plan {
       }
       case "layout": {
         const isRoot = af.segments.length === 0;
+        segmentConfig(sf, af.path, add);
         if (isRoot) {
           add("M9", "root layout", { file: af.path, lines: lines(af.path) });
         } else if (af.groups.length && af.segments.every((s) => /^\(.+\)$/.test(s))) {
@@ -447,7 +452,7 @@ export function inventory(root: string): Plan {
       for (const read of processEnvReads(sf)) {
         let construct: string;
         let kind: Kind | undefined;
-        if (/BASE_?PATH/.test(read.name)) construct = "client base path read (drop with codemod client-env --drop-base-path NAME)";
+        if (/base_?path/i.test(read.name)) construct = "client base path read (drop with codemod client-env --drop-base-path NAME)";
         else if (read.name === "NODE_ENV") construct = "client process.env.NODE_ENV (inlined by Next.js; undefined in the Putnami client, F11)";
         else if (read.name.startsWith("NEXT_PUBLIC_") || inlinedEnv.has(read.name)) {
           construct = "client process.env inlined by Next.js (NEXT_PUBLIC_* or next.config env): needs a value in the browser";
@@ -486,6 +491,17 @@ export function inventory(root: string): Plan {
         }
         add("M7", "middleware", { file, lines: lines(file), detail: `matcher: ${matcher === undefined ? "none (every request)" : JSON.stringify(matcher)}` });
       }
+    }
+  }
+
+  // a middleware outside the conventional place (copied in by a build step)
+  for (const mod of graph.modules.values()) {
+    if (/^(src\/)?(middleware|proxy)\.(t|j)sx?$/.test(mod.path) && (!srcRoot || mod.path.startsWith(`${srcRoot}/`) || !mod.path.includes("/"))) continue;
+    const exps = exportsOf(mod.sf).map((e) => e.name);
+    const hasConfig = exps.includes("config") && /matcher/.test(repo.read(mod.path));
+    const hasFn = exps.some((n) => n === "middleware" || n === "proxy") || (exps.includes("default") && /NextResponse|NextRequest/.test(repo.read(mod.path)));
+    if (hasConfig && hasFn) {
+      add("M7", "middleware outside the app's root (a build step copies it in?)", { file: mod.path, lines: lines(mod.path), detail: "exports config.matcher and a middleware function" });
     }
   }
 
@@ -549,6 +565,23 @@ export function inventory(root: string): Plan {
       add("M17", "build-time migrations", { file: "package.json", detail: `scripts.${name}: ${cmd}` });
     }
   }
+  // build steps besides `next build` (generated clients, bundled scripts, data files)
+  const buildChain = new Set<string>();
+  const follow = (name: string, depth = 0) => {
+    const cmd = scripts[name];
+    if (!cmd || depth > 4 || buildChain.has(name)) return;
+    buildChain.add(name);
+    for (const m of cmd.matchAll(/(?:npm-run-all|run-s|run-p)\s+([^&|;]+)/g)) for (const n of (m[1] as string).split(/\s+/)) if (n && !n.startsWith("-")) follow(n, depth + 1);
+    for (const m of cmd.matchAll(/(?:pnpm|npm|yarn|bun)\s+(?:run\s+)?([\w:.-]+)/g)) follow(m[1] as string, depth + 1);
+  };
+  follow("build");
+  follow("prebuild");
+  for (const name of buildChain) {
+    const cmd = scripts[name] as string;
+    if (/^(npm-run-all|run-s|run-p)\b/.test(cmd) || /\bnext build\b/.test(cmd) || /^(pnpm|npm|yarn|bun) (run )?[\w:.-]+$/.test(cmd)) continue;
+    if (/migrat|drizzle-kit|prisma (migrate|db push)/.test(cmd)) continue;
+    add("M17", "build steps besides next build", { file: "package.json", detail: `scripts.${name}: ${cmd}` }, "guided");
+  }
 
   // ---------- M19: package manager ----------
   const lockfiles = ["pnpm-lock.yaml", "package-lock.json", "yarn.lock", "bun.lock", "bun.lockb", "npm-shrinkwrap.json"].filter((f) => repo.exists(f));
@@ -568,6 +601,10 @@ export function inventory(root: string): Plan {
     const tsconfig = parseJsonc(repo.read("tsconfig.json")) as { compilerOptions?: Record<string, unknown> };
     const co = tsconfig.compilerOptions ?? {};
     add("M20", "tsconfig", { file: "tsconfig.json", detail: `paths: ${JSON.stringify(co.paths ?? {})}; strict: ${co.strict ?? false}; the workspace adds noPropertyAccessFromIndexSignature and noImplicitReturns (F3)` });
+  }
+
+  for (const f of ["vitest.config.ts", "vitest.config.mts", "vitest.config.js", "jest.config.js", "jest.config.ts", "jest.config.cjs"]) {
+    if (repo.exists(f)) add("M20", "unit test runner", { file: f, detail: "`putnami test` runs bun test: most vitest/jest APIs work; port mocks and the config's setup files" }, "guided");
   }
 
   // ---------- X7: styling ----------
@@ -663,6 +700,13 @@ function defaultExportFunction(sf: ts.SourceFile): ts.FunctionLikeDeclaration | 
   return undefined;
 }
 
+function segmentConfig(sf: ts.SourceFile | undefined, path: string, add: (entry: string, construct: string, item: Item, kind?: Kind) => void) {
+  if (!sf) return;
+  for (const exp of exportsOf(sf)) {
+    if (SEGMENT_CONFIG.includes(exp.name)) add("X5", "route segment config in pages and layouts", { file: path, line: exp.line, detail: exp.name }, "guided");
+  }
+}
+
 function metadataExports(sf: ts.SourceFile, path: string, add: (entry: string, construct: string, item: Item, kind?: Kind) => void) {
   for (const exp of exportsOf(sf)) {
     if (["metadata", "generateMetadata", "viewport", "generateViewport"].includes(exp.name)) {
@@ -753,7 +797,7 @@ function estimate(findings: Finding[], unknownCount: number): Plan["estimate"] {
     }
     // count items once per file for the main constructs, per occurrence for the others
     if (!/route handler method|server action modules|next\/server NextRequest/.test(f.construct)) {
-      minutes += entry.perItemMinutes * f.items.length;
+      minutes += (f.kind === "mechanical" && entry.kind !== "mechanical" ? 0.5 : entry.perItemMinutes) * f.items.length;
     }
     byEntry.set(f.entry, minutes);
   }

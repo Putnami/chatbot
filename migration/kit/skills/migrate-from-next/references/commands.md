@@ -55,7 +55,7 @@ modules it needs (from `templates/`) when they are missing:
 | `cwd-paths` | M2 | rebases cwd-relative path strings and CSS paths of moved files |
 | `react-types` | M2 | `useRef<T>()` → `useRef<T>(undefined)` |
 | `route-handlers` | M3, M4, X5 | `fetchHandler`, `Response`, 307 redirects, segment config dropped |
-| `pages` | M11, X1 | `page()`, `error()`, `notFound()` `.render()` |
+| `pages` | M11, X1, X2 | `page()`, `error()`, `notFound()` `.render()`; `await params` → `useParams()` |
 | `next-imports` | M12, M13, M15 | compat navigation, link, image; `<form>`; `@vercel/functions` |
 | `auth-imports` | M5, M6 | NextAuth module importers, `next-auth/react`, types; auth modules |
 | `server-actions` | M8 | server module, endpoints, typed client stubs |

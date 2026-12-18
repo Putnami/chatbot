@@ -115,8 +115,16 @@ export const POST = fetchHandler(async (request: Request) => {
     expect(read(`${S}/app/(shop)/page.tsx`)).toContain("export default page().render(function Page() {");
     expect(read(`${S}/app/(shop)/page.tsx`)).toMatch(/^import \{ page \} from "@putnami\/web";/);
     expect(read(`${S}/app/(shop)/products/page.tsx`)).toContain("export default page().render(ProductsPage);");
-    expect(read(`${S}/app/(shop)/products/[slug]/page.tsx`)).toStartWith("export default async function");
-    expect(run.text).toContain("async server component");
+    expect(read(`${S}/app/(shop)/products/[slug]/page.tsx`)).toBe(`import { page } from "@putnami/web";
+import { useParams } from "@/lib/compat/navigation";
+
+export default page().render(function ProductPage() {
+  const { slug } = useParams<{ slug: string }>();
+  return <h1>{slug}</h1>;
+});
+`);
+    expect(read(`${S}/app/(shop)/orders/page.tsx`)).toStartWith("export default async function");
+    expect(run.text).toContain("orders/page.tsx: async server component");
     expect(read(`${S}/app/error.tsx`)).not.toContain("error().render");
   });
 
@@ -192,6 +200,23 @@ export const POST = fetchHandler(async (request: Request) => {
     expect(read(`${S}/main.ts`)).toContain(".use(http().use(sessionGate))");
     generate("migrations", dir);
     expect(read(`${S}/main.ts`)).toContain(".use(databaseMigrations())");
+  });
+});
+
+describe("layout of a src/ app with route handlers outside /api", () => {
+  test("/api handlers to src/api, the others to src/routes, a second scan root", () => {
+    const dir = copyFixture("src-layout");
+    const r = layout(dir, { project: "board", appsDir: "apps" });
+    const moves = Object.fromEntries(r.moves);
+    expect(moves["src/app/api/ping/route.ts"]).toBe("apps/board/src/api/ping/route.ts");
+    expect(moves["src/app/feed.xml/route.ts"]).toBe("apps/board/src/routes/feed.xml/route.ts");
+    expect(moves["src/lib/cache.ts"]).toBe("apps/board/src/lib/cache.ts");
+    const main = readText(join(dir, "apps/board/src/main.ts"));
+    expect(main).toContain('.use(api({ prefix: "/api" }))');
+    expect(main).toContain('.use(api({ scanFolder: "routes" }))');
+    expect(r.state.newAliases).toEqual([{ prefix: "~/", target: "apps/board/src/" }]);
+    runCodemods(dir, ["route-handlers"], {});
+    expect(readText(join(dir, "apps/board/src/routes/feed.xml/route.ts"))).toContain('import { fetchHandler } from "~/lib/http/fetch-handler";');
   });
 });
 

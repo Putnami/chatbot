@@ -2,8 +2,8 @@
 //
 // Rules, from phase A:
 // - route handlers and the files of their folders go to `src/api/`, mounted
-//   under `/api` when every handler was under /api (the URL loses the /api
-//   segment and the route groups), else under the full URL path;
+//   under `/api` (the URL loses the /api segment and the route groups);
+//   handlers outside /api go to `src/routes/`, a second scan root;
 // - the rest of the app directory goes to `src/app/`, route groups kept;
 // - every top-level directory or root file the app imports goes to `src/`;
 //   what the app does not import (tests, scripts) stays at the root;
@@ -43,8 +43,10 @@ export function planMoves(repo: Repo, project: string, appsDir: string) {
   // folders that hold a route handler and no page: their subtree is API code
   const routeFolders = appFiles.filter((f) => f.convention === "route").map((f) => posix.dirname(f.path));
   const pageFolders = new Set(appFiles.filter((f) => f.convention === "page" || f.convention === "layout").map((f) => posix.dirname(f.path)));
-  const handlerUrls = appFiles.filter((f) => f.convention === "route").map((f) => f.url);
-  const apiPrefix = handlerUrls.length && handlerUrls.every((u) => u === "/api" || u.startsWith("/api/")) ? "/api" : "";
+  // src/api is mounted under /api; handlers outside /api go to src/routes,
+  // a second scan root mounted at the URL root
+  const apiPrefix = "/api";
+  const outsideApi = appFiles.some((f) => f.convention === "route" && !(f.url === "/api" || f.url.startsWith("/api/")));
 
   const apiRootOf = (path: string): string | null => {
     // the nearest route folder above the file, with no page in between
@@ -56,12 +58,15 @@ export function planMoves(repo: Repo, project: string, appsDir: string) {
     }
     return null;
   };
-  const urlDir = (dir: string) => {
-    // app dir path → URL folder (groups removed, /api removed when it is the prefix)
+  const urlParts = (dir: string) => {
     const inner = dir === appDir ? "" : dir.slice(appDir.length + 1);
-    let parts = inner.split("/").filter((s) => s && !/^\(.+\)$/.test(s) && !s.startsWith("@"));
-    if (apiPrefix && parts[0] === "api") parts = parts.slice(1);
-    return parts.join("/");
+    return inner.split("/").filter((s) => s && !/^\(.+\)$/.test(s) && !s.startsWith("@"));
+  };
+  const urlDir = (dir: string) => urlParts(dir).join("/");
+  /** app dir folder of a route handler → its folder under src/api (without /api) or src/routes. */
+  const handlerDir = (dir: string) => {
+    const parts = urlParts(dir);
+    return parts[0] === "api" ? posix.join(srcDir, "api", ...parts.slice(1)) : posix.join(srcDir, "routes", ...parts);
   };
 
   const moves = new Map<string, string>();
@@ -72,8 +77,7 @@ export function planMoves(repo: Repo, project: string, appsDir: string) {
       const rel = af.path.slice(appDir.length + 1);
       const parts = rel.split("/");
       const file = parts.pop() as string;
-      const folder = urlDir(parts.length ? `${appDir}/${parts.join("/")}` : appDir);
-      moves.set(af.path, posix.join(srcDir, "api", folder, file));
+      moves.set(af.path, posix.join(handlerDir(parts.length ? `${appDir}/${parts.join("/")}` : appDir), file));
     } else if (af.convention === "metadata" && !/\.(m|c)?(t|j)sx?$/.test(af.path)) {
       // M9: opengraph-image.png, favicon.ico... are served as public files
       const file = af.path.slice(af.path.lastIndexOf("/") + 1);
@@ -125,7 +129,7 @@ export function planMoves(repo: Repo, project: string, appsDir: string) {
     if (!f.includes("/") && PROJECT_CONFIGS.some((re) => re.test(f))) moves.set(f, posix.join(projectDir, f));
     if (f.includes("/") && PROJECT_CONFIG_DIRS.includes(first) && !moves.has(f)) moves.set(f, posix.join(projectDir, f));
   }
-  return { moves, projectDir, srcDir, apiPrefix, appDir };
+  return { moves, projectDir, srcDir, apiPrefix, appDir, outsideApi };
 }
 
 function packageOf(specifier: string): string | null {
@@ -159,7 +163,7 @@ export function formatJson(value: unknown): string {
 
 export function layout(root: string, opts: LayoutOptions): LayoutResult {
   const repo = new Repo(root);
-  const { moves, projectDir, srcDir, apiPrefix } = planMoves(repo, opts.project, opts.appsDir);
+  const { moves, projectDir, srcDir, apiPrefix, outsideApi } = planMoves(repo, opts.project, opts.appsDir);
   const pkg = repo.packageJson();
   const written: string[] = [];
   const removed: string[] = [];
@@ -330,10 +334,13 @@ export function layout(root: string, opts: LayoutOptions): LayoutResult {
   // ---------- report ----------
   const moveList = [...moves.entries()].filter(([a, b]) => a !== b);
   out.push(`layout: ${moveList.length} files move into ${projectDir}/ (${opts.dryRun ? "dry run" : "done"})`);
-  out.push(`  route handlers: src/api/, mounted ${apiPrefix ? `under ${apiPrefix} (api({ prefix: "${apiPrefix}" }))` : "at their full URL path (api() without prefix)"}`);
+  out.push(`  route handlers: under /api → src/api/ (api({ prefix: "/api" }))${outsideApi ? '; the others → src/routes/ (api({ scanFolder: "routes" }))' : ""}`);
   const summary = new Map<string, number>();
   for (const [from, to] of moveList) {
-    const key = from.includes("/") ? `${from.split("/")[0]}/ → ${to.split("/").slice(0, from.split("/")[0] === repo.appDir()?.split("/")[0] ? 4 : 3).join("/")}/` : `${from} → ${to}`;
+    const depth = to.startsWith(`${srcDir}/`) ? srcDir.split("/").length + 1 : projectDir.split("/").length + 1;
+    const fromKey = from.split("/").slice(0, repo.srcRoot() && from.startsWith(`${repo.srcRoot()}/`) ? 2 : 1).join("/");
+    const toKey = to.split("/").slice(0, depth).join("/");
+    const key = from.includes("/") ? `${fromKey}${fromKey === from ? "" : "/"} → ${toKey}${toKey === to ? "" : "/"}` : `${from} → ${to}`;
     summary.set(key, (summary.get(key) ?? 0) + 1);
   }
   for (const [k, n] of summary) out.push(`  ${k} (${n} files)`);
@@ -382,7 +389,8 @@ export function layout(root: string, opts: LayoutOptions): LayoutResult {
   write("tsconfig.json", rootTsconfig);
   write(`${projectDir}/putnami.json`, renderTemplate("workspace/putnami.json", { project: opts.project }));
   if (!existsSync(join(root, `${srcDir}/main.ts`))) {
-    write(`${srcDir}/main.ts`, renderTemplate("workspace/main.ts", { apiUse: apiPrefix ? `.use(api({ prefix: "${apiPrefix}" }))` : ".use(api())" }));
+    const apiUse = `.use(api({ prefix: "${apiPrefix}" }))${outsideApi ? '\n    .use(api({ scanFolder: "routes" }))' : ""}`;
+    write(`${srcDir}/main.ts`, renderTemplate("workspace/main.ts", { apiUse }));
   }
   if (!existsSync(join(root, `${srcDir}/serve.ts`))) write(`${srcDir}/serve.ts`, renderTemplate("workspace/serve.ts", {}));
   if (biome && biomeFile) {
