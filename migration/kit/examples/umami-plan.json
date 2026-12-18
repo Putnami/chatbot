@@ -1,0 +1,4144 @@
+{
+  "tool": "next-to-putnami inventory",
+  "repository": "umami (putnami/umami, master)",
+  "app": {
+    "appDir": "src/app",
+    "srcRoot": "src",
+    "aliases": [
+      {
+        "prefix": "@/",
+        "target": "src/"
+      }
+    ],
+    "packageManager": "pnpm",
+    "lockfile": "pnpm-lock.yaml",
+    "routeHandlerPrefix": ""
+  },
+  "findings": [
+    {
+      "entry": "M2",
+      "construct": "repository layout",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": ".",
+          "detail": "app dir src/app; source roots: docker, packages, scripts, src, tests"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "next/server NextRequest/NextResponse",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "docker/proxy.ts",
+          "line": 1,
+          "detail": "NextRequest"
+        },
+        {
+          "file": "docker/proxy.ts",
+          "line": 1,
+          "detail": "NextResponse"
+        },
+        {
+          "file": "src/app/(collect)/p/[slug]/route.ts",
+          "line": 3,
+          "detail": "NextResponse"
+        },
+        {
+          "file": "src/app/(collect)/q/[slug]/route.ts",
+          "line": 3,
+          "detail": "NextResponse"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method DELETE",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(compat)/compat/api/reports/[reportId]/route.ts",
+          "detail": "/compat/api/reports/:reportId"
+        },
+        {
+          "file": "src/app/api/admin/users/[userId]/2fa/route.ts",
+          "detail": "/api/admin/users/:userId/2fa"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/route.ts",
+          "detail": "/api/boards/:boardId"
+        },
+        {
+          "file": "src/app/api/links/[linkId]/route.ts",
+          "detail": "/api/links/:linkId"
+        },
+        {
+          "file": "src/app/api/me/api-keys/[keyId]/route.ts",
+          "detail": "/api/me/api-keys/:keyId"
+        },
+        {
+          "file": "src/app/api/pixels/[pixelId]/route.ts",
+          "detail": "/api/pixels/:pixelId"
+        },
+        {
+          "file": "src/app/api/share/id/[shareId]/route.ts",
+          "detail": "/api/share/id/:shareId"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/route.ts",
+          "detail": "/api/teams/:teamId"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/users/[userId]/route.ts",
+          "detail": "/api/teams/:teamId/users/:userId"
+        },
+        {
+          "file": "src/app/api/users/[userId]/route.ts",
+          "detail": "/api/users/:userId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/annotations/[annotationId]/route.ts",
+          "detail": "/api/websites/:websiteId/annotations/:annotationId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/:funnelId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/route.ts",
+          "detail": "/api/websites/:websiteId/goals/:goalId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/route.ts",
+          "detail": "/api/websites/:websiteId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/segments/[segmentId]/route.ts",
+          "detail": "/api/websites/:websiteId/segments/:segmentId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/route.ts",
+          "detail": "/api/websites/:websiteId/sessions/:sessionId"
+        },
+        {
+          "file": "src/app/mcp/route.ts",
+          "detail": "/mcp"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method GET",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(collect)/p/[slug]/route.ts",
+          "detail": "/p/:slug"
+        },
+        {
+          "file": "src/app/(collect)/q/[slug]/route.ts",
+          "detail": "/q/:slug"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/[reportId]/route.ts",
+          "detail": "/compat/api/reports/:reportId"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/route.ts",
+          "detail": "/compat/api/reports"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/websites/[websiteId]/reports/route.ts",
+          "detail": "/compat/api/websites/:websiteId/reports"
+        },
+        {
+          "file": "src/app/.well-known/vercel/flags/route.ts",
+          "detail": "/.well-known/vercel/flags"
+        },
+        {
+          "file": "src/app/api/2fa/status/route.ts",
+          "detail": "/api/2fa/status"
+        },
+        {
+          "file": "src/app/api/admin/teams/route.ts",
+          "detail": "/api/admin/teams"
+        },
+        {
+          "file": "src/app/api/admin/users/[userId]/2fa/route.ts",
+          "detail": "/api/admin/users/:userId/2fa"
+        },
+        {
+          "file": "src/app/api/admin/users/route.ts",
+          "detail": "/api/admin/users"
+        },
+        {
+          "file": "src/app/api/admin/websites/route.ts",
+          "detail": "/api/admin/websites"
+        },
+        {
+          "file": "src/app/api/auth/subscription/route.ts",
+          "detail": "/api/auth/subscription"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/route.ts",
+          "detail": "/api/boards/:boardId"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/shares/route.ts",
+          "detail": "/api/boards/:boardId/shares"
+        },
+        {
+          "file": "src/app/api/boards/route.ts",
+          "detail": "/api/boards"
+        },
+        {
+          "file": "src/app/api/dashboard/route.ts",
+          "detail": "/api/dashboard"
+        },
+        {
+          "file": "src/app/api/heartbeat/route.ts",
+          "detail": "/api/heartbeat"
+        },
+        {
+          "file": "src/app/api/links/[linkId]/route.ts",
+          "detail": "/api/links/:linkId"
+        },
+        {
+          "file": "src/app/api/links/[linkId]/shares/route.ts",
+          "detail": "/api/links/:linkId/shares"
+        },
+        {
+          "file": "src/app/api/links/charts/route.ts",
+          "detail": "/api/links/charts"
+        },
+        {
+          "file": "src/app/api/links/route.ts",
+          "detail": "/api/links"
+        },
+        {
+          "file": "src/app/api/me/api-keys/route.ts",
+          "detail": "/api/me/api-keys"
+        },
+        {
+          "file": "src/app/api/me/route.ts",
+          "detail": "/api/me"
+        },
+        {
+          "file": "src/app/api/me/teams/route.ts",
+          "detail": "/api/me/teams"
+        },
+        {
+          "file": "src/app/api/me/websites/route.ts",
+          "detail": "/api/me/websites"
+        },
+        {
+          "file": "src/app/api/pixels/[pixelId]/route.ts",
+          "detail": "/api/pixels/:pixelId"
+        },
+        {
+          "file": "src/app/api/pixels/[pixelId]/shares/route.ts",
+          "detail": "/api/pixels/:pixelId/shares"
+        },
+        {
+          "file": "src/app/api/pixels/charts/route.ts",
+          "detail": "/api/pixels/charts"
+        },
+        {
+          "file": "src/app/api/pixels/route.ts",
+          "detail": "/api/pixels"
+        },
+        {
+          "file": "src/app/api/realtime/[websiteId]/route.ts",
+          "detail": "/api/realtime/:websiteId"
+        },
+        {
+          "file": "src/app/api/scripts/telemetry/route.ts",
+          "detail": "/api/scripts/telemetry"
+        },
+        {
+          "file": "src/app/api/share/[slug]/route.ts",
+          "detail": "/api/share/:slug"
+        },
+        {
+          "file": "src/app/api/share/id/[shareId]/route.ts",
+          "detail": "/api/share/id/:shareId"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/boards/route.ts",
+          "detail": "/api/teams/:teamId/boards"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/links/route.ts",
+          "detail": "/api/teams/:teamId/links"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/pixels/route.ts",
+          "detail": "/api/teams/:teamId/pixels"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/route.ts",
+          "detail": "/api/teams/:teamId"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/users/[userId]/route.ts",
+          "detail": "/api/teams/:teamId/users/:userId"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/users/route.ts",
+          "detail": "/api/teams/:teamId/users"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/websites/route.ts",
+          "detail": "/api/teams/:teamId/websites"
+        },
+        {
+          "file": "src/app/api/teams/route.ts",
+          "detail": "/api/teams"
+        },
+        {
+          "file": "src/app/api/users/[userId]/route.ts",
+          "detail": "/api/users/:userId"
+        },
+        {
+          "file": "src/app/api/users/[userId]/teams/route.ts",
+          "detail": "/api/users/:userId/teams"
+        },
+        {
+          "file": "src/app/api/users/[userId]/websites/route.ts",
+          "detail": "/api/users/:userId/websites"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/active/route.ts",
+          "detail": "/api/websites/:websiteId/active"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/annotations/[annotationId]/route.ts",
+          "detail": "/api/websites/:websiteId/annotations/:annotationId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/annotations/route.ts",
+          "detail": "/api/websites/:websiteId/annotations"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/attribution/route.ts",
+          "detail": "/api/websites/:websiteId/attribution"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/breakdown/route.ts",
+          "detail": "/api/websites/:websiteId/breakdown"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/daterange/route.ts",
+          "detail": "/api/websites/:websiteId/daterange"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/events/[eventId]/route.ts",
+          "detail": "/api/websites/:websiteId/errors/:issueId/events/:eventId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/events/route.ts",
+          "detail": "/api/websites/:websiteId/errors/:issueId/events"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/route.ts",
+          "detail": "/api/websites/:websiteId/errors/:issueId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/values/route.ts",
+          "detail": "/api/websites/:websiteId/errors/:issueId/values"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/route.ts",
+          "detail": "/api/websites/:websiteId/errors"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/stats/route.ts",
+          "detail": "/api/websites/:websiteId/errors/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/values/route.ts",
+          "detail": "/api/websites/:websiteId/errors/values"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/array-series/route.ts",
+          "detail": "/api/websites/:websiteId/event-data-pivot/array-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/date-series/route.ts",
+          "detail": "/api/websites/:websiteId/event-data-pivot/date-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/numeric-series/route.ts",
+          "detail": "/api/websites/:websiteId/event-data-pivot/numeric-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/numeric-stats/route.ts",
+          "detail": "/api/websites/:websiteId/event-data-pivot/numeric-stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/property-series/route.ts",
+          "detail": "/api/websites/:websiteId/event-data-pivot/property-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/route.ts",
+          "detail": "/api/websites/:websiteId/event-data-pivot"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/[eventId]/route.ts",
+          "detail": "/api/websites/:websiteId/event-data/:eventId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/events/route.ts",
+          "detail": "/api/websites/:websiteId/event-data/events"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/fields/route.ts",
+          "detail": "/api/websites/:websiteId/event-data/fields"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/properties/route.ts",
+          "detail": "/api/websites/:websiteId/event-data/properties"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/route.ts",
+          "detail": "/api/websites/:websiteId/event-data"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/stats/route.ts",
+          "detail": "/api/websites/:websiteId/event-data/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/values/route.ts",
+          "detail": "/api/websites/:websiteId/event-data/values"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/events/route.ts",
+          "detail": "/api/websites/:websiteId/events"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/events/series/route.ts",
+          "detail": "/api/websites/:websiteId/events/series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/events/stats/route.ts",
+          "detail": "/api/websites/:websiteId/events/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/export/route.ts",
+          "detail": "/api/websites/:websiteId/export"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/breakdown/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/:funnelId/breakdown"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/chart/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/:funnelId/chart"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/:funnelId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/stats/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/:funnelId/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/times/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/:funnelId/times"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/route.ts",
+          "detail": "/api/websites/:websiteId/funnels"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/stats/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/breakdown/route.ts",
+          "detail": "/api/websites/:websiteId/goals/:goalId/breakdown"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/chart/route.ts",
+          "detail": "/api/websites/:websiteId/goals/:goalId/chart"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/route.ts",
+          "detail": "/api/websites/:websiteId/goals/:goalId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/stats/route.ts",
+          "detail": "/api/websites/:websiteId/goals/:goalId/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/summary/route.ts",
+          "detail": "/api/websites/:websiteId/goals/:goalId/summary"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/route.ts",
+          "detail": "/api/websites/:websiteId/goals"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/stats/route.ts",
+          "detail": "/api/websites/:websiteId/goals/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/heatmaps/route.ts",
+          "detail": "/api/websites/:websiteId/heatmaps"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/journeys/route.ts",
+          "detail": "/api/websites/:websiteId/journeys"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/metrics/expanded/route.ts",
+          "detail": "/api/websites/:websiteId/metrics/expanded"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/metrics/route.ts",
+          "detail": "/api/websites/:websiteId/metrics"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/pageviews/route.ts",
+          "detail": "/api/websites/:websiteId/pageviews"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/performance/chart/route.ts",
+          "detail": "/api/websites/:websiteId/performance/chart"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/performance/metrics/route.ts",
+          "detail": "/api/websites/:websiteId/performance/metrics"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/performance/stats/route.ts",
+          "detail": "/api/websites/:websiteId/performance/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/recorder/route.ts",
+          "detail": "/api/websites/:websiteId/recorder"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/[replayId]/route.ts",
+          "detail": "/api/websites/:websiteId/replays/:replayId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/route.ts",
+          "detail": "/api/websites/:websiteId/replays"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/saved/[replayId]/route.ts",
+          "detail": "/api/websites/:websiteId/replays/saved/:replayId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/saved/route.ts",
+          "detail": "/api/websites/:websiteId/replays/saved"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/retention/route.ts",
+          "detail": "/api/websites/:websiteId/retention"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/chart/route.ts",
+          "detail": "/api/websites/:websiteId/revenue/chart"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/metrics/route.ts",
+          "detail": "/api/websites/:websiteId/revenue/metrics"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/sessions/route.ts",
+          "detail": "/api/websites/:websiteId/revenue/sessions"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/stats/route.ts",
+          "detail": "/api/websites/:websiteId/revenue/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/route.ts",
+          "detail": "/api/websites/:websiteId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/segments/[segmentId]/route.ts",
+          "detail": "/api/websites/:websiteId/segments/:segmentId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/segments/route.ts",
+          "detail": "/api/websites/:websiteId/segments"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data-pivot/route.ts",
+          "detail": "/api/websites/:websiteId/session-data-pivot"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/array-series/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/array-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/date-series/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/date-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/numeric-series/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/numeric-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/numeric-stats/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/numeric-stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/properties/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/properties"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/property-series/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/property-series"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/stats/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/values/route.ts",
+          "detail": "/api/websites/:websiteId/session-data/values"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/activity/route.ts",
+          "detail": "/api/websites/:websiteId/sessions/:sessionId/activity"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/properties/route.ts",
+          "detail": "/api/websites/:websiteId/sessions/:sessionId/properties"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/replays/route.ts",
+          "detail": "/api/websites/:websiteId/sessions/:sessionId/replays"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/route.ts",
+          "detail": "/api/websites/:websiteId/sessions/:sessionId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/route.ts",
+          "detail": "/api/websites/:websiteId/sessions"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/stats/route.ts",
+          "detail": "/api/websites/:websiteId/sessions/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/weekly/route.ts",
+          "detail": "/api/websites/:websiteId/sessions/weekly"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/shares/route.ts",
+          "detail": "/api/websites/:websiteId/shares"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/stats/route.ts",
+          "detail": "/api/websites/:websiteId/stats"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/utm/metrics/route.ts",
+          "detail": "/api/websites/:websiteId/utm/metrics"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/values/route.ts",
+          "detail": "/api/websites/:websiteId/values"
+        },
+        {
+          "file": "src/app/api/websites/charts/route.ts",
+          "detail": "/api/websites/charts"
+        },
+        {
+          "file": "src/app/api/websites/route.ts",
+          "detail": "/api/websites"
+        },
+        {
+          "file": "src/app/mcp/route.ts",
+          "detail": "/mcp"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method OPTIONS",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/api/record/route.ts",
+          "detail": "/api/record"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/recorder/route.ts",
+          "detail": "/api/websites/:websiteId/recorder"
+        },
+        {
+          "file": "src/app/mcp/route.ts",
+          "detail": "/mcp"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method PATCH",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/route.ts",
+          "detail": "/api/websites/:websiteId/errors/:issueId"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method POST",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(compat)/compat/api/reports/[reportId]/route.ts",
+          "detail": "/compat/api/reports/:reportId"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/attribution/route.ts",
+          "detail": "/compat/api/reports/attribution"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/breakdown/route.ts",
+          "detail": "/compat/api/reports/breakdown"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/funnel/route.ts",
+          "detail": "/compat/api/reports/funnel"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/goal/route.ts",
+          "detail": "/compat/api/reports/goal"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/heatmap/route.ts",
+          "detail": "/compat/api/reports/heatmap"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/journey/route.ts",
+          "detail": "/compat/api/reports/journey"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/performance/route.ts",
+          "detail": "/compat/api/reports/performance"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/retention/route.ts",
+          "detail": "/compat/api/reports/retention"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/revenue/route.ts",
+          "detail": "/compat/api/reports/revenue"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/route.ts",
+          "detail": "/compat/api/reports"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/utm/route.ts",
+          "detail": "/compat/api/reports/utm"
+        },
+        {
+          "file": "src/app/api/2fa/disable/route.ts",
+          "detail": "/api/2fa/disable"
+        },
+        {
+          "file": "src/app/api/2fa/setup/cancel/route.ts",
+          "detail": "/api/2fa/setup/cancel"
+        },
+        {
+          "file": "src/app/api/2fa/setup/confirm/route.ts",
+          "detail": "/api/2fa/setup/confirm"
+        },
+        {
+          "file": "src/app/api/2fa/setup/initiate/route.ts",
+          "detail": "/api/2fa/setup/initiate"
+        },
+        {
+          "file": "src/app/api/2fa/verify/route.ts",
+          "detail": "/api/2fa/verify"
+        },
+        {
+          "file": "src/app/api/admin/2fa/global/route.ts",
+          "detail": "/api/admin/2fa/global"
+        },
+        {
+          "file": "src/app/api/admin/teams/[teamId]/2fa/route.ts",
+          "detail": "/api/admin/teams/:teamId/2fa"
+        },
+        {
+          "file": "src/app/api/admin/users/[userId]/2fa/route.ts",
+          "detail": "/api/admin/users/:userId/2fa"
+        },
+        {
+          "file": "src/app/api/auth/login/route.ts",
+          "detail": "/api/auth/login"
+        },
+        {
+          "file": "src/app/api/auth/logout/route.ts",
+          "detail": "/api/auth/logout"
+        },
+        {
+          "file": "src/app/api/auth/sso/route.ts",
+          "detail": "/api/auth/sso"
+        },
+        {
+          "file": "src/app/api/auth/verify/route.ts",
+          "detail": "/api/auth/verify"
+        },
+        {
+          "file": "src/app/api/batch/route.ts",
+          "detail": "/api/batch"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/clone/route.ts",
+          "detail": "/api/boards/:boardId/clone"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/route.ts",
+          "detail": "/api/boards/:boardId"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/shares/route.ts",
+          "detail": "/api/boards/:boardId/shares"
+        },
+        {
+          "file": "src/app/api/boards/route.ts",
+          "detail": "/api/boards"
+        },
+        {
+          "file": "src/app/api/dashboard/route.ts",
+          "detail": "/api/dashboard"
+        },
+        {
+          "file": "src/app/api/links/[linkId]/route.ts",
+          "detail": "/api/links/:linkId"
+        },
+        {
+          "file": "src/app/api/links/[linkId]/shares/route.ts",
+          "detail": "/api/links/:linkId/shares"
+        },
+        {
+          "file": "src/app/api/links/route.ts",
+          "detail": "/api/links"
+        },
+        {
+          "file": "src/app/api/me/api-keys/route.ts",
+          "detail": "/api/me/api-keys"
+        },
+        {
+          "file": "src/app/api/me/password/route.ts",
+          "detail": "/api/me/password"
+        },
+        {
+          "file": "src/app/api/pixels/[pixelId]/route.ts",
+          "detail": "/api/pixels/:pixelId"
+        },
+        {
+          "file": "src/app/api/pixels/[pixelId]/shares/route.ts",
+          "detail": "/api/pixels/:pixelId/shares"
+        },
+        {
+          "file": "src/app/api/pixels/route.ts",
+          "detail": "/api/pixels"
+        },
+        {
+          "file": "src/app/api/record/route.ts",
+          "detail": "/api/record"
+        },
+        {
+          "file": "src/app/api/send/route.ts",
+          "detail": "/api/send"
+        },
+        {
+          "file": "src/app/api/share/id/[shareId]/route.ts",
+          "detail": "/api/share/id/:shareId"
+        },
+        {
+          "file": "src/app/api/share/route.ts",
+          "detail": "/api/share"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/route.ts",
+          "detail": "/api/teams/:teamId"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/users/[userId]/route.ts",
+          "detail": "/api/teams/:teamId/users/:userId"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/users/route.ts",
+          "detail": "/api/teams/:teamId/users"
+        },
+        {
+          "file": "src/app/api/teams/join/route.ts",
+          "detail": "/api/teams/join"
+        },
+        {
+          "file": "src/app/api/teams/route.ts",
+          "detail": "/api/teams"
+        },
+        {
+          "file": "src/app/api/users/[userId]/route.ts",
+          "detail": "/api/users/:userId"
+        },
+        {
+          "file": "src/app/api/users/route.ts",
+          "detail": "/api/users"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/annotations/[annotationId]/route.ts",
+          "detail": "/api/websites/:websiteId/annotations/:annotationId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/annotations/route.ts",
+          "detail": "/api/websites/:websiteId/annotations"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/route.ts",
+          "detail": "/api/websites/:websiteId/funnels/:funnelId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/route.ts",
+          "detail": "/api/websites/:websiteId/funnels"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/route.ts",
+          "detail": "/api/websites/:websiteId/goals/:goalId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/route.ts",
+          "detail": "/api/websites/:websiteId/goals"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/saved/[replayId]/route.ts",
+          "detail": "/api/websites/:websiteId/replays/saved/:replayId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/reset/route.ts",
+          "detail": "/api/websites/:websiteId/reset"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/route.ts",
+          "detail": "/api/websites/:websiteId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/segments/[segmentId]/route.ts",
+          "detail": "/api/websites/:websiteId/segments/:segmentId"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/segments/route.ts",
+          "detail": "/api/websites/:websiteId/segments"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/shares/route.ts",
+          "detail": "/api/websites/:websiteId/shares"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/transfer/route.ts",
+          "detail": "/api/websites/:websiteId/transfer"
+        },
+        {
+          "file": "src/app/api/websites/route.ts",
+          "detail": "/api/websites"
+        },
+        {
+          "file": "src/app/mcp/route.ts",
+          "detail": "/mcp"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handlers",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(collect)/p/[slug]/route.ts",
+          "lines": 73,
+          "detail": "GET /p/:slug (reads the context argument: params) (outside /api)"
+        },
+        {
+          "file": "src/app/(collect)/q/[slug]/route.ts",
+          "lines": 69,
+          "detail": "GET /q/:slug (reads the context argument: params) (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/[reportId]/route.ts",
+          "lines": 88,
+          "detail": "GET, POST, DELETE /compat/api/reports/:reportId (reads the context argument: params) (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/attribution/route.ts",
+          "lines": 29,
+          "detail": "POST /compat/api/reports/attribution (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/breakdown/route.ts",
+          "lines": 26,
+          "detail": "POST /compat/api/reports/breakdown (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/funnel/route.ts",
+          "lines": 26,
+          "detail": "POST /compat/api/reports/funnel (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/goal/route.ts",
+          "lines": 26,
+          "detail": "POST /compat/api/reports/goal (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/heatmap/route.ts",
+          "lines": 40,
+          "detail": "POST /compat/api/reports/heatmap (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/journey/route.ts",
+          "lines": 30,
+          "detail": "POST /compat/api/reports/journey (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/performance/route.ts",
+          "lines": 42,
+          "detail": "POST /compat/api/reports/performance (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/retention/route.ts",
+          "lines": 26,
+          "detail": "POST /compat/api/reports/retention (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/revenue/route.ts",
+          "lines": 56,
+          "detail": "POST /compat/api/reports/revenue (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/route.ts",
+          "lines": 83,
+          "detail": "GET, POST /compat/api/reports (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/reports/utm/route.ts",
+          "lines": 37,
+          "detail": "POST /compat/api/reports/utm (outside /api)"
+        },
+        {
+          "file": "src/app/(compat)/compat/api/websites/[websiteId]/reports/route.ts",
+          "lines": 45,
+          "detail": "GET /compat/api/websites/:websiteId/reports (reads the context argument: params) (outside /api)"
+        },
+        {
+          "file": "src/app/.well-known/vercel/flags/route.ts",
+          "lines": 8,
+          "detail": "GET /.well-known/vercel/flags (outside /api)"
+        },
+        {
+          "file": "src/app/api/2fa/disable/route.ts",
+          "lines": 123,
+          "detail": "POST /api/2fa/disable"
+        },
+        {
+          "file": "src/app/api/2fa/setup/cancel/route.ts",
+          "lines": 23,
+          "detail": "POST /api/2fa/setup/cancel"
+        },
+        {
+          "file": "src/app/api/2fa/setup/confirm/route.ts",
+          "lines": 89,
+          "detail": "POST /api/2fa/setup/confirm"
+        },
+        {
+          "file": "src/app/api/2fa/setup/initiate/route.ts",
+          "lines": 64,
+          "detail": "POST /api/2fa/setup/initiate"
+        },
+        {
+          "file": "src/app/api/2fa/status/route.ts",
+          "lines": 50,
+          "detail": "GET /api/2fa/status"
+        },
+        {
+          "file": "src/app/api/2fa/verify/route.ts",
+          "lines": 160,
+          "detail": "POST /api/2fa/verify"
+        },
+        {
+          "file": "src/app/api/admin/2fa/global/route.ts",
+          "lines": 38,
+          "detail": "POST /api/admin/2fa/global"
+        },
+        {
+          "file": "src/app/api/admin/teams/[teamId]/2fa/route.ts",
+          "lines": 38,
+          "detail": "POST /api/admin/teams/:teamId/2fa (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/admin/teams/route.ts",
+          "lines": 59,
+          "detail": "GET /api/admin/teams"
+        },
+        {
+          "file": "src/app/api/admin/users/[userId]/2fa/route.ts",
+          "lines": 94,
+          "detail": "GET, POST, DELETE /api/admin/users/:userId/2fa (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/admin/users/route.ts",
+          "lines": 47,
+          "detail": "GET /api/admin/users"
+        },
+        {
+          "file": "src/app/api/admin/websites/route.ts",
+          "lines": 59,
+          "detail": "GET /api/admin/websites"
+        },
+        {
+          "file": "src/app/api/auth/login/route.ts",
+          "lines": 84,
+          "detail": "POST /api/auth/login"
+        },
+        {
+          "file": "src/app/api/auth/logout/route.ts",
+          "lines": 17,
+          "detail": "POST /api/auth/logout"
+        },
+        {
+          "file": "src/app/api/auth/sso/route.ts",
+          "lines": 23,
+          "detail": "POST /api/auth/sso"
+        },
+        {
+          "file": "src/app/api/auth/subscription/route.ts",
+          "lines": 52,
+          "detail": "GET /api/auth/subscription"
+        },
+        {
+          "file": "src/app/api/auth/verify/route.ts",
+          "lines": 16,
+          "detail": "POST /api/auth/verify"
+        },
+        {
+          "file": "src/app/api/batch/route.ts",
+          "lines": 58,
+          "detail": "POST /api/batch"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/clone/route.ts",
+          "lines": 80,
+          "detail": "POST /api/boards/:boardId/clone (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/route.ts",
+          "lines": 111,
+          "detail": "GET, POST, DELETE /api/boards/:boardId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/boards/[boardId]/shares/route.ts",
+          "lines": 71,
+          "detail": "GET, POST /api/boards/:boardId/shares (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/boards/route.ts",
+          "lines": 92,
+          "detail": "GET, POST /api/boards"
+        },
+        {
+          "file": "src/app/api/dashboard/route.ts",
+          "lines": 67,
+          "detail": "GET, POST /api/dashboard"
+        },
+        {
+          "file": "src/app/api/heartbeat/route.ts",
+          "lines": 3,
+          "detail": "GET /api/heartbeat"
+        },
+        {
+          "file": "src/app/api/links/[linkId]/route.ts",
+          "lines": 84,
+          "detail": "GET, POST, DELETE /api/links/:linkId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/links/[linkId]/shares/route.ts",
+          "lines": 71,
+          "detail": "GET, POST /api/links/:linkId/shares (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/links/charts/route.ts",
+          "lines": 50,
+          "detail": "GET /api/links/charts"
+        },
+        {
+          "file": "src/app/api/links/route.ts",
+          "lines": 93,
+          "detail": "GET, POST /api/links"
+        },
+        {
+          "file": "src/app/api/me/api-keys/[keyId]/route.ts",
+          "lines": 26,
+          "detail": "DELETE /api/me/api-keys/:keyId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/me/api-keys/route.ts",
+          "lines": 49,
+          "detail": "GET, POST /api/me/api-keys"
+        },
+        {
+          "file": "src/app/api/me/password/route.ts",
+          "lines": 46,
+          "detail": "POST /api/me/password"
+        },
+        {
+          "file": "src/app/api/me/route.ts",
+          "lines": 13,
+          "detail": "GET /api/me"
+        },
+        {
+          "file": "src/app/api/me/teams/route.ts",
+          "lines": 24,
+          "detail": "GET /api/me/teams"
+        },
+        {
+          "file": "src/app/api/me/websites/route.ts",
+          "lines": 27,
+          "detail": "GET /api/me/websites"
+        },
+        {
+          "file": "src/app/api/pixels/[pixelId]/route.ts",
+          "lines": 76,
+          "detail": "GET, POST, DELETE /api/pixels/:pixelId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/pixels/[pixelId]/shares/route.ts",
+          "lines": 71,
+          "detail": "GET, POST /api/pixels/:pixelId/shares (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/pixels/charts/route.ts",
+          "lines": 52,
+          "detail": "GET /api/pixels/charts"
+        },
+        {
+          "file": "src/app/api/pixels/route.ts",
+          "lines": 73,
+          "detail": "GET, POST /api/pixels"
+        },
+        {
+          "file": "src/app/api/realtime/[websiteId]/route.ts",
+          "lines": 47,
+          "detail": "GET /api/realtime/:websiteId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/record/route.ts",
+          "lines": 267,
+          "detail": "OPTIONS, POST /api/record"
+        },
+        {
+          "file": "src/app/api/scripts/telemetry/route.ts",
+          "lines": 28,
+          "detail": "GET /api/scripts/telemetry"
+        },
+        {
+          "file": "src/app/api/send/route.ts",
+          "lines": 329,
+          "detail": "POST /api/send"
+        },
+        {
+          "file": "src/app/api/share/[slug]/route.ts",
+          "lines": 179,
+          "detail": "GET /api/share/:slug (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/share/id/[shareId]/route.ts",
+          "lines": 98,
+          "detail": "GET, POST, DELETE /api/share/id/:shareId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/share/route.ts",
+          "lines": 50,
+          "detail": "POST /api/share"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/boards/route.ts",
+          "lines": 30,
+          "detail": "GET /api/teams/:teamId/boards (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/links/route.ts",
+          "lines": 30,
+          "detail": "GET /api/teams/:teamId/links (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/pixels/route.ts",
+          "lines": 30,
+          "detail": "GET /api/teams/:teamId/pixels (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/route.ts",
+          "lines": 79,
+          "detail": "GET, POST, DELETE /api/teams/:teamId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/users/[userId]/route.ts",
+          "lines": 112,
+          "detail": "GET, POST, DELETE /api/teams/:teamId/users/:userId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/users/route.ts",
+          "lines": 83,
+          "detail": "GET, POST /api/teams/:teamId/users (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/teams/[teamId]/websites/route.ts",
+          "lines": 30,
+          "detail": "GET /api/teams/:teamId/websites (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/teams/join/route.ts",
+          "lines": 40,
+          "detail": "POST /api/teams/join"
+        },
+        {
+          "file": "src/app/api/teams/route.ts",
+          "lines": 95,
+          "detail": "GET, POST /api/teams"
+        },
+        {
+          "file": "src/app/api/users/[userId]/route.ts",
+          "lines": 107,
+          "detail": "GET, POST, DELETE /api/users/:userId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/users/[userId]/teams/route.ts",
+          "lines": 28,
+          "detail": "GET /api/users/:userId/teams (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/users/[userId]/websites/route.ts",
+          "lines": 34,
+          "detail": "GET /api/users/:userId/websites (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/users/route.ts",
+          "lines": 45,
+          "detail": "POST /api/users"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/active/route.ts",
+          "lines": 25,
+          "detail": "GET /api/websites/:websiteId/active (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/annotations/[annotationId]/route.ts",
+          "lines": 85,
+          "detail": "GET, POST, DELETE /api/websites/:websiteId/annotations/:annotationId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/annotations/route.ts",
+          "lines": 71,
+          "detail": "GET, POST /api/websites/:websiteId/annotations (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/attribution/route.ts",
+          "lines": 21,
+          "detail": "GET /api/websites/:websiteId/attribution (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/breakdown/route.ts",
+          "lines": 18,
+          "detail": "GET /api/websites/:websiteId/breakdown (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/daterange/route.ts",
+          "lines": 25,
+          "detail": "GET /api/websites/:websiteId/daterange (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/events/[eventId]/route.ts",
+          "lines": 14,
+          "detail": "GET /api/websites/:websiteId/errors/:issueId/events/:eventId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/events/route.ts",
+          "lines": 14,
+          "detail": "GET /api/websites/:websiteId/errors/:issueId/events (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/route.ts",
+          "lines": 29,
+          "detail": "GET, PATCH /api/websites/:websiteId/errors/:issueId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/[issueId]/values/route.ts",
+          "lines": 14,
+          "detail": "GET /api/websites/:websiteId/errors/:issueId/values (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/route.ts",
+          "lines": 11,
+          "detail": "GET /api/websites/:websiteId/errors (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/stats/route.ts",
+          "lines": 11,
+          "detail": "GET /api/websites/:websiteId/errors/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/errors/values/route.ts",
+          "lines": 11,
+          "detail": "GET /api/websites/:websiteId/errors/values (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/array-series/route.ts",
+          "lines": 47,
+          "detail": "GET /api/websites/:websiteId/event-data-pivot/array-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/date-series/route.ts",
+          "lines": 46,
+          "detail": "GET /api/websites/:websiteId/event-data-pivot/date-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/numeric-series/route.ts",
+          "lines": 49,
+          "detail": "GET /api/websites/:websiteId/event-data-pivot/numeric-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/numeric-stats/route.ts",
+          "lines": 45,
+          "detail": "GET /api/websites/:websiteId/event-data-pivot/numeric-stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/property-series/route.ts",
+          "lines": 47,
+          "detail": "GET /api/websites/:websiteId/event-data-pivot/property-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data-pivot/route.ts",
+          "lines": 41,
+          "detail": "GET /api/websites/:websiteId/event-data-pivot (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/[eventId]/route.ts",
+          "lines": 25,
+          "detail": "GET /api/websites/:websiteId/event-data/:eventId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/events/route.ts",
+          "lines": 37,
+          "detail": "GET /api/websites/:websiteId/event-data/events (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/fields/route.ts",
+          "lines": 37,
+          "detail": "GET /api/websites/:websiteId/event-data/fields (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/properties/route.ts",
+          "lines": 35,
+          "detail": "GET /api/websites/:websiteId/event-data/properties (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/route.ts",
+          "lines": 70,
+          "detail": "GET /api/websites/:websiteId/event-data (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/stats/route.ts",
+          "lines": 35,
+          "detail": "GET /api/websites/:websiteId/event-data/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/event-data/values/route.ts",
+          "lines": 43,
+          "detail": "GET /api/websites/:websiteId/event-data/values (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/events/route.ts",
+          "lines": 34,
+          "detail": "GET /api/websites/:websiteId/events (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/events/series/route.ts",
+          "lines": 39,
+          "detail": "GET /api/websites/:websiteId/events/series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/events/stats/route.ts",
+          "lines": 46,
+          "detail": "GET /api/websites/:websiteId/events/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/export/route.ts",
+          "lines": 82,
+          "detail": "GET /api/websites/:websiteId/export (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/breakdown/route.ts",
+          "lines": 31,
+          "detail": "GET /api/websites/:websiteId/funnels/:funnelId/breakdown (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/chart/route.ts",
+          "lines": 24,
+          "detail": "GET /api/websites/:websiteId/funnels/:funnelId/chart (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/route.ts",
+          "lines": 51,
+          "detail": "GET, POST, DELETE /api/websites/:websiteId/funnels/:funnelId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/stats/route.ts",
+          "lines": 24,
+          "detail": "GET /api/websites/:websiteId/funnels/:funnelId/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/[funnelId]/times/route.ts",
+          "lines": 24,
+          "detail": "GET /api/websites/:websiteId/funnels/:funnelId/times (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/route.ts",
+          "lines": 40,
+          "detail": "GET, POST /api/websites/:websiteId/funnels (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/funnels/stats/route.ts",
+          "lines": 19,
+          "detail": "GET /api/websites/:websiteId/funnels/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/breakdown/route.ts",
+          "lines": 28,
+          "detail": "GET /api/websites/:websiteId/goals/:goalId/breakdown (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/chart/route.ts",
+          "lines": 24,
+          "detail": "GET /api/websites/:websiteId/goals/:goalId/chart (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/route.ts",
+          "lines": 51,
+          "detail": "GET, POST, DELETE /api/websites/:websiteId/goals/:goalId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/stats/route.ts",
+          "lines": 24,
+          "detail": "GET /api/websites/:websiteId/goals/:goalId/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/[goalId]/summary/route.ts",
+          "lines": 24,
+          "detail": "GET /api/websites/:websiteId/goals/:goalId/summary (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/route.ts",
+          "lines": 40,
+          "detail": "GET, POST /api/websites/:websiteId/goals (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/goals/stats/route.ts",
+          "lines": 19,
+          "detail": "GET /api/websites/:websiteId/goals/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/heatmaps/route.ts",
+          "lines": 18,
+          "detail": "GET /api/websites/:websiteId/heatmaps (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/journeys/route.ts",
+          "lines": 18,
+          "detail": "GET /api/websites/:websiteId/journeys (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/metrics/expanded/route.ts",
+          "lines": 65,
+          "detail": "GET /api/websites/:websiteId/metrics/expanded (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/metrics/route.ts",
+          "lines": 75,
+          "detail": "GET /api/websites/:websiteId/metrics (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/pageviews/route.ts",
+          "lines": 70,
+          "detail": "GET /api/websites/:websiteId/pageviews (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/performance/chart/route.ts",
+          "lines": 19,
+          "detail": "GET /api/websites/:websiteId/performance/chart (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/performance/metrics/route.ts",
+          "lines": 28,
+          "detail": "GET /api/websites/:websiteId/performance/metrics (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/performance/stats/route.ts",
+          "lines": 19,
+          "detail": "GET /api/websites/:websiteId/performance/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/recorder/route.ts",
+          "lines": 47,
+          "detail": "OPTIONS, GET /api/websites/:websiteId/recorder (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/[replayId]/route.ts",
+          "lines": 110,
+          "detail": "GET /api/websites/:websiteId/replays/:replayId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/route.ts",
+          "lines": 48,
+          "detail": "GET /api/websites/:websiteId/replays (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/saved/[replayId]/route.ts",
+          "lines": 60,
+          "detail": "GET, POST /api/websites/:websiteId/replays/saved/:replayId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/replays/saved/route.ts",
+          "lines": 40,
+          "detail": "GET /api/websites/:websiteId/replays/saved (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/reset/route.ts",
+          "lines": 25,
+          "detail": "POST /api/websites/:websiteId/reset (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/retention/route.ts",
+          "lines": 18,
+          "detail": "GET /api/websites/:websiteId/retention (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/chart/route.ts",
+          "lines": 34,
+          "detail": "GET /api/websites/:websiteId/revenue/chart (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/metrics/route.ts",
+          "lines": 43,
+          "detail": "GET /api/websites/:websiteId/revenue/metrics (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/sessions/route.ts",
+          "lines": 37,
+          "detail": "GET /api/websites/:websiteId/revenue/sessions (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/revenue/stats/route.ts",
+          "lines": 49,
+          "detail": "GET /api/websites/:websiteId/revenue/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/route.ts",
+          "lines": 128,
+          "detail": "GET, POST, DELETE /api/websites/:websiteId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/segments/[segmentId]/route.ts",
+          "lines": 107,
+          "detail": "GET, POST, DELETE /api/websites/:websiteId/segments/:segmentId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/segments/route.ts",
+          "lines": 81,
+          "detail": "GET, POST /api/websites/:websiteId/segments (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data-pivot/route.ts",
+          "lines": 41,
+          "detail": "GET /api/websites/:websiteId/session-data-pivot (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/array-series/route.ts",
+          "lines": 40,
+          "detail": "GET /api/websites/:websiteId/session-data/array-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/date-series/route.ts",
+          "lines": 39,
+          "detail": "GET /api/websites/:websiteId/session-data/date-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/numeric-series/route.ts",
+          "lines": 47,
+          "detail": "GET /api/websites/:websiteId/session-data/numeric-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/numeric-stats/route.ts",
+          "lines": 39,
+          "detail": "GET /api/websites/:websiteId/session-data/numeric-stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/properties/route.ts",
+          "lines": 39,
+          "detail": "GET /api/websites/:websiteId/session-data/properties (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/property-series/route.ts",
+          "lines": 45,
+          "detail": "GET /api/websites/:websiteId/session-data/property-series (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/stats/route.ts",
+          "lines": 45,
+          "detail": "GET /api/websites/:websiteId/session-data/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/session-data/values/route.ts",
+          "lines": 42,
+          "detail": "GET /api/websites/:websiteId/session-data/values (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/activity/route.ts",
+          "lines": 61,
+          "detail": "GET /api/websites/:websiteId/sessions/:sessionId/activity (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/properties/route.ts",
+          "lines": 25,
+          "detail": "GET /api/websites/:websiteId/sessions/:sessionId/properties (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/replays/route.ts",
+          "lines": 33,
+          "detail": "GET /api/websites/:websiteId/sessions/:sessionId/replays (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/[sessionId]/route.ts",
+          "lines": 87,
+          "detail": "GET, DELETE /api/websites/:websiteId/sessions/:sessionId (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/route.ts",
+          "lines": 34,
+          "detail": "GET /api/websites/:websiteId/sessions (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/stats/route.ts",
+          "lines": 42,
+          "detail": "GET /api/websites/:websiteId/sessions/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/sessions/weekly/route.ts",
+          "lines": 36,
+          "detail": "GET /api/websites/:websiteId/sessions/weekly (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/shares/route.ts",
+          "lines": 77,
+          "detail": "GET, POST /api/websites/:websiteId/shares (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/stats/route.ts",
+          "lines": 42,
+          "detail": "GET /api/websites/:websiteId/stats (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/transfer/route.ts",
+          "lines": 50,
+          "detail": "POST /api/websites/:websiteId/transfer (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/utm/metrics/route.ts",
+          "lines": 23,
+          "detail": "GET /api/websites/:websiteId/utm/metrics (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/[websiteId]/values/route.ts",
+          "lines": 64,
+          "detail": "GET /api/websites/:websiteId/values (reads the context argument: params)"
+        },
+        {
+          "file": "src/app/api/websites/charts/route.ts",
+          "lines": 47,
+          "detail": "GET /api/websites/charts"
+        },
+        {
+          "file": "src/app/api/websites/route.ts",
+          "lines": 97,
+          "detail": "GET, POST /api/websites"
+        },
+        {
+          "file": "src/app/mcp/route.ts",
+          "lines": 82,
+          "detail": "OPTIONS, GET, POST, DELETE /mcp (outside /api)"
+        }
+      ]
+    },
+    {
+      "entry": "M4",
+      "construct": "NextResponse.redirect",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(collect)/q/[slug]/route.ts",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "entry": "M4",
+      "construct": "redirect()/notFound() in server code",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/boards/[boardId]/page.tsx",
+          "line": 2,
+          "detail": "throw a 307 Response / NotFoundException from a loader or endpoint"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx",
+          "line": 2,
+          "detail": "throw a 307 Response / NotFoundException from a loader or endpoint"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx",
+          "line": 2,
+          "detail": "throw a 307 Response / NotFoundException from a loader or endpoint"
+        }
+      ]
+    },
+    {
+      "entry": "M7",
+      "construct": "middleware outside the app's root (a build step copies it in?)",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "docker/proxy.ts",
+          "lines": 105,
+          "detail": "exports config.matcher and a middleware function"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "async server layout (data → layout.loader.ts)",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/layout.tsx"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "generateMetadata export",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/layout.tsx",
+          "line": 61,
+          "detail": "dynamic: <Title>/<Meta> from loader data"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "metadata export",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/admin/layout.tsx",
+          "line": 12,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/admin/security/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/admin/teams/[teamId]/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/admin/teams/page.tsx",
+          "line": 7,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/admin/users/[userId]/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/admin/users/page.tsx",
+          "line": 7,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/[websiteId]/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/page.tsx",
+          "line": 7,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/design/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/edit/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/page.tsx",
+          "line": 15,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/boards/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/page.tsx",
+          "line": 20,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/dashboard/edit/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/dashboard/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/layout.tsx",
+          "line": 13,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/edit/page.tsx",
+          "line": 16,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/page.tsx",
+          "line": 16,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/links/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/edit/page.tsx",
+          "line": 16,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/page.tsx",
+          "line": 16,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/pixels/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/api-keys/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/layout.tsx",
+          "line": 12,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/preferences/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/profile/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/security/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/[teamId]/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/[websiteId]/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/teams/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/attribution/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/breakdown/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/funnels/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/goals/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/journeys/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/performance/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/retention/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/utm/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/cohorts/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/compare/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/[issueId]/page.tsx",
+          "line": 11,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/events/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx",
+          "line": 16,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/layout.tsx",
+          "line": 29,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/realtime/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/[replayId]/page.tsx",
+          "line": 14,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx",
+          "line": 16,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/segments/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx",
+          "line": 14,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/page.tsx",
+          "line": 10,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/(main)/websites/page.tsx",
+          "line": 8,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/login/page.tsx",
+          "line": 14,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/login/two-factor/page.tsx",
+          "line": 17,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        },
+        {
+          "file": "src/app/logout/page.tsx",
+          "line": 14,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "root layout",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/layout.tsx",
+          "lines": 71
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "types of next (Metadata, NextConfig...)",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/admin/layout.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/admin/security/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/admin/teams/[teamId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/admin/teams/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/admin/users/[userId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/admin/users/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/[websiteId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/design/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/edit/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/boards/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/dashboard/edit/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/dashboard/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/layout.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/edit/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/links/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/edit/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/pixels/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/api-keys/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/layout.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/preferences/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/profile/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/security/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/[teamId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/[websiteId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/teams/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/attribution/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/breakdown/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/funnels/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/goals/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/journeys/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/performance/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/retention/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/utm/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/cohorts/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/compare/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/[issueId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/events/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/layout.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/realtime/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/[replayId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/segments/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/(main)/websites/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/layout.tsx",
+          "line": 2,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/login/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/login/two-factor/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "src/app/logout/page.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        }
+      ]
+    },
+    {
+      "entry": "M10",
+      "construct": "async server layout (data → layout.loader.ts)",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/websites/[websiteId]/layout.tsx"
+        },
+        {
+          "file": "src/app/share/[slug]/layout.tsx"
+        }
+      ]
+    },
+    {
+      "entry": "M10",
+      "construct": "route group layout",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/layout.tsx",
+          "lines": 18,
+          "detail": "(main)"
+        }
+      ]
+    },
+    {
+      "entry": "M11",
+      "construct": "pages",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/admin/security/page.tsx",
+          "lines": 10,
+          "detail": "/admin/security"
+        },
+        {
+          "file": "src/app/(main)/admin/teams/[teamId]/page.tsx",
+          "lines": 12,
+          "detail": "/admin/teams/:teamId"
+        },
+        {
+          "file": "src/app/(main)/admin/teams/page.tsx",
+          "lines": 9,
+          "detail": "/admin/teams"
+        },
+        {
+          "file": "src/app/(main)/admin/users/[userId]/page.tsx",
+          "lines": 12,
+          "detail": "/admin/users/:userId"
+        },
+        {
+          "file": "src/app/(main)/admin/users/page.tsx",
+          "lines": 9,
+          "detail": "/admin/users"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/[websiteId]/page.tsx",
+          "lines": 12,
+          "detail": "/admin/websites/:websiteId"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/page.tsx",
+          "lines": 9,
+          "detail": "/admin/websites"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/design/page.tsx",
+          "lines": 12,
+          "detail": "/boards/:boardId/design"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/edit/page.tsx",
+          "lines": 12,
+          "detail": "/boards/:boardId/edit"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/page.tsx",
+          "lines": 17,
+          "detail": "/boards/:boardId"
+        },
+        {
+          "file": "src/app/(main)/boards/create/page.tsx",
+          "lines": 13,
+          "detail": "/boards/create"
+        },
+        {
+          "file": "src/app/(main)/boards/page.tsx",
+          "lines": 10,
+          "detail": "/boards"
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/page.tsx",
+          "lines": 22,
+          "detail": "/console/:websiteId"
+        },
+        {
+          "file": "src/app/(main)/dashboard/edit/page.tsx",
+          "lines": 10,
+          "detail": "/dashboard/edit"
+        },
+        {
+          "file": "src/app/(main)/dashboard/page.tsx",
+          "lines": 10,
+          "detail": "/dashboard"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/edit/page.tsx",
+          "lines": 18,
+          "detail": "/links/:linkId/edit"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/page.tsx",
+          "lines": 18,
+          "detail": "/links/:linkId"
+        },
+        {
+          "file": "src/app/(main)/links/page.tsx",
+          "lines": 10,
+          "detail": "/links"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/edit/page.tsx",
+          "lines": 18,
+          "detail": "/pixels/:pixelId/edit"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/page.tsx",
+          "lines": 18,
+          "detail": "/pixels/:pixelId"
+        },
+        {
+          "file": "src/app/(main)/pixels/page.tsx",
+          "lines": 10,
+          "detail": "/pixels"
+        },
+        {
+          "file": "src/app/(main)/settings/api-keys/page.tsx",
+          "lines": 10,
+          "detail": "/settings/api-keys"
+        },
+        {
+          "file": "src/app/(main)/settings/preferences/page.tsx",
+          "lines": 10,
+          "detail": "/settings/preferences"
+        },
+        {
+          "file": "src/app/(main)/settings/profile/page.tsx",
+          "lines": 10,
+          "detail": "/settings/profile"
+        },
+        {
+          "file": "src/app/(main)/settings/security/page.tsx",
+          "lines": 10,
+          "detail": "/settings/security"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/[teamId]/page.tsx",
+          "lines": 12,
+          "detail": "/settings/teams/:teamId"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/page.tsx",
+          "lines": 10,
+          "detail": "/settings/teams"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/[websiteId]/page.tsx",
+          "lines": 12,
+          "detail": "/settings/websites/:websiteId"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/page.tsx",
+          "lines": 12,
+          "detail": "/settings/websites"
+        },
+        {
+          "file": "src/app/(main)/teams/page.tsx",
+          "lines": 10,
+          "detail": "/teams"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/attribution/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/attribution"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/breakdown/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/breakdown"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/funnels/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/funnels"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/goals/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/goals"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/heatmaps"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/journeys/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/journeys"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/performance/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/performance"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/retention/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/retention"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/revenue"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/utm/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/utm"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)replays/[sessionId]/page.tsx",
+          "lines": 11,
+          "detail": "/websites/:websiteId/replays/:sessionId"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx",
+          "lines": 11,
+          "detail": "/websites/:websiteId/sessions/:sessionId"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/cohorts/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/cohorts"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/compare/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/compare"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/[issueId]/page.tsx",
+          "lines": 11,
+          "detail": "/websites/:websiteId/errors/:issueId"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/page.tsx",
+          "lines": 8,
+          "detail": "/websites/:websiteId/errors"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/events/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/events"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx",
+          "lines": 18,
+          "detail": "/websites/:websiteId/google-ads"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/realtime/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/realtime"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/[replayId]/page.tsx",
+          "lines": 16,
+          "detail": "/websites/:websiteId/replays/:replayId"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/replays"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx",
+          "lines": 18,
+          "detail": "/websites/:websiteId/search-console"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/segments/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/segments"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx",
+          "lines": 16,
+          "detail": "/websites/:websiteId/sessions/:sessionId"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/sessions"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/page.tsx",
+          "lines": 12,
+          "detail": "/websites/:websiteId/settings"
+        },
+        {
+          "file": "src/app/(main)/websites/page.tsx",
+          "lines": 10,
+          "detail": "/websites"
+        },
+        {
+          "file": "src/app/login/page.tsx",
+          "lines": 16,
+          "detail": "/login"
+        },
+        {
+          "file": "src/app/login/two-factor/page.tsx",
+          "lines": 19,
+          "detail": "/login/two-factor"
+        },
+        {
+          "file": "src/app/logout/page.tsx",
+          "lines": 16,
+          "detail": "/logout"
+        },
+        {
+          "file": "src/app/page.tsx",
+          "lines": 25,
+          "detail": "/"
+        },
+        {
+          "file": "src/app/share/[slug]/[[...path]]/page.tsx",
+          "lines": 5,
+          "detail": "/share/:slug/*path?"
+        },
+        {
+          "file": "src/app/sso/page.tsx",
+          "lines": 10,
+          "detail": "/sso"
+        }
+      ]
+    },
+    {
+      "entry": "M12",
+      "construct": "history.pushState/replaceState called by the app",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/test/navigation.ts",
+          "line": 22,
+          "detail": "usePathname of the compat module follows these calls (Next.js did)"
+        },
+        {
+          "file": "src/tracker/index.test.ts",
+          "line": 839,
+          "detail": "usePathname of the compat module follows these calls (Next.js did)"
+        },
+        {
+          "file": "src/tracker/popstate.test.ts",
+          "line": 31,
+          "detail": "usePathname of the compat module follows these calls (Next.js did)"
+        }
+      ]
+    },
+    {
+      "entry": "M12",
+      "construct": "next/navigation imports",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/UpdateNotice.tsx",
+          "line": 2,
+          "detail": "usePathname"
+        },
+        {
+          "file": "src/app/(main)/admin/teams/AdminTeamsTable.tsx",
+          "line": 2,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/(main)/admin/users/UsersTable.tsx",
+          "line": 2,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/AdminWebsitesTable.tsx",
+          "line": 2,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/page.tsx",
+          "line": 2,
+          "detail": "redirect"
+        },
+        {
+          "file": "src/app/(main)/teams/TeamLeaveButton.tsx",
+          "line": 2,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/(main)/teams/[teamId]/TeamManage.tsx",
+          "line": 2,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx",
+          "line": 2,
+          "detail": "notFound"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx",
+          "line": 2,
+          "detail": "notFound"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/SessionProfileModal.tsx",
+          "line": 3,
+          "detail": "useRouter, useSearchParams"
+        },
+        {
+          "file": "src/app/login/LoginForm.tsx",
+          "line": 12,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/login/LoginPage.tsx",
+          "line": 3,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/login/two-factor/LoginTwoFactorPage.tsx",
+          "line": 14,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/logout/LogoutPage.tsx",
+          "line": 2,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/page.tsx",
+          "line": 5,
+          "detail": "useRouter"
+        },
+        {
+          "file": "src/app/share/ShareProvider.tsx",
+          "line": 3,
+          "detail": "usePathname, useRouter"
+        },
+        {
+          "file": "src/app/share/[slug]/[[...path]]/SharePage.tsx",
+          "line": 3,
+          "detail": "usePathname, useRouter"
+        },
+        {
+          "file": "src/app/sso/SSOPage.tsx",
+          "line": 3,
+          "detail": "useRouter, useSearchParams"
+        },
+        {
+          "file": "src/components/hooks/useNavigation.ts",
+          "line": 1,
+          "detail": "usePathname, useRouter, useSearchParams"
+        },
+        {
+          "file": "src/components/input/ExportButton.tsx",
+          "line": 2,
+          "detail": "useSearchParams"
+        },
+        {
+          "file": "src/components/input/UserButton.tsx",
+          "line": 17,
+          "detail": "useRouter"
+        }
+      ]
+    },
+    {
+      "entry": "M13",
+      "construct": "next/link",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/components/common/Link.tsx",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "entry": "M14",
+      "construct": "client base path read (drop with codemod client-env --drop-base-path NAME)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 65,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 128,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 134,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 145,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/TestConsolePage.tsx",
+          "line": 116,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/TestConsolePage.tsx",
+          "line": 123,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/ShareEditForm.tsx",
+          "line": 45,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
+          "line": 57,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteTrackingCode.tsx",
+          "line": 27,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/app/logout/LogoutPage.tsx",
+          "line": 22,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/common/TypeIcon.tsx",
+          "line": 18,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/common/TypeIcon.tsx",
+          "line": 28,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/queries/useTwoFactorVerifyMutation.ts",
+          "line": 12,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/useCountryNames.ts",
+          "line": 13,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/useLanguageNames.ts",
+          "line": 13,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/hooks/useLocale.ts",
+          "line": 37,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/metrics/WorldMap.tsx",
+          "line": 83,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/share/SharedSharesTable.tsx",
+          "line": 41,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/components/share/SimpleShareEditForm.tsx",
+          "line": 36,
+          "detail": "basePath"
+        },
+        {
+          "file": "src/lib/api-url.ts",
+          "line": 38,
+          "detail": "basePath"
+        }
+      ]
+    },
+    {
+      "entry": "M14",
+      "construct": "client process.env inlined by Next.js (NEXT_PUBLIC_* or next.config env): needs a value in the browser",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 54,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 64,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 130,
+          "detail": "selfTrack"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 133,
+          "detail": "selfTrack"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 140,
+          "detail": "selfRecord"
+        },
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 143,
+          "detail": "selfRecord"
+        },
+        {
+          "file": "src/app/(main)/UpdateNotice.tsx",
+          "line": 21,
+          "detail": "cloudMode"
+        },
+        {
+          "file": "src/app/(main)/admin/AdminLayout.tsx",
+          "line": 9,
+          "detail": "cloudMode"
+        },
+        {
+          "file": "src/app/(main)/links/LinksUpgradePlaceholder.tsx",
+          "line": 14,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/HeatmapsPage.tsx",
+          "line": 45,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/Revenue.tsx",
+          "line": 48,
+          "detail": "defaultCurrency"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/useBoardRevenueCurrency.ts",
+          "line": 5,
+          "detail": "defaultCurrency"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsPage.tsx",
+          "line": 39,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsPage.tsx",
+          "line": 87,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/ReplaysPage.tsx",
+          "line": 45,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/SearchConsolePage.tsx",
+          "line": 27,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/SearchConsolePage.tsx",
+          "line": 58,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/ShareEditForm.tsx",
+          "line": 45,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
+          "line": 56,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
+          "line": 130,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/WebsiteTrackingCode.tsx",
+          "line": 23,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/app/page.tsx",
+          "line": 15,
+          "detail": "cloudMode"
+        },
+        {
+          "file": "src/components/common/Link.tsx",
+          "line": 5,
+          "detail": "cloudMode"
+        },
+        {
+          "file": "src/components/hooks/queries/useAdsConnectionsQuery.ts",
+          "line": 19,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/components/hooks/queries/useGoogleAdsQuery.ts",
+          "line": 59,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/components/hooks/queries/useSearchConsoleQuery.ts",
+          "line": 29,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/components/input/ProfileButton.tsx",
+          "line": 30,
+          "detail": "cloudMode"
+        },
+        {
+          "file": "src/components/input/TeamsButton.tsx",
+          "line": 29,
+          "detail": "cloudMode"
+        },
+        {
+          "file": "src/components/input/TeamsButton.tsx",
+          "line": 32,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/components/input/UserButton.tsx",
+          "line": 49,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/components/share/SharedSharesTable.tsx",
+          "line": 36,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/components/share/SimpleShareEditForm.tsx",
+          "line": 36,
+          "detail": "cloudUrl"
+        },
+        {
+          "file": "src/lib/api-url.ts",
+          "line": 38,
+          "detail": "apiUrl"
+        },
+        {
+          "file": "src/lib/constants.ts",
+          "line": 1,
+          "detail": "currentVersion"
+        },
+        {
+          "file": "src/store/app.ts",
+          "line": 19,
+          "detail": "defaultLocale"
+        }
+      ]
+    },
+    {
+      "entry": "M14",
+      "construct": "client process.env.NODE_ENV (inlined by Next.js; undefined in the Putnami client, F11)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 127,
+          "detail": "NODE_ENV"
+        },
+        {
+          "file": "src/app/(main)/UpdateNotice.tsx",
+          "line": 16,
+          "detail": "NODE_ENV"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "instrumentation",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/instrumentation.ts",
+          "lines": 9,
+          "detail": "OpenTelemetry → telemetry() of Putnami (OTEL_EXPORTER_OTLP_ENDPOINT); client instrumentation → a module the root layout imports"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next.config",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "next.config.ts",
+          "lines": 261
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next.config keys",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "next.config.ts",
+          "detail": "reactStrictMode: M9: drop"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "devIndicators: M15: drop"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "env: M14: build-time env inlining; see client-env"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "basePath: M14: base path; dropped by client-env --drop-base-path, or kept with the router basename (untested)"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "output: M2: `putnami build` makes the executable; drop"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "typescript: M20: drop"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "experimental: M15: drop the flags; check each one for behavior the app relies on"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next.config plugins",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "next.config.ts",
+          "detail": "withNextIntl: drop with the package they come from"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next/font",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/layout.tsx",
+          "line": 3,
+          "detail": "Inter"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next/script",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/App.tsx",
+          "line": 3
+        },
+        {
+          "file": "src/app/(main)/console/[websiteId]/TestConsolePage.tsx",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "entry": "M17",
+      "construct": "build steps besides next build",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "package.json",
+          "detail": "scripts.check:env: node scripts/check-env.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.generate:db:client: prisma generate"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:prisma:client: node scripts/build-prisma-client.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.check:db: node scripts/check-db.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.check:tracker: tsc -p tsconfig.tracker.json --noEmit"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:tracker:script: rollup -c rollup.tracker.config.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:tracker:types: tsc -p tsconfig.tracker.types.json && biome format --write src/tracker/index.d.ts src/tracker/errors.d.ts src/tracker/error-utils.d.ts"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:recorder: rollup -c rollup.recorder.config.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:geo: node scripts/build-geo.js"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.openapi:generate: tsx scripts/generate-openapi.ts"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.generate:api:client: tsx scripts/generate-api-client.ts"
+        },
+        {
+          "file": "package.json",
+          "detail": "scripts.build:packages: pnpm --filter \"./packages/**\" -r build"
+        }
+      ]
+    },
+    {
+      "entry": "M18",
+      "construct": "layout streaming a shell behind Suspense",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/layout.tsx",
+          "detail": "if the oracle shows clicks lost before hydration, mount the shell after hydration (F15)"
+        },
+        {
+          "file": "src/app/layout.tsx",
+          "detail": "if the oracle shows clicks lost before hydration, mount the shell after hydration (F15)"
+        }
+      ]
+    },
+    {
+      "entry": "M19",
+      "construct": "package manager and lockfile",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "pnpm-lock.yaml",
+          "lines": 11154,
+          "detail": "pnpm; 93 direct dependencies"
+        }
+      ]
+    },
+    {
+      "entry": "M20",
+      "construct": "lint config",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "biome.json",
+          "lines": 65,
+          "detail": "keep it as the root biome.json, re-rooted (F16)"
+        }
+      ]
+    },
+    {
+      "entry": "M20",
+      "construct": "tsconfig",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "tsconfig.json",
+          "detail": "paths: {\"@/*\":[\"./src/*\"]}; strict: true; the workspace adds noPropertyAccessFromIndexSignature and noImplicitReturns (F3)"
+        }
+      ]
+    },
+    {
+      "entry": "M20",
+      "construct": "unit test runner",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "vitest.config.ts",
+          "detail": "`putnami test` runs bun test: most vitest/jest APIs work; port mocks and the config's setup files"
+        }
+      ]
+    },
+    {
+      "entry": "X1",
+      "construct": "error file",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/error.tsx",
+          "lines": 23,
+          "detail": "/"
+        }
+      ]
+    },
+    {
+      "entry": "X1",
+      "construct": "not-found file",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/not-found.tsx",
+          "lines": 13,
+          "detail": "/"
+        }
+      ]
+    },
+    {
+      "entry": "X2",
+      "construct": "catch-all page",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/share/[slug]/[[...path]]/page.tsx",
+          "detail": "/share/:slug/*path?: [...param] maps to a [...param] folder of @putnami/web (optional catch-all: also add the parent page)"
+        }
+      ]
+    },
+    {
+      "entry": "X2",
+      "construct": "page async only to read params/searchParams (codemod pages: hooks)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/admin/teams/[teamId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/admin/users/[userId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/admin/websites/[websiteId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/design/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/edit/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/boards/[boardId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/dashboard/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/settings/teams/[teamId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/[websiteId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/settings/websites/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/attribution/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/breakdown/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/funnels/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/goals/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/journeys/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/performance/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/retention/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/revenue/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/utm/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)replays/[sessionId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/cohorts/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/compare/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/[issueId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/errors/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/events/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/google-ads/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/realtime/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/[replayId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/replays/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/search-console/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/segments/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/sessions/page.tsx"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/settings/page.tsx"
+        },
+        {
+          "file": "src/app/login/page.tsx"
+        },
+        {
+          "file": "src/app/login/two-factor/page.tsx"
+        }
+      ]
+    },
+    {
+      "entry": "X2",
+      "construct": "page with server data",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/console/[websiteId]/page.tsx",
+          "detail": "async server component, reads props (params/searchParams)"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/edit/page.tsx",
+          "detail": "async server component, reads props (params/searchParams)"
+        },
+        {
+          "file": "src/app/(main)/links/[linkId]/page.tsx",
+          "detail": "async server component, reads props (params/searchParams)"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/edit/page.tsx",
+          "detail": "async server component, reads props (params/searchParams)"
+        },
+        {
+          "file": "src/app/(main)/pixels/[pixelId]/page.tsx",
+          "detail": "async server component, reads props (params/searchParams)"
+        }
+      ]
+    },
+    {
+      "entry": "X3",
+      "construct": "next/headers",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/layout.tsx",
+          "line": 4,
+          "detail": "headers"
+        }
+      ]
+    },
+    {
+      "entry": "X4",
+      "construct": "nested layout",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/(main)/admin/layout.tsx",
+          "lines": 17,
+          "detail": "/admin"
+        },
+        {
+          "file": "src/app/(main)/settings/layout.tsx",
+          "lines": 17,
+          "detail": "/settings"
+        },
+        {
+          "file": "src/app/(main)/websites/[websiteId]/layout.tsx",
+          "lines": 34,
+          "detail": "/websites/:websiteId"
+        },
+        {
+          "file": "src/app/share/[slug]/layout.tsx",
+          "lines": 13,
+          "detail": "/share/:slug"
+        }
+      ]
+    },
+    {
+      "entry": "X5",
+      "construct": "route segment config",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(collect)/p/[slug]/route.ts",
+          "line": 1,
+          "detail": "dynamic"
+        },
+        {
+          "file": "src/app/(collect)/q/[slug]/route.ts",
+          "line": 1,
+          "detail": "dynamic"
+        },
+        {
+          "file": "src/app/api/auth/subscription/route.ts",
+          "line": 11,
+          "detail": "dynamic"
+        },
+        {
+          "file": "src/app/mcp/route.ts",
+          "line": 10,
+          "detail": "dynamic"
+        }
+      ]
+    },
+    {
+      "entry": "X5",
+      "construct": "route segment config in pages and layouts",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "src/app/login/page.tsx",
+          "line": 4,
+          "detail": "dynamic"
+        },
+        {
+          "file": "src/app/logout/page.tsx",
+          "line": 4,
+          "detail": "dynamic"
+        }
+      ]
+    },
+    {
+      "entry": "X7",
+      "construct": "CSS Modules",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/Heatmap.module.css",
+          "detail": "15 files; supported by @putnami/web"
+        }
+      ]
+    }
+  ],
+  "nextImports": [
+    {
+      "module": "next",
+      "files": 63,
+      "names": [
+        "Metadata"
+      ],
+      "entry": "M9"
+    },
+    {
+      "module": "next/navigation",
+      "files": 21,
+      "names": [
+        "notFound",
+        "redirect",
+        "usePathname",
+        "useRouter",
+        "useSearchParams"
+      ],
+      "entry": "M12"
+    },
+    {
+      "module": "next-intl",
+      "files": 14,
+      "names": [
+        "NextIntlClientProvider",
+        "useTranslations"
+      ],
+      "entry": null
+    },
+    {
+      "module": "next/server",
+      "files": 4,
+      "names": [
+        "NextRequest",
+        "NextResponse",
+        "connection"
+      ],
+      "entry": "M3"
+    },
+    {
+      "module": "next/script",
+      "files": 2,
+      "names": [
+        "default"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "next-intl/plugin",
+      "files": 1,
+      "names": [
+        "default"
+      ],
+      "entry": null
+    },
+    {
+      "module": "next-intl/server",
+      "files": 1,
+      "names": [
+        "getRequestConfig"
+      ],
+      "entry": null
+    },
+    {
+      "module": "next/constants",
+      "files": 1,
+      "names": [
+        "PHASE_PRODUCTION_BUILD"
+      ],
+      "entry": null
+    },
+    {
+      "module": "next/dist/cli/next-start.js",
+      "files": 1,
+      "names": [
+        "default"
+      ],
+      "entry": null
+    },
+    {
+      "module": "next/experimental/testing/server",
+      "files": 1,
+      "names": [
+        "getRewrittenUrl",
+        "isRewrite",
+        "unstable_getResponseFromNextConfig"
+      ],
+      "entry": null
+    },
+    {
+      "module": "next/font/google",
+      "files": 1,
+      "names": [
+        "Inter"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "next/headers",
+      "files": 1,
+      "names": [
+        "headers"
+      ],
+      "entry": "X3"
+    },
+    {
+      "module": "next/link",
+      "files": 1,
+      "names": [
+        "default"
+      ],
+      "entry": "M13"
+    }
+  ],
+  "unknown": [
+    {
+      "construct": "monorepo workspace",
+      "file": "pnpm-workspace.yaml",
+      "detail": "the repository declares workspace packages besides the app",
+      "hint": "the layout command moves one app; each other package becomes its own Putnami project (not automated)"
+    },
+    {
+      "construct": "parallel route",
+      "file": "src/app/(main)/websites/[websiteId]/@modal/(.)replays/[sessionId]/page.tsx",
+      "detail": "slot @modal",
+      "hint": "no equivalent in @putnami/web; render the slots from the parent layout"
+    },
+    {
+      "construct": "intercepting route",
+      "file": "src/app/(main)/websites/[websiteId]/@modal/(.)replays/[sessionId]/page.tsx",
+      "detail": "(.) / (..) segment",
+      "hint": "no equivalent; usually a modal over a route, rebuild with client state"
+    },
+    {
+      "construct": "parallel route",
+      "file": "src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx",
+      "detail": "slot @modal",
+      "hint": "no equivalent in @putnami/web; render the slots from the parent layout"
+    },
+    {
+      "construct": "intercepting route",
+      "file": "src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx",
+      "detail": "(.) / (..) segment",
+      "hint": "no equivalent; usually a modal over a route, rebuild with client state"
+    },
+    {
+      "construct": "parallel route",
+      "file": "src/app/(main)/websites/[websiteId]/@modal/default.tsx",
+      "detail": "slot @modal",
+      "hint": "no equivalent in @putnami/web; render the slots from the parent layout"
+    },
+    {
+      "construct": "default.tsx (parallel routes)",
+      "file": "src/app/(main)/websites/[websiteId]/@modal/default.tsx",
+      "detail": "/websites/:websiteId",
+      "hint": "goes with parallel routes"
+    },
+    {
+      "construct": "route handler built by a factory",
+      "file": "src/app/.well-known/vercel/flags/route.ts",
+      "line": 6,
+      "detail": "export const GET = createFlagsDiscoveryEndpoint(async () => {\n  return getProvi",
+      "hint": "wrap the value in fetchHandler(...) by hand when it is a (Request) => Response function"
+    },
+    {
+      "construct": "NextResponse.rewrite",
+      "file": "docker/proxy.ts",
+      "line": 39,
+      "detail": "rewrite in middleware",
+      "hint": "call the target handler or redirect"
+    },
+    {
+      "construct": "NextResponse.rewrite",
+      "file": "docker/proxy.ts",
+      "line": 53,
+      "detail": "rewrite in middleware",
+      "hint": "call the target handler or redirect"
+    },
+    {
+      "construct": "NextResponse.rewrite",
+      "file": "docker/proxy.ts",
+      "line": 62,
+      "detail": "rewrite in middleware",
+      "hint": "call the target handler or redirect"
+    },
+    {
+      "construct": "next/dist/cli/next-start.js",
+      "file": "scripts/start-env.js",
+      "line": 2,
+      "detail": "",
+      "hint": "a next/* module the kit does not map"
+    },
+    {
+      "construct": "next/server connection",
+      "file": "src/app/layout.tsx",
+      "line": 5,
+      "detail": "not mapped",
+      "hint": "read the request headers instead"
+    },
+    {
+      "construct": "next/constants",
+      "file": "src/instrumentation.ts",
+      "line": 1,
+      "detail": "PHASE_PRODUCTION_BUILD",
+      "hint": "a next/* module the kit does not map"
+    },
+    {
+      "construct": "next/experimental/testing/server",
+      "file": "src/openapi/compatibility-routing.test.ts",
+      "line": 1,
+      "detail": "getRewrittenUrl, isRewrite, unstable_getResponseFromNextConfig",
+      "hint": "a next/* module the kit does not map"
+    },
+    {
+      "construct": "next.config headers",
+      "file": "next.config.ts",
+      "detail": "headers",
+      "hint": "set them in an http() middleware"
+    },
+    {
+      "construct": "next.config rewrites",
+      "file": "next.config.ts",
+      "detail": "rewrites",
+      "hint": "an http() middleware answering a 307/308 or calling the target route"
+    },
+    {
+      "construct": "next.config redirects",
+      "file": "next.config.ts",
+      "detail": "redirects",
+      "hint": "an http() middleware answering a 307/308 or calling the target route"
+    },
+    {
+      "construct": "i18n library next-intl",
+      "file": "package.json",
+      "detail": "4.14.9",
+      "hint": "Next.js-bound i18n: port to the localization of @putnami/web or a framework-free library"
+    },
+    {
+      "construct": "PostCSS plugins",
+      "file": "postcss.config.js",
+      "detail": "plugins other than Tailwind",
+      "hint": "Bun's CSS build has no PostCSS step"
+    }
+  ],
+  "notes": [
+    "Prisma (@prisma/client@^7.10.1) runs under Bun; generate the client in the build (a plugin or a pre-build step) as the build script did.",
+    "Prisma (prisma@^7.10.1) runs under Bun; generate the client in the build (a plugin or a pre-build step) as the build script did."
+  ],
+  "estimate": {
+    "basis": "Estimate, at phase A's manual rates (MAPPING.md costs: a fixed cost per entry met, plus a cost per file or occurrence); unknown constructs at a flat 15 minutes each. The codemods should cut the mechanical share; phase C measures by how much.",
+    "byKind": {
+      "mechanical": 196,
+      "guided": 201,
+      "rewrite": 0
+    },
+    "unknownMinutes": 300,
+    "totalMinutes": 696,
+    "byEntry": [
+      {
+        "entry": "M2",
+        "minutes": 15
+      },
+      {
+        "entry": "M3",
+        "minutes": 84
+      },
+      {
+        "entry": "M4",
+        "minutes": 2
+      },
+      {
+        "entry": "M7",
+        "minutes": 5
+      },
+      {
+        "entry": "M9",
+        "minutes": 69
+      },
+      {
+        "entry": "M10",
+        "minutes": 15
+      },
+      {
+        "entry": "M11",
+        "minutes": 32
+      },
+      {
+        "entry": "M12",
+        "minutes": 9
+      },
+      {
+        "entry": "M13",
+        "minutes": 0.3
+      },
+      {
+        "entry": "M14",
+        "minutes": 9.7
+      },
+      {
+        "entry": "M15",
+        "minutes": 15
+      },
+      {
+        "entry": "M17",
+        "minutes": 24
+      },
+      {
+        "entry": "M18",
+        "minutes": 25
+      },
+      {
+        "entry": "M19",
+        "minutes": 30
+      },
+      {
+        "entry": "M20",
+        "minutes": 10
+      },
+      {
+        "entry": "X1",
+        "minutes": 1
+      },
+      {
+        "entry": "X2",
+        "minutes": 37.5
+      },
+      {
+        "entry": "X3",
+        "minutes": 2
+      },
+      {
+        "entry": "X4",
+        "minutes": 8
+      },
+      {
+        "entry": "X5",
+        "minutes": 0.6
+      },
+      {
+        "entry": "X7",
+        "minutes": 2
+      }
+    ]
+  }
+}
