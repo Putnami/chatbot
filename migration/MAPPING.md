@@ -397,3 +397,27 @@ commit, so that the oracle runs green on it locally:
   against the production executable
   (`putnami build --projects chatbot --types --compile`, started from
   `apps/chatbot` with `NODE_ENV=production PORT=3000`).
+
+## M20: Lint setup (Biome via ultracite, husky) → `putnami lint` with the app's Biome config
+- Files: `biome.jsonc`, `.husky/pre-commit`, `package.json` (`lint-staged`)
+- Before: `ultracite check` / `fix`, run on commit by husky and lint-staged.
+- After: the app's config becomes the root `biome.json` (the one
+  `putnami init` wrote is dropped), with its `files.includes` re-rooted under
+  `apps/chatbot/src/`, the generated `apps/chatbot/schema` and
+  `apps/chatbot/infra` excluded and `css.parser.tailwindDirectives` on;
+  `putnami lint` runs it.
+- Kind: mechanical
+- Cost: in F16.
+- Notes: run `putnami lint --no-fix` first: `--fix` is the default.
+
+## Order of work a tool should follow
+
+1. Pin versions: read the old lockfile, pin direct dependencies, generate
+   `overrides` (M19) — before the first install.
+2. Workspace and project, moves, manifests, tsconfig (M2).
+3. Lint config (M20) before the first `putnami lint`.
+4. Codemods: route handlers (M3, M4), `next/*` imports (M12, M13), base path
+   and client `process.env` (M14), `fetch` cache (M16), pages (M11).
+5. Guided rewrites: auth (M5, M6, M7), server actions (M8), layouts and
+   metadata (M9, M10, M18), services (M15), migrations (M17).
+6. Build (`tsc --noEmit` first: F8), serve, oracle.
