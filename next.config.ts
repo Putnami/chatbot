@@ -39,6 +39,10 @@ const nextConfig: NextConfig = {
         hostname: "*.public.blob.vercel-storage.com",
         protocol: "https",
       },
+      // The local Vercel Blob stand-in the oracle runs against.
+      ...(process.env.VERCEL_BLOB_API_URL
+        ? [{ hostname: new URL(process.env.VERCEL_BLOB_API_URL).hostname }]
+        : []),
     ],
   },
   logging: {

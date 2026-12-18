@@ -32,3 +32,39 @@ do it), guided (a rule with a judgment), rewrite.
   `/api/chat` and renders the mock model's answer word by word (checked in
   Chromium). No CSRF token was needed on the endpoint (CSRF applies to
   `action()`). The 0.7.1 run needed a workaround here; with canary none.
+
+## Oracle (characterization tests), before any migration change
+
+Not a mapping entry; recorded here because phase B reuses it.
+
+- The existing suite (`tests/e2e`, 23 tests) ran green on Next.js once
+  Playwright was pointed at the pre-installed Chromium
+  (`PLAYWRIGHT_CHROMIUM_PATH`; the project pins `@playwright/test` 1.61,
+  whose own browser build is not installed).
+- 47 characterization tests added, 70 in all, green on Next.js at
+  2026-12-18 14:31 UTC: `session.test.ts` (guest session, middleware
+  redirects), `auth-flow.test.ts` (register, sign in, sign out),
+  `api-contract.test.ts` (status, body shape and ownership rules of every
+  API route, upload), `stream-protocol.test.ts` (the UI message stream),
+  `ui-flows.test.ts` (reload, sidebar navigation, vote, visibility, edit,
+  delete, attachment, model cookie). Helpers in `tests/oracle.ts`.
+- `playwright.config.ts` starts whatever `ORACLE_SERVER_COMMAND` names
+  (`pnpm dev` by default), so the tests themselves do not change after the
+  migration.
+- Changes made to the Next.js app before the oracle, both for the test
+  environment only:
+  - `lib/ai/providers.ts`: under test, every chat model id now maps to the
+    mock chat model. Before, `myProvider.languageModel("moonshotai/kimi-k2.5")`
+    threw `NoSuchModelError` and every chat answered
+    `{"type":"error","errorText":"Oops, an error occurred!"}`; the existing
+    suite passed anyway because it only checks that some text appears.
+  - `next.config.ts`: `images.remotePatterns` allows the host of
+    `VERCEL_BLOB_API_URL`, the local Vercel Blob stand-in
+    (`migration/oracle/vercel-blob-mock.mjs`) that the Next.js run of the
+    upload tests uses.
+- Facts the oracle found: the auth pages render no toaster, so a failed
+  sign-in or sign-up shows no message (the tests pin "stays a guest"
+  instead); the sidebar starts collapsed to icons, and the visibility
+  selector only renders when it is expanded.
+- `tests/e2e/model-selector.test.ts › can select a different model` is flaky
+  on Next.js (2 failures in 4 full runs: the option re-renders while it is clicked).
