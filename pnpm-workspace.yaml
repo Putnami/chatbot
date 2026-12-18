@@ -1,4 +1,14 @@
+packages:
+  - apps/*
+
+catalog:
+  "@putnami/application": 0.7.2-20261218123356-e1086d477
+  "@putnami/runtime": 0.7.2-20261218123356-e1086d477
+  "@putnami/storage": 0.7.2-20261218123356-e1086d477
+  "@putnami/web": 0.7.2-20261218123356-e1086d477
+
 allowBuilds:
+  bun: false
   bufferutil: false
   esbuild: false
   sharp: false

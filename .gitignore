@@ -25,3 +25,11 @@ yarn-error.log*
 /playwright/*
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Putnami
+.putnami/
+.gen/
+# Putnami app: machine-local configuration and local storage
+**/conf/.env.local.yaml
+**/conf/.secrets.*.yaml
+**/.data/
