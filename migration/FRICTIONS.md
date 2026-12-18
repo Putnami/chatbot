@@ -12,7 +12,7 @@ upgraded from 0.7.1 with `putnami upgrade --global --channel canary`.
 - Suggested fix: none for Putnami; not a framework issue.
 
 ## F2: Writing the characterization oracle on Next.js
-- When: 2026-12-18 16:41 to 17:07 UTC (turns ~20 to ~45)
+- When: 2026-12-18 16:41 to 17:09 UTC (turns ~20 to ~50)
 - Category: tooling
 - What happened: not a Putnami friction, recorded for the cost split. 54 tests added (`tests/e2e/contract-*.test.ts`, `tests/support/`). Found on the way: the mock provider never streamed a reply (fixed in `lib/ai/providers.ts`), `@vercel/blob` needs a token (a local fake blob API), `next/image` crashes on an unknown host, the auth pages have no toaster, the first register on a cold `next dev` loses its session (one retry), a model-selector click races a re-render.
 - Cost: ~25 turns, ~30 minutes, most of it waiting for 5-minute suite runs.
@@ -75,3 +75,63 @@ upgraded from 0.7.1 with `putnami upgrade --global --channel canary`.
 - Workaround: the autofocus skips when something other than `body` already has the focus (`multimodal-input.tsx`, 4 lines). Users who click fast had the same bug on Next.js.
 - Suggested fix: none required in the framework; a migration guide could warn that hydration timing relative to `load` changes, which surfaces focus and timer races in E2E suites.
 
+## Compared with earlier runs
+
+The two earlier runs are `migration/FRICTIONS.md` and `migration/REPORT.md` on
+`work/adoring-thompson-4y8k45-phase-a` (`@putnami/*` 0.7.1) and
+`work/adoring-thompson-4y8k45-phase-a-canary` (first canary run,
+`0.7.2-20261218123356-e1086d477`). They were read only after this run's
+oracle passed on Putnami (17:37 UTC). This run used CLI
+`0.7.2-20261218162135-a9356ad1d` and `@putnami/*`
+`0.7.2-20261218165805-ea16836d9`.
+
+### Frictions of the earlier runs
+
+| Earlier friction | This run | Evidence |
+|---|---|---|
+| 0.7.1 F1, canary F1: no "Coming from Next.js" guide | still there (not logged) | The installed `migration-guide.md` is about React v1 to v2; I mapped from `AI.md` and the guides instead. |
+| 0.7.1 F2: an endpoint returning a `Response` answers `{}` | gone (as in canary) | Spike (M1) and all 9 route handlers (M3) return the `Response` as is. **New, related**: a *middleware* returning a `Response` crashes with `rawHeaderEntries is not a function` (F7). |
+| 0.7.1 F6: `init` in an existing repository fails; canary F2: init does not wire the project into `pnpm-workspace.yaml` | gone | `putnami init --project chatbot --project-path apps/chatbot --channel canary` wrote `packages: [apps/chatbot]` and the catalog; `putnami install` installed the project. **New**: the project's `tsconfig.json` extends the root Next.js tsconfig (F3). |
+| 0.7.1 F3, canary F4: base tsconfig stricter than moved code, `declaration: true` | changed | This time the base was the old Next.js tsconfig (F3); after copying Putnami's base I turned off the same flags and `declaration` in the project; no TS2742 errors met. |
+| canary F3: `bun-plugin-tailwind` blocked by pnpm's build policy | still there | F4: same `ERR_PNPM_IGNORED_BUILDS`, same `allowBuilds: { bun: true }`. |
+| canary F5: React 19 types against `@types/react` 18 code | still there | Same 3 `RefObject` errors plus Bun's `typeof fetch`; casts (M2). Not logged as a friction. |
+| canary F6: `putnami serve` does not answer at `localhost:3000` | changed | Still true by default (the spike got a proxy at `<project>.localhost:3000`); `putnami serve chatbot --port 3000` puts the app on 3000 (the index moves to 3001), which the oracle used through a root `dev` script. |
+| 0.7.1 F10, canary F7: the session secret cannot come from `AUTH_SECRET` | still there | F6. The first canary run fed it through `CONFIG_DATA`; this run wrote its own signed cookie instead. |
+| canary F8: `layout.loader.ts` missing from `AI.md` | still there, now cheap | `AI.md` still names only `loader.ts`, but the runtime error says exactly what to do ("put its loader in layout.loader.ts beside its layout.tsx"): 1 turn, not logged as a friction. |
+| 0.7.1 F11, canary F9: client code has no `process` | not met | Avoided up front: shared modules read `globalThis.process?.env` (M8). |
+| 0.7.1 F7: route group layouts overwrite the root layout | gone (as in canary) | `(chat)` and `(auth)` layouts nest (M12). |
+| 0.7.1 F9, F13: re-resolved versions, duplicate packages freezing the stream | gone (as in canary) | pnpm and its lockfile kept. |
+| 0.7.1 F12: page CSP cannot be customized | gone (as in canary) | `react({ securityHeaders: { contentSecurityPolicy } })`. |
+| 0.7.1 F14: storage file backend `url()` | gone (as in canary) | `bucket.url(key)` → `/_storage/uploads/<key>`, served by `storageServer()` (M10). |
+| 0.7.1 F15: pages hydrate after `load`; canary: `model-selector` "flaky on Next.js too" | changed, root cause found | Hydration now ends before `load` (~430 ms vs ~474 ms), but the app's 100 ms autofocus fires after `load` and closes a popover the test opened (F9). The first canary run saw this test fail 1 in 5 runs and 2 in 4 on Next.js; this run fixed the race in the app (4 lines) and it passed 20/20 after. |
+| 0.7.1 F16: `putnami lint` ignores `biome.jsonc` | gone (as in canary) | `putnami lint` used the root `biome.jsonc` once its paths were re-rooted. |
+| 0.7.1 F17: the template's test fails once its page is replaced | still there | Replaced by two unit tests of the session cookie; not logged. |
+| 0.7.1 F5: the mock models answer an error for every model | met again | Same fix in `lib/ai/providers.ts`, before the oracle (MAPPING, "Pre-migration changes"). |
+
+New in this run: F3 (init keeps the Next.js tsconfig as the base), F5
+(completion error in `putnami upgrade`), F7 (middleware returning a
+`Response`), F8 (`public/` not served without `staticFiles()`; the earlier
+runs did not log it), F9 (autofocus race). F1 and F2 are not Putnami's.
+
+### Side by side
+
+| | 0.7.1 run | Canary run 1 | Canary run 2 (this one) |
+|---|---|---|---|
+| Putnami | CLI and `@putnami/*` 0.7.1 | `0.7.2-20261218123356-e1086d477` | CLI `0.7.2-20261218162135-a9356ad1d`, `@putnami/*` `0.7.2-20261218165805-ea16836d9` |
+| Package manager | Bun (pnpm lockfile dropped) | pnpm | pnpm |
+| Frictions logged | 17 (15 Putnami) | 9 (8 Putnami) | 9 (6 Putnami, 1 timing race surfaced by Putnami, 2 not Putnami) |
+| Turns, about | 245 | 175 | 175 |
+| Wall time, start to end | 2 h 05 | 1 h 01 | 1 h 05 (16:37 to 17:42) |
+| Characterization: start to oracle commit (spike included) | 50 min (22:35 to 23:25) | 38 min (13:57 to 14:35) | 32 min (16:37 to 17:09) |
+| Migration: oracle commit to oracle green on Putnami | 1 h 00 | 16 min | 12 min to the dev server (17:21), 28 min to the production executable with F8 and F9 fixed (17:37) |
+| Oracle | 23 existing + 48 = 71 | 23 + 47 = 70 | 23 + 54 = 77 |
+| Oracle on Putnami | 71/71, one test changed after the oracle commit | 70/70, no test changed | 77/77 (dev and production), no test changed |
+| Unit tests (`putnami test`) | 7 | 2 | 2 |
+| App-side workarounds left | Fetch adapter, group layouts in the root layout, hydration gate, CSP rewrite, custom file route, 709 `overrides` | `CONFIG_DATA` from `AUTH_SECRET`, pnpm catalog by hand, `allowBuilds: bun` | own signed session cookie, `allowBuilds: bun`, migrations folder lookup for the executable, autofocus guard |
+| Lines added / removed outside tests and generated files | 1,503 / 892 (+522 `overrides`) | 1,235 / 1,051 | 1,509 / 1,151 (includes Biome's import reordering in moved files) |
+
+The characterization step stays the largest fixed cost (30 to 50 minutes in
+all three runs). The migration step shrank from an hour on 0.7.1 to under a
+quarter of an hour to a first green run on both canary builds; what separates
+the two canary runs is mostly what each oracle caught: this run's oracle ran
+against the production executable as well, which exposed F8 and F9.

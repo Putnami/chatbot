@@ -137,3 +137,24 @@ What the oracle found on Next.js, pinned as is:
 - Cost: 1 turn, 1 minute.
 - Notes: an inventory should flag `*.test.ts` files that no runner of the old app ran.
 
+## M15: `public/` served by Next.js → `staticFiles()`
+- Files: `public/` (5 files) and the Open Graph images and favicon moved from `app/` (3)
+- Before: served by Next.js without configuration.
+- After: `.use(staticFiles())` in `main.ts`; the files live in `apps/chatbot/public/`.
+- Kind: mechanical
+- Cost: 1 turn, 3 minutes (F8).
+- Notes: without it every file answers the not-found page; the oracle did not notice.
+
+## M16: Drizzle migrations folder in the compiled executable
+- Files: `lib/db/migrate.ts` (1)
+- Before: `migrate(db, { migrationsFolder: "./lib/db/migrations" })`, run by the build from the repository root.
+- After: the first of `MIGRATIONS_DIR`, the folder beside the module (`import.meta.url`), `src/lib/db/migrations` under the working directory, that holds `meta/_journal.json`.
+- Kind: guided
+- Cost: 1 turn, 2 minutes.
+- Notes: `putnami build --compile` bundles the modules into one file (`/$bunfs/root/...`); data files beside them are not embedded. The executable starts from the project directory, as its `AGENTS.md` says.
+
+## Notes on the oracle after the migration
+
+- No test changed after the oracle commit (`git diff 6e9e619 -- tests playwright.config.ts` is empty). The root `package.json` gained a `dev` script (`putnami serve chatbot --port 3000`), so the oracle's default server command, `pnpm dev`, now starts the Putnami app.
+- One app change was needed for an original test to pass reliably on the production build: the input autofocus no longer steals the focus (F9). It is a behavior fix, not a test change.
+
