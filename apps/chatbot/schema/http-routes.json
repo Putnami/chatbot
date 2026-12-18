@@ -272,6 +272,36 @@
     },
     {
       "match": "exact",
+      "path": "/favicon.ico",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/favicon.ico"
+      }
+    },
+    {
+      "match": "prefix",
+      "path": "/images/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "static-mount",
+        "evidencePath": "public/images"
+      }
+    },
+    {
+      "match": "exact",
       "path": "/login",
       "methods": [
         "GET",
@@ -283,6 +313,36 @@
         "package": "@putnami/web",
         "sourceKind": "file-route",
         "evidencePath": "src/app/(auth)/login/page.tsx"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/opengraph-image.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/opengraph-image.png"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/preview.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/preview.png"
       }
     },
     {
@@ -328,6 +388,36 @@
         "package": "@putnami/web",
         "sourceKind": "file-route",
         "evidencePath": "src/app/(auth)/register/page.tsx"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/theme-color.js",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/theme-color.js"
+      }
+    },
+    {
+      "match": "exact",
+      "path": "/twitter-image.png",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "public-file",
+        "evidencePath": "public/twitter-image.png"
       }
     }
   ]

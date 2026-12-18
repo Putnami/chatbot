@@ -1,4 +1,10 @@
-import { api, application, http, logger } from "@putnami/application";
+import {
+  api,
+  application,
+  http,
+  logger,
+  staticFiles,
+} from "@putnami/application";
 import { storagePlugin, storageServer } from "@putnami/storage";
 import { react } from "@putnami/web";
 import { sessionGuard } from "./lib/auth/middleware";
@@ -34,6 +40,7 @@ export const app = () => {
     .use(logger())
     .use(new MigrationsPlugin())
     .use(server)
+    .use(staticFiles())
     .use(storagePlugin())
     .use(storageServer())
     .use(api({ prefix: "/api" }))

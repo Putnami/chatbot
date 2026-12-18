@@ -59,3 +59,19 @@ upgraded from 0.7.1 with `putnami upgrade --global --channel canary`.
 - Workaround: `HttpResponse.redirect(location, 307)` and `new HttpResponse("pong")`.
 - Suggested fix: accept a `Response` from a middleware as endpoints do (`HttpResponse.from(response)`), or fail with "a middleware must return an HttpResponse".
 
+## F8: `public/` is not served until `staticFiles()` is added, and nothing says so
+- When: 2026-12-18 17:27 UTC (turn ~125)
+- Category: convention
+- What happened: the `typescript-web` template has no `public/` folder and its `main.ts` no `staticFiles()`. The moved `public/` (favicon, Open Graph images, `theme-color.js`, preview images) answered the not-found page (`404`, `text/html`), seen only as a browser console error: `Refused to execute script from '/theme-color.js' because its MIME type ('text/html') is not executable`. The oracle did not catch it.
+- Cost: 1 turn, 3 minutes.
+- Workaround: `.use(staticFiles())` in `main.ts`.
+- Suggested fix: have `react()` serve `public/` by default, or warn at build when a project has a `public/` folder and no `staticFiles()`.
+
+## F9: Hydration ends right before `load`, so the app's 100 ms autofocus lands after it and closes a popover opened at once
+- When: 2026-12-18 17:24 to 17:28 UTC (turns ~115 to ~127)
+- Category: convention
+- What happened: against the production executable, the original test `model-selector.test.ts › can select a different model` failed 3 times in 5 (never on Next.js): the popover opened, then closed ~250 ms later. Probing showed `load` at ~474 ms and the textarea taking the focus at ~530 ms: `multimodal-input.tsx` focuses it in a `setTimeout(100)` after mount, which on Putnami runs after `load`, when Playwright already clicked the model selector. Under `next dev` hydration is slower and the order differs.
+- Cost: 5 turns, ~8 minutes (a 4-minute failed run, then probes).
+- Workaround: the autofocus skips when something other than `body` already has the focus (`multimodal-input.tsx`, 4 lines). Users who click fast had the same bug on Next.js.
+- Suggested fix: none required in the framework; a migration guide could warn that hydration timing relative to `load` changes, which surfaces focus and timer races in E2E suites.
+

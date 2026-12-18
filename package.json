@@ -3,6 +3,9 @@
   "version": "3.1.0",
   "private": true,
   "scripts": {
+    "dev": "putnami serve chatbot --port 3000",
+    "build": "putnami build --projects chatbot --types --compile",
+    "start": "cd apps/chatbot && NODE_ENV=production ../../.putnami/out/apps/chatbot/~build/compile/serve.bundled-linux-x64",
     "check": "ultracite check",
     "fix": "ultracite fix",
     "prepare": "husky",

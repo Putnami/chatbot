@@ -117,7 +117,12 @@ function PureMultimodalInput({
   useEffect(() => {
     if (!hasAutoFocused.current && width) {
       const timer = setTimeout(() => {
-        textareaRef.current?.focus();
+        // Do not steal the focus from what the user focused meanwhile (a
+        // popover opened right after the page loaded would close).
+        const active = document.activeElement;
+        if (!active || active === document.body) {
+          textareaRef.current?.focus();
+        }
         hasAutoFocused.current = true;
       }, 100);
       return () => clearTimeout(timer);
