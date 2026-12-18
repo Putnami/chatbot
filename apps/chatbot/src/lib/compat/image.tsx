@@ -12,6 +12,7 @@ type ImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
 };
 
 export default function Image({
+  alt,
   fill,
   priority: _priority,
   quality: _quality,
@@ -20,11 +21,19 @@ export default function Image({
   ...props
 }: ImageProps) {
   return (
+    // biome-ignore lint/performance/noImgElement: this is the <img> next/image rendered, without its optimizer
     <img
       {...props}
+      alt={alt}
       style={
         fill
-          ? { height: "100%", inset: 0, position: "absolute", width: "100%", ...style }
+          ? {
+              height: "100%",
+              inset: 0,
+              position: "absolute",
+              width: "100%",
+              ...style,
+            }
           : style
       }
     />

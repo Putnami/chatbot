@@ -5,7 +5,10 @@ import type {
   RegisterActionState,
 } from "@/server/auth-actions";
 
-export type { LoginActionState, RegisterActionState };
+export type {
+  LoginActionState,
+  RegisterActionState,
+} from "@/server/auth-actions";
 
 export function login(
   _: LoginActionState,

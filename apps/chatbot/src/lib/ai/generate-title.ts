@@ -1,4 +1,3 @@
-
 import { generateText, type UIMessage } from "ai";
 import { titleModel } from "@/lib/ai/models";
 import { titlePrompt } from "@/lib/ai/prompts";

@@ -1,6 +1,9 @@
 // The data cache of Next.js for `fetch(url, { next: { revalidate } })`: a GET
 // answer is kept in memory for `revalidate` seconds, a failed one is not.
-const cache = new Map<string, { expires: number; response: Promise<Response> }>();
+const cache = new Map<
+  string,
+  { expires: number; response: Promise<Response> }
+>();
 
 export async function fetchWithRevalidate(
   url: string,

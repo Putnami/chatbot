@@ -146,10 +146,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
       }
     });
 
-    fetch(
-      `/api/chat?id=${chatToDelete}`,
-      { method: "DELETE" }
-    );
+    fetch(`/api/chat?id=${chatToDelete}`, { method: "DELETE" });
 
     toast.success("Chat deleted");
   }, [deleteId, mutate, pathname, router]);

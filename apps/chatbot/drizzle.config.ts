@@ -2,7 +2,7 @@ import { config } from "dotenv";
 import { defineConfig } from "drizzle-kit";
 
 config({
-  path: ".env.local",
+  path: "../../.env.local",
 });
 
 export default defineConfig({
@@ -10,6 +10,6 @@ export default defineConfig({
     url: process.env.POSTGRES_URL ?? "",
   },
   dialect: "postgresql",
-  out: "./lib/db/migrations",
-  schema: "./lib/db/schema.ts",
+  out: "./src/lib/db/migrations",
+  schema: "./src/lib/db/schema.ts",
 });

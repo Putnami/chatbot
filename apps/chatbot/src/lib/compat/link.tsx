@@ -7,6 +7,10 @@ type LinkProps = Omit<ComponentProps<typeof RouterLink>, "to" | "prefetch"> & {
   prefetch?: boolean;
 };
 
-export default function Link({ href, prefetch: _prefetch, ...props }: LinkProps) {
+export default function Link({
+  href,
+  prefetch: _prefetch,
+  ...props
+}: LinkProps) {
   return <RouterLink to={href} {...props} />;
 }

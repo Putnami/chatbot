@@ -1,4 +1,4 @@
-import { notFound } from '@putnami/web';
+import { notFound } from "@putnami/web";
 
 export default notFound().render(function NotFoundPage() {
   return (

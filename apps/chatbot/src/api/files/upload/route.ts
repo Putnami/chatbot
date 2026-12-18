@@ -17,56 +17,56 @@ const FileSchema = z.object({
 
 export const POST = fetchHandler(
   async (request: Request) => {
-  const session = await auth();
+    const session = await auth();
 
-  if (!session) {
-    return Response.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  if (request.body === null) {
-    return new Response("Request body is empty", { status: 400 });
-  }
-
-  try {
-    const formData = await request.formData();
-    const file = formData.get("file") as Blob;
-
-    if (!file) {
-      return Response.json({ error: "No file uploaded" }, { status: 400 });
+    if (!session) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const validatedFile = FileSchema.safeParse({ file });
-
-    if (!validatedFile.success) {
-      const errorMessage = validatedFile.error.issues
-        .map((error) => error.message)
-        .join(", ");
-
-      return Response.json({ error: errorMessage }, { status: 400 });
+    if (request.body === null) {
+      return new Response("Request body is empty", { status: 400 });
     }
-
-    const filename = (formData.get("file") as File).name;
-    const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const fileBuffer = await file.arrayBuffer();
 
     try {
-      const data = await putAttachment(
-        safeName,
-        fileBuffer,
-        file.type,
-        new URL(request.url).origin
-      );
+      const formData = await request.formData();
+      const file = formData.get("file") as Blob;
 
-      return Response.json(data);
+      if (!file) {
+        return Response.json({ error: "No file uploaded" }, { status: 400 });
+      }
+
+      const validatedFile = FileSchema.safeParse({ file });
+
+      if (!validatedFile.success) {
+        const errorMessage = validatedFile.error.issues
+          .map((error) => error.message)
+          .join(", ");
+
+        return Response.json({ error: errorMessage }, { status: 400 });
+      }
+
+      const filename = (formData.get("file") as File).name;
+      const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const fileBuffer = await file.arrayBuffer();
+
+      try {
+        const data = await putAttachment(
+          safeName,
+          fileBuffer,
+          file.type,
+          new URL(request.url).origin
+        );
+
+        return Response.json(data);
+      } catch {
+        return Response.json({ error: "Upload failed" }, { status: 500 });
+      }
     } catch {
-      return Response.json({ error: "Upload failed" }, { status: 500 });
+      return Response.json(
+        { error: "Failed to process request" },
+        { status: 500 }
+      );
     }
-  } catch {
-    return Response.json(
-      { error: "Failed to process request" },
-      { status: 500 }
-    );
-  }
-},
+  },
   { maxBodySize: 10 * 1024 * 1024 }
 );

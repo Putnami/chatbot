@@ -28,7 +28,10 @@ function ThemeColor() {
     }
     const update = () => {
       const isDark = html.classList.contains("dark");
-      meta?.setAttribute("content", isDark ? DARK_THEME_COLOR : LIGHT_THEME_COLOR);
+      meta?.setAttribute(
+        "content",
+        isDark ? DARK_THEME_COLOR : LIGHT_THEME_COLOR
+      );
     };
     const observer = new MutationObserver(update);
     observer.observe(html, { attributeFilter: ["class"], attributes: true });
@@ -68,7 +71,10 @@ export default layout().render(function RootLayout() {
         content="Next.js chatbot template using the AI SDK."
         name="description"
       />
-      <Meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport" />
+      <Meta
+        content="width=device-width, initial-scale=1, maximum-scale=1"
+        name="viewport"
+      />
       <Meta content="/opengraph-image.png" property="og:image" />
       <Meta content="/twitter-image.png" name="twitter:image" />
       <ThemeColor />

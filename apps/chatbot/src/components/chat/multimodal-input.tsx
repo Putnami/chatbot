@@ -192,10 +192,7 @@ function PureMultimodalInput({
             action: {
               label: "Delete",
               onClick: () => {
-                fetch(
-                  `/api/chat?id=${chatId}`,
-                  { method: "DELETE" }
-                );
+                fetch(`/api/chat?id=${chatId}`, { method: "DELETE" });
                 router.push("/");
                 toast.success("Chat deleted");
               },
@@ -207,12 +204,9 @@ function PureMultimodalInput({
             action: {
               label: "Delete all",
               onClick: () => {
-                fetch(
-                  `/api/history`,
-                  {
-                    method: "DELETE",
-                  }
-                );
+                fetch("/api/history", {
+                  method: "DELETE",
+                });
                 router.push("/");
                 toast.success("All chats deleted");
               },
@@ -227,11 +221,7 @@ function PureMultimodalInput({
   );
 
   const submitForm = useCallback(() => {
-    window.history.pushState(
-      {},
-      "",
-      `/chat/${chatId}`
-    );
+    window.history.pushState({}, "", `/chat/${chatId}`);
 
     sendMessage({
       parts: [
@@ -272,13 +262,10 @@ function PureMultimodalInput({
     formData.append("file", file);
 
     try {
-      const response = await fetch(
-        `/api/files/upload`,
-        {
-          body: formData,
-          method: "POST",
-        }
-      );
+      const response = await fetch("/api/files/upload", {
+        body: formData,
+        method: "POST",
+      });
 
       if (response.ok) {
         const data = await response.json();
@@ -645,7 +632,7 @@ function PureAttachmentsButton({
   selectedModelId: string;
 }) {
   const { data: modelsResponse } = useSWR(
-    `/api/models`,
+    "/api/models",
     (url: string) => fetch(url).then((r) => r.json()),
     { dedupingInterval: 3_600_000, revalidateOnFocus: false }
   );
@@ -792,7 +779,7 @@ function PureModelSelectorCompact({
 }) {
   const [open, setOpen] = useState(false);
   const { data: modelsData } = useSWR(
-    `/api/models`,
+    "/api/models",
     (url: string) => fetch(url).then((r) => r.json()),
     { dedupingInterval: 3_600_000, revalidateOnFocus: false }
   );

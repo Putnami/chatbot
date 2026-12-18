@@ -18,11 +18,7 @@ function PureSuggestedActions({ chatId, sendMessage }: SuggestedActionsProps) {
   const suggestedActions = suggestions;
   const handleSuggestionClick = useCallback(
     (suggestion: string) => {
-      window.history.pushState(
-        {},
-        "",
-        `/chat/${chatId}`
-      );
+      window.history.pushState({}, "", `/chat/${chatId}`);
       sendMessage({
         parts: [{ text: suggestion, type: "text" }],
         role: "user",

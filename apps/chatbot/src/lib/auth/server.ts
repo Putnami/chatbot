@@ -1,6 +1,11 @@
 // Server-side session of the app, on the cookie sessions of Putnami
 // (`session.cookieSecret` in conf/), in place of next-auth.
-import { deleteSession, setSession, useSession } from "@putnami/application";
+import {
+  deleteSession,
+  setSession,
+  // A read of the request's session, not a React hook.
+  useSession as readSession,
+} from "@putnami/application";
 import { compare } from "bcrypt-ts";
 import { DUMMY_PASSWORD } from "@/lib/constants";
 import { createGuestUser, getUser } from "@/lib/db/queries";
@@ -12,7 +17,7 @@ const SESSION_USER = "user";
 
 /** The session of the current request, or null; the `auth()` of next-auth. */
 export function auth(): Promise<Session | null> {
-  const user = useSession<SessionUser>(SESSION_USER);
+  const user = readSession<SessionUser>(SESSION_USER);
   return Promise.resolve(user ? { user } : null);
 }
 

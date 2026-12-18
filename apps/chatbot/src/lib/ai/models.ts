@@ -71,7 +71,10 @@ export async function getCapabilities(): Promise<
   const results = await Promise.all(
     chatModels.map(async (model) => {
       try {
-        const res = await fetchWithRevalidate(`https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`, 86_400);
+        const res = await fetchWithRevalidate(
+          `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
+          86_400
+        );
         if (!res.ok) {
           return [model.id, { reasoning: false, tools: false, vision: false }];
         }
@@ -122,7 +125,10 @@ export async function getAllGatewayModels(): Promise<
   GatewayModelWithCapabilities[]
 > {
   try {
-    const res = await fetchWithRevalidate("https://ai-gateway.vercel.sh/v1/models", 86_400);
+    const res = await fetchWithRevalidate(
+      "https://ai-gateway.vercel.sh/v1/models",
+      86_400
+    );
     if (!res.ok) {
       return [];
     }
@@ -204,7 +210,10 @@ export async function getModelAvailability(
   }
 
   try {
-    const res = await fetchWithRevalidate(`https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`, 60);
+    const res = await fetchWithRevalidate(
+      `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
+      60
+    );
     if (!res.ok) {
       return "unknown";
     }

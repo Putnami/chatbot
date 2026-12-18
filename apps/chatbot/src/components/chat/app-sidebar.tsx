@@ -74,7 +74,7 @@ export function AppSidebar({ user }: { user: User | undefined }) {
       revalidate: false,
     });
 
-    fetch(`/api/history`, {
+    fetch("/api/history", {
       method: "DELETE",
     });
 

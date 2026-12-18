@@ -5,7 +5,9 @@
     "apps/*"
   ],
   "scripts": {
-    "test:e2e": "PLAYWRIGHT=True playwright test",
+    "build:e2e": "putnami build --projects chatbot --types --compile",
+    "serve:e2e": "cd apps/chatbot && NODE_ENV=production PORT=${PORT:-3000} ../../.putnami/out/apps/chatbot/~build/compile/serve.bundled-linux-x64",
+    "test:e2e": "PLAYWRIGHT=True E2E_SERVER_COMMAND='bun run serve:e2e' playwright test",
     "check": "ultracite check",
     "fix": "ultracite fix"
   },

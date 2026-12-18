@@ -8,7 +8,9 @@ export async function callServerAction<T>(
   const res = await fetch(`/api/actions/${name}`, {
     body: body instanceof FormData ? body : JSON.stringify(body ?? null),
     headers:
-      body instanceof FormData ? undefined : { "content-type": "application/json" },
+      body instanceof FormData
+        ? undefined
+        : { "content-type": "application/json" },
     method: "POST",
   });
   const payload = await res.json().catch(() => null);

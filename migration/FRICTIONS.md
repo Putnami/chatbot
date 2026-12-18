@@ -254,3 +254,40 @@ written when they happened.
 - Suggested fix: preload the matched page's chunk in the HTML and import it
   eagerly for the first render, so that hydration completes before `load` as
   with other SSR frameworks.
+
+## F16: `putnami lint` rewrites the code with its own style, and ignores `biome.jsonc`
+- When: 00:27 UTC (turn ~240)
+- Category: convention
+- What happened: the first `putnami lint,test,build` reformatted 176 files
+  (single quotes, tabs) and failed on ~60 rules the app had switched off. The
+  `putnami init` of the repository had written a root `biome.json` (the
+  workspace preset) next to the app's `biome.jsonc` (ultracite presets, rules
+  turned off), and `putnami lint` read the `biome.json` only; `--fix` is on by
+  default outside CI. After the `biome.json` was replaced by the app's
+  config, `lint --fix` formatted the generated `schema/http-routes.json`,
+  which the next `build~generate` regenerated and refused as drift
+  ("generated output \"httpRoutes\" ... differs from the bytes present before
+  the task ran"), in a loop.
+- Cost: ~6 turns, 10 minutes, plus a `git checkout` of the 176 files.
+- Workaround: `git checkout -- .`; the app's config renamed to `biome.json`
+  (it has no comments), its `files.includes` exclusions re-rooted under
+  `apps/chatbot/src/`, `css.parser.tailwindDirectives` on, and
+  `apps/chatbot/schema`, `apps/chatbot/infra` and `putnami.lock.json`
+  excluded. Then `putnami lint` passed, its fixes touching only the lines the
+  migration had changed.
+- Suggested fix: `putnami init` in a repository that has a Biome (or ESLint)
+  config should keep it rather than add its own; read `biome.jsonc` too; never
+  format files the build generates; say in the first `lint` output that it
+  wrote files.
+
+## F17: The template's test fails once the template's page is replaced
+- When: 00:29 UTC (turn ~245)
+- Category: convention
+- What happened: `test/app.test.ts` of `typescript-web` asserts the home page
+  contains "Welcome to Putnami"; any migrated app fails it.
+- Cost: 1 turn, 3 minutes.
+- Workaround: replaced by tests of the app (`test/*.test.ts`: the session
+  gate through `createTestApp({ app })`, the Fetch adapter, the error
+  responses).
+- Suggested fix: none needed; a note in the template's README that the test
+  goes with the example page would do.
