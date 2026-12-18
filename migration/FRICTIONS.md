@@ -187,6 +187,10 @@ written when they happened.
 - Suggested fix: a `react({ csp })` option taking `CspOptions` (extra sources,
   merged with the nonce), and a note in `document-management.md` on scripts
   that a third-party library injects inline.
+- Later (00:05 UTC): `react({ securityHeaders })` exists (named in
+  `configuration.md`) but takes a boolean only: `false` drops every security
+  header of the pages, `X-Frame-Options` included, and `http()`'s options
+  still do not reach them. The middleware rewrite stayed.
 
 ## F13: Duplicate package versions froze the streamed answer at its first word
 - When: 23:52 UTC (turn ~185)
@@ -210,3 +214,43 @@ written when they happened.
   workspace adopts a repository with a lockfile of another package manager,
   carry the resolved versions over (`bun pm migrate` does it for a layout that
   does not move), or warn that every transitive version will be re-resolved.
+
+## F14: The file backend's `url()` answers a path on disk; the React plugin shadows `/_storage/*`
+- When: 23:57 UTC (turn ~200)
+- Category: missing-feature
+- What happened: on a public bucket with the file backend, `client.url(key)`
+  returned `/home/user/chatbot/apps/chatbot/.data/storage/attachments/<key>`,
+  not the `GET /_storage/{bucket}/{key}` URL the docs describe for public
+  objects. With that URL built by hand, `storageServer()` answered it only
+  when the request did not accept HTML: with `Accept: */*` (Playwright's
+  request context, `curl`) or a browser navigation, the React plugin answered
+  its not-found page (404 `text/html`); with `Accept: image/png`, the object.
+  `storageServer()` registers `GET /_storage/*` at warmup, and the page
+  fallback wins over the wildcard route.
+- Cost: ~8 turns, 15 minutes.
+- Workaround: an API route `GET /api/files/:key` reads the object from the
+  bucket (`storage("attachments").get(key)`) and streams it;
+  `storageServer()` is not mounted; the key is one path segment.
+- Suggested fix: `url()` of the file backend should answer the
+  `/_storage/...` URL that `storageServer()` serves; routes a plugin
+  registers should win over the page fallback of the React plugin.
+
+## F15: Pages hydrate after the `load` event
+- When: 00:07 UTC (turn ~215)
+- Category: missing-feature
+- What happened: the existing E2E suite clicks as soon as `page.goto()`
+  returns (the `load` event). The router of `@putnami/web` imports the page
+  module (`page: () => import(...)` in the generated application) after the
+  bootstrap script runs, so hydration ends some 20 ms after `load`: a click in
+  that window hit server HTML without handlers (the model selector did not
+  open; a file set on the input before hydration was ignored), and the chat
+  input's 100 ms autofocus, which Next.js ran before `load`, closed a popover
+  the test had just opened. The page chunk is not `modulepreload`ed.
+- Cost: ~10 turns, 25 minutes.
+- Workaround: the root layout renders the chat shell once hydrated (the
+  server sends the skeleton the Next.js app sent first, its Suspense
+  fallback), hides the auth pages until hydrated, and takes pointer events
+  200 ms after hydration (`src/app/layout.tsx`).
+- Suggested fix: preload the matched page's chunk in the HTML and import it
+  eagerly for the first render, so that hydration completes before `load` as
+  with other SSR frameworks.

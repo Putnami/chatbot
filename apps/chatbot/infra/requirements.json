@@ -4,8 +4,7 @@
   "storage": [
     {
       "name": "attachments",
-      "access": "readwrite",
-      "public": true
+      "access": "readwrite"
     }
   ]
 }

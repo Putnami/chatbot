@@ -4,23 +4,13 @@
 import { HttpResponse, type HttpMiddleware } from "@putnami/application";
 import { auth } from "@/lib/auth/server";
 import { guestRegex } from "@/lib/constants";
+import { CONTENT_SECURITY_POLICY } from "./csp";
 
-// The Next.js app sent no Content-Security-Policy. The policy the React
-// plugin of Putnami sets blocks what the app loads: next-themes' inline
-// script, Pyodide from jsDelivr, model logos from models.dev, data: fonts of
-// KaTeX. This one allows them and keeps the rest of the default.
-const CONTENT_SECURITY_POLICY = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https: http:",
-  "font-src 'self' data:",
-  "connect-src 'self' https://cdn.jsdelivr.net",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join("; ");
-
+/**
+ * Replaces the page CSP of the React plugin, which neither `http()` nor
+ * `react()` options can change (`react({ securityHeaders })` is all or
+ * nothing), and keeps the other hardened headers.
+ */
 async function withAppCsp(response: Promise<HttpResponse | undefined>) {
   const res = await response;
   if (res?.getHeader("content-type")?.includes("text/html")) {
@@ -45,7 +35,10 @@ export const sessionGate: HttpMiddleware = async (ctx, next) => {
     });
   }
 
-  if (pathname.startsWith("/api/auth")) {
+  // Attachments are public, as their Vercel Blob URLs were.
+  const isAttachment =
+    ctx.req.method === "GET" && /^\/api\/files\/[^/]+$/.test(pathname);
+  if (pathname.startsWith("/api/auth") || isAttachment) {
     return next();
   }
 

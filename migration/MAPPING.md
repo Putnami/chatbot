@@ -349,3 +349,51 @@ commit, so that the oracle runs green on it locally:
 - Notes: Drizzle stays (out of scope); no `@putnami/database` needed. The
   migrations folder is read from the working directory (the project
   directory under `putnami serve` and for the executable).
+
+## M18: `app/(chat)/layout.tsx` server-rendered shell → mounted after hydration
+- Files: 1 (`app/layout.tsx` of the migrated app)
+- Before: the Next.js layout streamed `SidebarShell` inside
+  `<Suspense fallback={<div className="flex h-dvh bg-sidebar" />}>`
+  (`cacheComponents` on): the static shell first, the chat after; hydration
+  done by `load`.
+- After: the server renders `<div className="flex h-dvh bg-sidebar" />`, the
+  client mounts `<ChatLayout>` once hydrated; the auth pages render on the
+  server but stay hidden until hydrated; the page takes pointer events 200 ms
+  after hydration.
+- Kind: guided (forced by F15)
+- Cost: in F15.
+- Notes: without it, the existing suite's model selector tests failed one run
+  in two. Remove it once pages hydrate before `load`.
+
+## M19: Package manager pnpm → Bun, with the pnpm resolutions kept
+- Files: `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `package.json`, `.husky/`
+- Before: pnpm 12, `pnpm-lock.yaml`, husky + lint-staged running
+  `ultracite fix` on commit.
+- After: Bun (the workspace's `packageManager`), `bun.lock`; root
+  `package.json` `overrides` pin every package the pnpm lockfile resolved to a
+  single version and that the tree still holds (522 entries, generated); the
+  direct dependencies are pinned to their resolved versions. Husky and
+  lint-staged dropped (their hook called `corepack pnpm`); `putnami lint`
+  replaces them.
+- Kind: mechanical (a script reads `pnpm-lock.yaml`; see F9, F13)
+- Cost: ~15 turns, 30 minutes with F9 and F13.
+- Notes: do it before the first install, and wipe `node_modules` after any
+  change of the overrides: the `.bun` store keeps earlier versions.
+
+## Notes on the oracle after the migration
+
+- `tests/e2e/api.test.ts`, "shows stop button during generation", changed
+  once (00:12 UTC): the stop button shows while the chat request has not sent
+  its first byte (`status === "submitted"`). Under `next dev` that took
+  several hundred milliseconds; the Putnami executable sends the first chunk
+  (`data-waiting-status`) within ~80 ms of the click, and the button showed
+  for ~70 ms, between two polls of `toBeVisible`. No user sees a fixed
+  duration there: the test now delays `/api/chat` by one second with
+  `page.route`, as a slow model would, and asserts the same thing. A first
+  attempt that slowed the mock model changed nothing (the waiting status is
+  sent before the model runs) and was reverted.
+- No other test changed since the oracle commit.
+- Oracle green on Putnami at 00:26 UTC: 71 passed, three runs in a row,
+  against the production executable
+  (`putnami build --projects chatbot --types --compile`, started from
+  `apps/chatbot` with `NODE_ENV=production PORT=3000`).

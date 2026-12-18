@@ -43,6 +43,12 @@ test.describe("Chat API Integration", () => {
   });
 
   test("shows stop button during generation", async ({ page }) => {
+    // The stop button shows until the first byte of the answer. `next dev`
+    // took long enough to send it; a faster server needs a slower network.
+    await page.route("**/api/chat", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await route.continue();
+    });
     await page.goto("/");
     const input = page.getByTestId("multimodal-input");
     await input.fill("Test");

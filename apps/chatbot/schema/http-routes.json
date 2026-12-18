@@ -193,6 +193,21 @@
       }
     },
     {
+      "match": "template",
+      "path": "/api/files/{key}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "chatbot",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/files/[key]/get.ts"
+      }
+    },
+    {
       "match": "exact",
       "path": "/api/history",
       "methods": [
