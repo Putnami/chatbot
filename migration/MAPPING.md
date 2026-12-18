@@ -129,3 +129,11 @@ What the oracle found on Next.js, pinned as is:
 - Cost: 1 turn, ~2 minutes.
 - Notes: a build must not touch the database (`owner.building`); the migrations folder is resolved from `import.meta.url`.
 
+## M14: Dead `lib/ai/models.test.ts` → deleted
+- Files: `lib/ai/models.test.ts` (1)
+- Before: a mock-model module named `*.test.ts`, imported by nothing, importing `@/tests/prompts/utils` from the root test folder. Next.js never ran it (Playwright only matches `tests/e2e`).
+- After: deleted. `bun test`, which `putnami test` runs, picks up every `*.test.ts` and failed on its import.
+- Kind: mechanical
+- Cost: 1 turn, 1 minute.
+- Notes: an inventory should flag `*.test.ts` files that no runner of the old app ran.
+
