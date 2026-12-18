@@ -38,6 +38,13 @@ export default defineConfig({
       testMatch: /e2e\/.*.test.ts/,
       use: {
         ...devices["Desktop Chrome"],
+        ...(process.env.PLAYWRIGHT_CHROMIUM_PATH
+          ? {
+              launchOptions: {
+                executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH,
+              },
+            }
+          : {}),
       },
     },
 
@@ -89,12 +96,27 @@ export default defineConfig({
   },
 
   /* Run your local dev server before starting the tests */
-  webServer: {
-    command: "pnpm dev",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
-    url: `${baseURL}/ping`,
-  },
+  webServer: [
+    {
+      /* A local stand-in for the Vercel Blob API, for the file upload tests */
+      command: "node tests/support/fake-blob-server.mjs",
+      reuseExistingServer: true,
+      url: "http://localhost:3999/ping",
+    },
+    {
+      /* E2E_SERVER_COMMAND lets the same suite run against another server, such as a production build */
+      command: process.env.E2E_SERVER_COMMAND ?? "pnpm dev",
+      env: {
+        BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_fakestore_faketoken",
+        PLAYWRIGHT: "True",
+        VERCEL_BLOB_API_URL: "http://localhost:3999",
+        ...(process.env as Record<string, string>),
+      },
+      reuseExistingServer: !process.env.CI,
+      timeout: 120 * 1000,
+      url: `${baseURL}/ping`,
+    },
+  ],
   /* Limit workers to prevent browser crashes */
   workers: process.env.CI ? 2 : 2,
 });
