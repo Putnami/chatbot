@@ -111,8 +111,12 @@ export class Repo {
     return this.appDir() === "src/app" ? "src" : "";
   }
 
+  /** Path aliases that replace the tsconfig's (after a layout move). */
+  aliasOverride?: Alias[];
+
   /** TypeScript `paths` of the root tsconfig, as prefix → target directory. */
   aliases(): Alias[] {
+    if (this.aliasOverride) return this.aliasOverride;
     for (const name of ["tsconfig.json", "jsconfig.json"]) {
       if (!this.exists(name)) continue;
       const config = parseJsonc(this.read(name)) as {
@@ -135,30 +139,10 @@ export class Repo {
    * a package import or a file that does not exist.
    */
   resolveImport(from: string, specifier: string): string | null {
-    let base: string | null = null;
-    if (specifier.startsWith(".")) {
-      base = posix.normalize(posix.join(posix.dirname(from), specifier));
-    } else {
-      for (const alias of this.aliases()) {
-        if (specifier.startsWith(alias.prefix)) {
-          base = posix.normalize(posix.join(alias.target, specifier.slice(alias.prefix.length)));
-          break;
-        }
-      }
-    }
-    if (base === null) return null;
-    base = base.replace(/^\.\//, "");
-    const candidates = [
-      base,
-      ...SOURCE_EXT.map((ext) => base + ext),
-      ...SOURCE_EXT.map((ext) => `${base}/index${ext}`),
-    ];
-    // `./x.js` written for `./x.ts`
-    const jsMatch = base.match(/^(.*)\.(m|c)?jsx?$/);
-    if (jsMatch) candidates.push(`${jsMatch[1]}.ts`, `${jsMatch[1]}.tsx`);
-    const all = new Set(this.files());
-    return candidates.find((c) => all.has(c)) ?? null;
+    if (!this.fileSet) this.fileSet = new Set(this.files());
+    return resolveSpecifier(from, specifier, this.fileSet, this.aliases());
   }
+  private fileSet?: Set<string>;
 
   relative(abs: string): string {
     return relative(this.root, abs).split("\\").join("/");
@@ -206,4 +190,41 @@ export function parseJsonc(text: string): unknown {
 export function lineCount(text: string): number {
   if (!text) return 0;
   return text.endsWith("\n") ? text.split("\n").length - 1 : text.split("\n").length;
+}
+
+/** Resolves an import specifier against a set of files and path aliases. */
+export function resolveSpecifier(from: string, specifier: string, files: Set<string>, aliases: Alias[]): string | null {
+  let base: string | null = null;
+  if (specifier.startsWith(".")) {
+    base = posix.normalize(posix.join(posix.dirname(from), specifier));
+  } else {
+    for (const alias of aliases) {
+      if (specifier.startsWith(alias.prefix)) {
+        base = posix.normalize(posix.join(alias.target || ".", specifier.slice(alias.prefix.length)));
+        break;
+      }
+    }
+  }
+  if (base === null) return null;
+  base = base.replace(/^\.\//, "");
+  const candidates = [base, ...SOURCE_EXT.map((ext) => base + ext), ...SOURCE_EXT.map((ext) => `${base}/index${ext}`)];
+  const jsMatch = base.match(/^(.*)\.(m|c)?jsx?$/);
+  if (jsMatch) candidates.push(`${jsMatch[1]}.ts`, `${jsMatch[1]}.tsx`);
+  return candidates.find((c) => files.has(c)) ?? null;
+}
+
+/** The specifier that reaches `target` from `from`, in the style of `previous`. */
+export function specifierFor(from: string, target: string, previous: string, aliases: Alias[]): string {
+  const hadExt = /\.(m|c)?(t|j)sx?$/.test(previous);
+  const hadIndex = /(^|\/)index$/.test(previous);
+  let path = target;
+  if (!hadExt) path = path.replace(/\.(m|c)?(t|j)sx?$/, "");
+  if (!hadExt && !hadIndex) path = path.replace(/\/index$/, "");
+  if (!previous.startsWith(".")) {
+    const alias = [...aliases].sort((a, b) => b.target.length - a.target.length).find((a) => path.startsWith(a.target));
+    if (alias) return alias.prefix + path.slice(alias.target.length);
+  }
+  let rel = posix.relative(posix.dirname(from), path);
+  if (!rel.startsWith(".")) rel = `./${rel}`;
+  return rel;
 }

@@ -31,7 +31,7 @@ describe("inventory, app/ layout", () => {
 
   test("redirects, pages, layouts, error and loading files", () => {
     expect(items(plan, "M4", "NextResponse.redirect").map((i) => i.file).sort()).toEqual(["app/(shop)/api/items/route.ts", "middleware.ts"]);
-    expect(items(plan, "M11", "pages").length).toBe(3);
+    expect(items(plan, "M11", "pages").length).toBe(4);
     expect(items(plan, "X2", "page with server data")[0]?.file).toBe("app/(shop)/products/[slug]/page.tsx");
     expect(items(plan, "M9", "root layout").length).toBe(1);
     expect(items(plan, "M9", "metadata export").length).toBe(1);

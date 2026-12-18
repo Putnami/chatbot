@@ -22,7 +22,7 @@ export function parseArgs(argv: string[]): Args {
   return { positional, flags };
 }
 
-const VALUE_FLAGS = new Set(["out", "json", "md", "project", "apps-dir", "title", "drop-base-path", "only", "oracle", "reference", "kit-tree", "manifest", "report"]);
+const VALUE_FLAGS = new Set(["json", "out", "json", "md", "project", "apps-dir", "title", "drop-base-path", "only", "oracle", "reference", "kit-tree", "manifest", "report"]);
 
 const HELP = `next-to-putnami: migrate a Next.js App Router app to Putnami TypeScript
 
@@ -35,7 +35,7 @@ Commands
       Pins the direct dependencies to the versions of the lockfile and writes
       root package.json "overrides" for every transitive package resolved to a
       single version. Prints what it could not pin.
-  layout <repo> --project <name> [--apps-dir apps] [--dry-run]
+  layout <repo> --project <name> [--apps-dir apps] [--drop-next-files] [--dry-run]
       Moves the app into apps/<name>/ (route handlers to src/api/), splits the
       manifests, writes the project tsconfig, and records the moves in
       .next-to-putnami.json for the codemods.
@@ -78,6 +78,7 @@ export async function main(argv: string[]): Promise<number> {
         project: need(args.flags.project as string, "--project <name>"),
         appsDir: typeof args.flags["apps-dir"] === "string" ? args.flags["apps-dir"] : "apps",
         dryRun: Boolean(args.flags["dry-run"]),
+        dropNextFiles: Boolean(args.flags["drop-next-files"]),
       });
       console.log(result.text);
       return 0;

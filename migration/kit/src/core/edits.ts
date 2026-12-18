@@ -24,7 +24,8 @@ export class Editor {
     let end = node.getEnd();
     while (end < this.text.length && (this.text[end] === " " || this.text[end] === "\t")) end++;
     if (this.text[end] === "\n") end++;
-    // A leading comment glued to the statement goes with it.
+    // no double blank line where the statement was
+    if (start >= 2 && this.text[start - 1] === "\n" && this.text[start - 2] === "\n" && this.text[end] === "\n") end++;
     this.replace(start, end, "");
   }
   get changed() {
@@ -107,10 +108,38 @@ export function ensureDefaultImport(editor: Editor, sf: ts.SourceFile, specifier
   insertImportLine(editor, sf, `import ${name} from ${q}${specifier}${q}${semi}\n`);
 }
 
-/** Inserts an import line after the last import (after the directives when none). */
+/** Biome-like import groups: builtins, packages, aliases, relative. */
+function importRank(spec: string): number {
+  if (/^(node|bun):/.test(spec)) return 0;
+  if (spec.startsWith(".")) return 3;
+  if (/^(@\/|~\/|#)/.test(spec)) return 2;
+  return 1;
+}
+
+export function compareImports(a: string, b: string): number {
+  return importRank(a) - importRank(b) || (a < b ? -1 : a > b ? 1 : 0);
+}
+
+/**
+ * Inserts an import line among the imports: at its sorted place when the
+ * file's imports are sorted, else after the last one (after the directives
+ * when there is none).
+ */
 export function insertImportLine(editor: Editor, sf: ts.SourceFile, line: string) {
-  const decls = sf.statements.filter((s) => ts.isImportDeclaration(s));
+  const decls = sf.statements.filter((s): s is ts.ImportDeclaration => ts.isImportDeclaration(s));
   const last = decls[decls.length - 1];
+  const spec = line.match(/from\s+["']([^"']+)["']/)?.[1];
+  if (last && spec) {
+    const specs = decls.map((d) => (d.moduleSpecifier as ts.StringLiteral).text);
+    const sorted = specs.every((s, i) => i === 0 || compareImports(specs[i - 1] as string, s) <= 0);
+    if (sorted) {
+      const before = decls.find((d) => compareImports(spec, (d.moduleSpecifier as ts.StringLiteral).text) < 0);
+      if (before) {
+        editor.insert(lineStart(editor.text, before.getStart(sf)), line);
+        return;
+      }
+    }
+  }
   if (last) {
     let end = last.getEnd();
     if (editor.text[end] === "\n") end++;
@@ -125,7 +154,8 @@ export function insertImportLine(editor: Editor, sf: ts.SourceFile, line: string
       if (editor.text[pos] === "\n") pos++;
     } else break;
   }
-  editor.insert(pos, pos === 0 ? line : `${line}`);
+  // a blank line between the new import and the code
+  editor.insert(pos, editor.text[pos] === "\n" || pos >= editor.text.length ? line : `${line}\n`);
 }
 
 /**
