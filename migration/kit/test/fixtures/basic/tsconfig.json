@@ -1,0 +1,7 @@
+{
+  // comments are allowed
+  "compilerOptions": {
+    "strict": true,
+    "paths": { "@/*": ["./*"] },
+  }
+}

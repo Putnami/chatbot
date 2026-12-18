@@ -1,0 +1,1682 @@
+{
+  "tool": "next-to-putnami inventory",
+  "repository": "chatbot at 73550dd",
+  "app": {
+    "appDir": "app",
+    "srcRoot": "",
+    "aliases": [
+      {
+        "prefix": "@/",
+        "target": ""
+      }
+    ],
+    "packageManager": "pnpm@12.17.0",
+    "lockfile": "pnpm-lock.yaml",
+    "routeHandlerPrefix": "/api"
+  },
+  "findings": [
+    {
+      "entry": "M1",
+      "construct": "route handler returning a stream",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "detail": "/api/chat"
+        }
+      ]
+    },
+    {
+      "entry": "M2",
+      "construct": "repository layout",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": ".",
+          "detail": "app dir app; source roots: app, artifacts, components, hooks, lib, migration, tests"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "next/server NextRequest/NextResponse",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/api/auth/guest/route.ts",
+          "line": 1,
+          "detail": "NextResponse"
+        },
+        {
+          "file": "app/(chat)/api/files/upload/route.ts",
+          "line": 2,
+          "detail": "NextResponse"
+        },
+        {
+          "file": "app/(chat)/api/history/route.ts",
+          "line": 1,
+          "detail": "NextRequest"
+        },
+        {
+          "file": "proxy.ts",
+          "line": 1,
+          "detail": "NextRequest"
+        },
+        {
+          "file": "proxy.ts",
+          "line": 1,
+          "detail": "NextResponse"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method DELETE",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "detail": "/api/chat"
+        },
+        {
+          "file": "app/(chat)/api/document/route.ts",
+          "detail": "/api/document"
+        },
+        {
+          "file": "app/(chat)/api/history/route.ts",
+          "detail": "/api/history"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method GET",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/api/auth/[...nextauth]/route.ts",
+          "detail": "/api/auth/*nextauth"
+        },
+        {
+          "file": "app/(auth)/api/auth/guest/route.ts",
+          "detail": "/api/auth/guest"
+        },
+        {
+          "file": "app/(chat)/api/chat/[id]/stream/route.ts",
+          "detail": "/api/chat/:id/stream"
+        },
+        {
+          "file": "app/(chat)/api/document/route.ts",
+          "detail": "/api/document"
+        },
+        {
+          "file": "app/(chat)/api/history/route.ts",
+          "detail": "/api/history"
+        },
+        {
+          "file": "app/(chat)/api/messages/route.ts",
+          "detail": "/api/messages"
+        },
+        {
+          "file": "app/(chat)/api/models/route.ts",
+          "detail": "/api/models"
+        },
+        {
+          "file": "app/(chat)/api/suggestions/route.ts",
+          "detail": "/api/suggestions"
+        },
+        {
+          "file": "app/(chat)/api/vote/route.ts",
+          "detail": "/api/vote"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method PATCH",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(chat)/api/vote/route.ts",
+          "detail": "/api/vote"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler method POST",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/api/auth/[...nextauth]/route.ts",
+          "detail": "/api/auth/*nextauth"
+        },
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "detail": "/api/chat"
+        },
+        {
+          "file": "app/(chat)/api/document/route.ts",
+          "detail": "/api/document"
+        },
+        {
+          "file": "app/(chat)/api/files/upload/route.ts",
+          "detail": "/api/files/upload"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handler module exports a non-method",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "line": 68,
+          "detail": "getStreamContext"
+        }
+      ]
+    },
+    {
+      "entry": "M3",
+      "construct": "route handlers",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/api/auth/[...nextauth]/route.ts",
+          "lines": 1,
+          "detail": "GET, POST /api/auth/*nextauth"
+        },
+        {
+          "file": "app/(auth)/api/auth/guest/route.ts",
+          "lines": 26,
+          "detail": "GET /api/auth/guest"
+        },
+        {
+          "file": "app/(chat)/api/chat/[id]/stream/route.ts",
+          "lines": 3,
+          "detail": "GET /api/chat/:id/stream"
+        },
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "lines": 470,
+          "detail": "POST, DELETE /api/chat"
+        },
+        {
+          "file": "app/(chat)/api/document/route.ts",
+          "lines": 158,
+          "detail": "GET, POST, DELETE /api/document"
+        },
+        {
+          "file": "app/(chat)/api/files/upload/route.ts",
+          "lines": 66,
+          "detail": "POST /api/files/upload"
+        },
+        {
+          "file": "app/(chat)/api/history/route.ts",
+          "lines": 49,
+          "detail": "GET, DELETE /api/history"
+        },
+        {
+          "file": "app/(chat)/api/messages/route.ts",
+          "lines": 43,
+          "detail": "GET /api/messages"
+        },
+        {
+          "file": "app/(chat)/api/models/route.ts",
+          "lines": 20,
+          "detail": "GET /api/models"
+        },
+        {
+          "file": "app/(chat)/api/suggestions/route.ts",
+          "lines": 37,
+          "detail": "GET /api/suggestions"
+        },
+        {
+          "file": "app/(chat)/api/vote/route.ts",
+          "lines": 92,
+          "detail": "GET, PATCH /api/vote"
+        }
+      ]
+    },
+    {
+      "entry": "M4",
+      "construct": "NextResponse.redirect",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/api/auth/guest/route.ts",
+          "line": 22
+        },
+        {
+          "file": "proxy.ts",
+          "line": 27
+        },
+        {
+          "file": "proxy.ts",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "entry": "M5",
+      "construct": "importers of the next-auth module",
+      "kind": "rewrite",
+      "items": [
+        {
+          "file": "app/(auth)/actions.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(auth)/api/auth/[...nextauth]/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(auth)/api/auth/guest/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/actions.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/api/document/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/api/files/upload/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/api/history/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/api/messages/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/api/suggestions/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/api/vote/route.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "app/(chat)/layout.tsx",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "artifacts/actions.ts",
+          "detail": "imports app/(auth)/auth.ts"
+        },
+        {
+          "file": "components/chat/sign-out-form.tsx",
+          "detail": "imports app/(auth)/auth.ts"
+        }
+      ]
+    },
+    {
+      "entry": "M5",
+      "construct": "next-auth configuration (NextAuth(...))",
+      "kind": "rewrite",
+      "items": [
+        {
+          "file": "app/(auth)/auth.ts",
+          "lines": 99,
+          "line": 38
+        }
+      ]
+    },
+    {
+      "entry": "M5",
+      "construct": "next-auth imports",
+      "kind": "rewrite",
+      "items": [
+        {
+          "file": "app/(auth)/auth.config.ts",
+          "line": 1,
+          "detail": "next-auth: NextAuthConfig"
+        },
+        {
+          "file": "app/(auth)/auth.ts",
+          "line": 2,
+          "detail": "next-auth: DefaultSession"
+        },
+        {
+          "file": "app/(auth)/auth.ts",
+          "line": 4,
+          "detail": "next-auth/providers/credentials: Credentials"
+        },
+        {
+          "file": "components/chat/app-sidebar.tsx",
+          "line": 11,
+          "detail": "next-auth: User"
+        },
+        {
+          "file": "components/chat/sidebar-history.tsx",
+          "line": 6,
+          "detail": "next-auth: User"
+        },
+        {
+          "file": "components/chat/sidebar-user-nav.tsx",
+          "line": 5,
+          "detail": "next-auth: User"
+        },
+        {
+          "file": "lib/ai/tools/create-document.ts",
+          "line": 2,
+          "detail": "next-auth: Session"
+        },
+        {
+          "file": "lib/ai/tools/edit-document.ts",
+          "line": 2,
+          "detail": "next-auth: Session"
+        },
+        {
+          "file": "lib/ai/tools/request-suggestions.ts",
+          "line": 2,
+          "detail": "next-auth: Session"
+        },
+        {
+          "file": "lib/ai/tools/update-document.ts",
+          "line": 2,
+          "detail": "next-auth: Session"
+        },
+        {
+          "file": "lib/artifacts/server.ts",
+          "line": 2,
+          "detail": "next-auth: Session"
+        }
+      ]
+    },
+    {
+      "entry": "M5",
+      "construct": "next-auth package",
+      "kind": "rewrite",
+      "items": [
+        {
+          "file": "package.json",
+          "detail": "next-auth@5.0.0-beta.25"
+        }
+      ]
+    },
+    {
+      "entry": "M5",
+      "construct": "next-auth route handler",
+      "kind": "rewrite",
+      "items": [
+        {
+          "file": "app/(auth)/api/auth/[...nextauth]/route.ts",
+          "lines": 1
+        }
+      ]
+    },
+    {
+      "entry": "M5",
+      "construct": "next-auth/jwt (getToken)",
+      "kind": "rewrite",
+      "items": [
+        {
+          "file": "app/(auth)/api/auth/guest/route.ts",
+          "line": 2,
+          "detail": "read the session with auth() instead"
+        },
+        {
+          "file": "app/(auth)/auth.ts",
+          "line": 3,
+          "detail": "read the session with auth() instead"
+        },
+        {
+          "file": "proxy.ts",
+          "line": 2,
+          "detail": "read the session with auth() instead"
+        }
+      ]
+    },
+    {
+      "entry": "M6",
+      "construct": "next-auth/react imports",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/login/page.tsx",
+          "line": 5,
+          "detail": "useSession"
+        },
+        {
+          "file": "app/(auth)/register/page.tsx",
+          "line": 5,
+          "detail": "useSession"
+        },
+        {
+          "file": "app/layout.tsx",
+          "line": 7,
+          "detail": "SessionProvider"
+        },
+        {
+          "file": "components/chat/sidebar-user-nav.tsx",
+          "line": 6,
+          "detail": "signOut, useSession"
+        }
+      ]
+    },
+    {
+      "entry": "M7",
+      "construct": "middleware",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "proxy.ts",
+          "lines": 51,
+          "detail": "matcher: [\"/\",\"/chat/:id\",\"/api/:path*\",\"/login\",\"/register\",\"/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)\"]"
+        }
+      ]
+    },
+    {
+      "entry": "M8",
+      "construct": "server action call sites",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/login/page.tsx",
+          "detail": "client importer of app/(auth)/actions.ts"
+        },
+        {
+          "file": "app/(auth)/register/page.tsx",
+          "detail": "client importer of app/(auth)/actions.ts"
+        },
+        {
+          "file": "components/chat/message-editor.tsx",
+          "detail": "client importer of app/(chat)/actions.ts"
+        },
+        {
+          "file": "hooks/use-chat-visibility.ts",
+          "detail": "client importer of app/(chat)/actions.ts"
+        },
+        {
+          "file": "artifacts/text/client.tsx",
+          "detail": "client importer of artifacts/actions.ts"
+        }
+      ]
+    },
+    {
+      "entry": "M8",
+      "construct": "server action modules",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/actions.ts",
+          "lines": 84,
+          "detail": "login, register"
+        },
+        {
+          "file": "app/(chat)/actions.ts",
+          "lines": 58,
+          "detail": "saveChatModelAsCookie, deleteTrailingMessages, updateChatVisibility"
+        },
+        {
+          "file": "artifacts/actions.ts",
+          "lines": 19,
+          "detail": "getSuggestions"
+        }
+      ]
+    },
+    {
+      "entry": "M8",
+      "construct": "server actions",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/actions.ts",
+          "line": 18,
+          "detail": "login"
+        },
+        {
+          "file": "app/(auth)/actions.ts",
+          "line": 54,
+          "detail": "register"
+        },
+        {
+          "file": "app/(chat)/actions.ts",
+          "line": 13,
+          "detail": "saveChatModelAsCookie"
+        },
+        {
+          "file": "app/(chat)/actions.ts",
+          "line": 18,
+          "detail": "deleteTrailingMessages"
+        },
+        {
+          "file": "app/(chat)/actions.ts",
+          "line": 40,
+          "detail": "updateChatVisibility"
+        },
+        {
+          "file": "artifacts/actions.ts",
+          "line": 6,
+          "detail": "getSuggestions"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "metadata export",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/layout.tsx",
+          "line": 9,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "metadata file favicon",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/favicon.ico",
+          "detail": "/"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "metadata file opengraph-image",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/opengraph-image.png",
+          "detail": "/"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "metadata file twitter-image",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/twitter-image.png",
+          "detail": "/"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "root layout",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/layout.tsx",
+          "lines": 86
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "types of next (Metadata, NextConfig...)",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/layout.tsx",
+          "line": 1,
+          "detail": "Metadata"
+        },
+        {
+          "file": "next.config.ts",
+          "line": 2,
+          "detail": "NextConfig"
+        }
+      ]
+    },
+    {
+      "entry": "M9",
+      "construct": "viewport export",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/layout.tsx",
+          "line": 15,
+          "detail": "static: <Title>/<Meta> in the layout or page"
+        }
+      ]
+    },
+    {
+      "entry": "M10",
+      "construct": "route group layout",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(auth)/layout.tsx",
+          "lines": 43,
+          "detail": "(auth)"
+        },
+        {
+          "file": "app/(chat)/layout.tsx",
+          "lines": 53,
+          "detail": "(chat)"
+        }
+      ]
+    },
+    {
+      "entry": "M11",
+      "construct": "pages",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/login/page.tsx",
+          "lines": 66,
+          "detail": "/login"
+        },
+        {
+          "file": "app/(auth)/register/page.tsx",
+          "lines": 66,
+          "detail": "/register"
+        },
+        {
+          "file": "app/(chat)/chat/[id]/page.tsx",
+          "lines": 3,
+          "detail": "/chat/:id"
+        },
+        {
+          "file": "app/(chat)/page.tsx",
+          "lines": 3,
+          "detail": "/"
+        }
+      ]
+    },
+    {
+      "entry": "M12",
+      "construct": "history.pushState/replaceState called by the app",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 230,
+          "detail": "usePathname of the compat module follows these calls (Next.js did)"
+        },
+        {
+          "file": "components/chat/suggested-actions.tsx",
+          "line": 21,
+          "detail": "usePathname of the compat module follows these calls (Next.js did)"
+        },
+        {
+          "file": "hooks/use-active-chat.tsx",
+          "line": 228,
+          "detail": "usePathname of the compat module follows these calls (Next.js did)"
+        }
+      ]
+    },
+    {
+      "entry": "M12",
+      "construct": "next/navigation imports",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/login/page.tsx",
+          "line": 4,
+          "detail": "useRouter"
+        },
+        {
+          "file": "app/(auth)/register/page.tsx",
+          "line": 4,
+          "detail": "useRouter"
+        },
+        {
+          "file": "components/chat/app-sidebar.tsx",
+          "line": 10,
+          "detail": "useRouter"
+        },
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 13,
+          "detail": "useRouter"
+        },
+        {
+          "file": "components/chat/preview.tsx",
+          "line": 3,
+          "detail": "useRouter"
+        },
+        {
+          "file": "components/chat/sidebar-history.tsx",
+          "line": 5,
+          "detail": "usePathname, useRouter"
+        },
+        {
+          "file": "components/chat/sidebar-user-nav.tsx",
+          "line": 4,
+          "detail": "useRouter"
+        },
+        {
+          "file": "hooks/use-active-chat.tsx",
+          "line": 6,
+          "detail": "usePathname"
+        }
+      ]
+    },
+    {
+      "entry": "M13",
+      "construct": "next/form",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "components/chat/auth-form.tsx",
+          "line": 1
+        },
+        {
+          "file": "components/chat/sign-out-form.tsx",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "entry": "M13",
+      "construct": "next/image",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "components/chat/preview-attachment.tsx",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "entry": "M13",
+      "construct": "next/link",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(auth)/layout.tsx",
+          "line": 2
+        },
+        {
+          "file": "app/(auth)/login/page.tsx",
+          "line": 3
+        },
+        {
+          "file": "app/(auth)/register/page.tsx",
+          "line": 3
+        },
+        {
+          "file": "components/chat/app-sidebar.tsx",
+          "line": 9
+        },
+        {
+          "file": "components/chat/chat-header.tsx",
+          "line": 4
+        },
+        {
+          "file": "components/chat/sidebar-history-item.tsx",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "entry": "M14",
+      "construct": "client base path read (drop with codemod client-env --drop-base-path NAME)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "components/chat/app-sidebar.tsx",
+          "line": 77,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/artifact.tsx",
+          "line": 98,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/artifact.tsx",
+          "line": 157,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/artifact.tsx",
+          "line": 176,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/document-preview.tsx",
+          "line": 54,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/message-actions.tsx",
+          "line": 48,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/message-actions.tsx",
+          "line": 64,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/message-actions.tsx",
+          "line": 93,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/message-actions.tsx",
+          "line": 109,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 196,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 211,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 233,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 276,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 648,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/multimodal-input.tsx",
+          "line": 795,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/shell.tsx",
+          "line": 110,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/sidebar-history.tsx",
+          "line": 89,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/sidebar-history.tsx",
+          "line": 98,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/sidebar-history.tsx",
+          "line": 150,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/suggested-actions.tsx",
+          "line": 24,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/version-footer.tsx",
+          "line": 59,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "components/chat/version-footer.tsx",
+          "line": 61,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "hooks/use-active-chat.tsx",
+          "line": 88,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "hooks/use-active-chat.tsx",
+          "line": 148,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "hooks/use-active-chat.tsx",
+          "line": 231,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "hooks/use-active-chat.tsx",
+          "line": 251,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        },
+        {
+          "file": "hooks/use-chat-visibility.ts",
+          "line": 22,
+          "detail": "NEXT_PUBLIC_BASE_PATH"
+        }
+      ]
+    },
+    {
+      "entry": "M14",
+      "construct": "client process.env of a server-only variable (undefined in the browser, as under Next.js)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "lib/ai/models.ts",
+          "line": 109,
+          "detail": "IS_DEMO"
+        },
+        {
+          "file": "lib/constants.ts",
+          "line": 6,
+          "detail": "PLAYWRIGHT_TEST_BASE_URL"
+        },
+        {
+          "file": "lib/constants.ts",
+          "line": 7,
+          "detail": "PLAYWRIGHT"
+        },
+        {
+          "file": "lib/constants.ts",
+          "line": 8,
+          "detail": "CI_PLAYWRIGHT"
+        }
+      ]
+    },
+    {
+      "entry": "M14",
+      "construct": "client process.env.NODE_ENV (inlined by Next.js; undefined in the Putnami client, F11)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "components/chat/shell.tsx",
+          "line": 202,
+          "detail": "NODE_ENV"
+        },
+        {
+          "file": "lib/constants.ts",
+          "line": 3,
+          "detail": "NODE_ENV"
+        },
+        {
+          "file": "lib/constants.ts",
+          "line": 4,
+          "detail": "NODE_ENV"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "after() of next/server",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "line": 12,
+          "detail": "a long-running server keeps the promise: call it directly"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "instrumentation",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "instrumentation.ts",
+          "lines": 8,
+          "detail": "OpenTelemetry → telemetry() of Putnami (OTEL_EXPORTER_OTLP_ENDPOINT); client instrumentation → a module the root layout imports"
+        },
+        {
+          "file": "instrumentation-client.ts",
+          "lines": 10,
+          "detail": "OpenTelemetry → telemetry() of Putnami (OTEL_EXPORTER_OTLP_ENDPOINT); client instrumentation → a module the root layout imports"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next.config",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "next.config.ts",
+          "lines": 64
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next.config keys",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "next.config.ts",
+          "detail": "assetPrefix: M14: goes with basePath"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "basePath: M14: base path; dropped by client-env --drop-base-path, or kept with the router basename (untested)"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "cacheComponents: M18: the Suspense shell; see layouts.md"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "devIndicators: M15: drop"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "env: M14: build-time env inlining; see client-env"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "experimental: M15: drop the flags; check each one for behavior the app relies on"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "images: M15: no optimizer; drop (see M13)"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "logging: M15: drop"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "poweredByHeader: M15: drop"
+        },
+        {
+          "file": "next.config.ts",
+          "detail": "reactCompiler: M15: no Babel step in Bun's build; drop"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next.config plugins",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "next.config.ts",
+          "detail": "withBotId: drop with the package they come from"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next/font",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/layout.tsx",
+          "line": 2,
+          "detail": "Geist, Geist_Mono"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "next/script",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/layout.tsx",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "server-only import",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "lib/ai/generate-title.ts",
+          "line": 1,
+          "detail": "remove: the package throws under Bun without the react-server condition"
+        },
+        {
+          "file": "lib/db/queries.ts",
+          "line": 1,
+          "detail": "remove: the package throws under Bun without the react-server condition"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "Vercel package @vercel/blob",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/api/files/upload/route.ts",
+          "line": 1,
+          "detail": "put"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "Vercel package @vercel/functions",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "line": 1,
+          "detail": "geolocation, ipAddress"
+        },
+        {
+          "file": "lib/ai/prompts.ts",
+          "line": 1,
+          "detail": "Geo"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "Vercel package @vercel/otel",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "instrumentation.ts",
+          "line": 2,
+          "detail": "registerOTel"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "Vercel package botid/client/core",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "instrumentation-client.ts",
+          "line": 1,
+          "detail": "initBotId"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "Vercel package botid/next/config",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "next.config.ts",
+          "line": 1,
+          "detail": "withBotId"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "Vercel package botid/server",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "line": 11,
+          "detail": "checkBotId"
+        }
+      ]
+    },
+    {
+      "entry": "M15",
+      "construct": "Vercel packages",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "package.json",
+          "detail": "@vercel/analytics@^2.0.1"
+        },
+        {
+          "file": "package.json",
+          "detail": "@vercel/blob@^0.24.1"
+        },
+        {
+          "file": "package.json",
+          "detail": "@vercel/functions@^3.7.5"
+        },
+        {
+          "file": "package.json",
+          "detail": "@vercel/otel@^1.12.0"
+        },
+        {
+          "file": "package.json",
+          "detail": "botid@^1.5.11"
+        }
+      ]
+    },
+    {
+      "entry": "M16",
+      "construct": "fetch with next options",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "lib/ai/models.ts",
+          "line": 72,
+          "detail": "{ revalidate: 86_400 }"
+        },
+        {
+          "file": "lib/ai/models.ts",
+          "line": 126,
+          "detail": "{ revalidate: 86_400 }"
+        },
+        {
+          "file": "lib/ai/models.ts",
+          "line": 210,
+          "detail": "{ revalidate: 60 }"
+        }
+      ]
+    },
+    {
+      "entry": "M17",
+      "construct": "build-time migrations",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "package.json",
+          "detail": "scripts.build: tsx lib/db/migrate && next build"
+        }
+      ]
+    },
+    {
+      "entry": "M18",
+      "construct": "layout streaming a shell behind Suspense",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/layout.tsx",
+          "detail": "if the oracle shows clicks lost before hydration, mount the shell after hydration (F15)"
+        }
+      ]
+    },
+    {
+      "entry": "M19",
+      "construct": "package manager and lockfile",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "pnpm-lock.yaml",
+          "lines": 9514,
+          "detail": "pnpm@12.17.0; 85 direct dependencies"
+        }
+      ]
+    },
+    {
+      "entry": "M20",
+      "construct": "git hooks",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": ".husky/pre-commit",
+          "detail": "they call the old package manager; `putnami lint` replaces them"
+        }
+      ]
+    },
+    {
+      "entry": "M20",
+      "construct": "lint config",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "biome.jsonc",
+          "lines": 56,
+          "detail": "keep it as the root biome.json, re-rooted (F16)"
+        }
+      ]
+    },
+    {
+      "entry": "M20",
+      "construct": "tsconfig",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "tsconfig.json",
+          "detail": "paths: {\"@/*\":[\"./*\"]}; strict: true; the workspace adds noPropertyAccessFromIndexSignature and noImplicitReturns (F3)"
+        }
+      ]
+    },
+    {
+      "entry": "X3",
+      "construct": "next/headers",
+      "kind": "guided",
+      "items": [
+        {
+          "file": "app/(chat)/actions.ts",
+          "line": 3,
+          "detail": "cookies"
+        },
+        {
+          "file": "app/(chat)/layout.tsx",
+          "line": 1,
+          "detail": "cookies"
+        }
+      ]
+    },
+    {
+      "entry": "X5",
+      "construct": "route segment config",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "app/(chat)/api/chat/route.ts",
+          "line": 50,
+          "detail": "maxDuration"
+        }
+      ]
+    },
+    {
+      "entry": "X7",
+      "construct": "PostCSS config (Tailwind only)",
+      "kind": "mechanical",
+      "items": [
+        {
+          "file": "postcss.config.mjs",
+          "detail": "drop it; install tailwindcss and bun-plugin-tailwind"
+        }
+      ]
+    }
+  ],
+  "nextImports": [
+    {
+      "module": "next-auth",
+      "files": 10,
+      "names": [
+        "DefaultSession",
+        "NextAuthConfig",
+        "Session",
+        "User",
+        "default"
+      ],
+      "entry": "M5"
+    },
+    {
+      "module": "next/navigation",
+      "files": 8,
+      "names": [
+        "usePathname",
+        "useRouter"
+      ],
+      "entry": "M12"
+    },
+    {
+      "module": "next/link",
+      "files": 6,
+      "names": [
+        "default"
+      ],
+      "entry": "M13"
+    },
+    {
+      "module": "next/server",
+      "files": 5,
+      "names": [
+        "NextRequest",
+        "NextResponse",
+        "after"
+      ],
+      "entry": "M3"
+    },
+    {
+      "module": "next-auth/react",
+      "files": 4,
+      "names": [
+        "SessionProvider",
+        "signOut",
+        "useSession"
+      ],
+      "entry": "M6"
+    },
+    {
+      "module": "next-auth/jwt",
+      "files": 3,
+      "names": [
+        "DefaultJWT",
+        "getToken"
+      ],
+      "entry": "M5"
+    },
+    {
+      "module": "@vercel/functions",
+      "files": 2,
+      "names": [
+        "Geo",
+        "geolocation",
+        "ipAddress"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "next",
+      "files": 2,
+      "names": [
+        "Metadata",
+        "NextConfig"
+      ],
+      "entry": "M9"
+    },
+    {
+      "module": "next/form",
+      "files": 2,
+      "names": [
+        "default"
+      ],
+      "entry": "M13"
+    },
+    {
+      "module": "next/headers",
+      "files": 2,
+      "names": [
+        "cookies"
+      ],
+      "entry": "X3"
+    },
+    {
+      "module": "server-only",
+      "files": 2,
+      "names": [],
+      "entry": "M15"
+    },
+    {
+      "module": "@vercel/blob",
+      "files": 1,
+      "names": [
+        "put"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "@vercel/otel",
+      "files": 1,
+      "names": [
+        "registerOTel"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "botid/client/core",
+      "files": 1,
+      "names": [
+        "initBotId"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "botid/next/config",
+      "files": 1,
+      "names": [
+        "withBotId"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "botid/server",
+      "files": 1,
+      "names": [
+        "checkBotId"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "next-auth/providers/credentials",
+      "files": 1,
+      "names": [
+        "default"
+      ],
+      "entry": "M5"
+    },
+    {
+      "module": "next/font/google",
+      "files": 1,
+      "names": [
+        "Geist",
+        "Geist_Mono"
+      ],
+      "entry": "M15"
+    },
+    {
+      "module": "next/image",
+      "files": 1,
+      "names": [
+        "default"
+      ],
+      "entry": "M13"
+    },
+    {
+      "module": "next/script",
+      "files": 1,
+      "names": [
+        "default"
+      ],
+      "entry": "M15"
+    }
+  ],
+  "unknown": [
+    {
+      "construct": "inline server action",
+      "file": "components/chat/sign-out-form.tsx",
+      "line": 5,
+      "detail": "\"use server\" inside a function",
+      "hint": "move the function to a \"use server\" module, then generate server-actions"
+    },
+    {
+      "construct": "next.config redirects",
+      "file": "next.config.ts",
+      "detail": "redirects",
+      "hint": "an http() middleware answering a 307/308 or calling the target route"
+    }
+  ],
+  "notes": [
+    "next-themes injects an inline script: allow it in the page CSP (F12)."
+  ],
+  "estimate": {
+    "basis": "Estimate, at phase A's manual rates (MAPPING.md costs: a fixed cost per entry met, plus a cost per file or occurrence); unknown constructs at a flat 15 minutes each. The codemods should cut the mechanical share; phase C measures by how much.",
+    "byKind": {
+      "mechanical": 102,
+      "guided": 88,
+      "rewrite": 21
+    },
+    "unknownMinutes": 30,
+    "totalMinutes": 241,
+    "byEntry": [
+      {
+        "entry": "M1",
+        "minutes": 0.5
+      },
+      {
+        "entry": "M2",
+        "minutes": 15
+      },
+      {
+        "entry": "M3",
+        "minutes": 8
+      },
+      {
+        "entry": "M4",
+        "minutes": 1.5
+      },
+      {
+        "entry": "M5",
+        "minutes": 21.3
+      },
+      {
+        "entry": "M6",
+        "minutes": 1.2
+      },
+      {
+        "entry": "M7",
+        "minutes": 5
+      },
+      {
+        "entry": "M8",
+        "minutes": 13
+      },
+      {
+        "entry": "M9",
+        "minutes": 9
+      },
+      {
+        "entry": "M10",
+        "minutes": 10
+      },
+      {
+        "entry": "M11",
+        "minutes": 2
+      },
+      {
+        "entry": "M12",
+        "minutes": 5.8
+      },
+      {
+        "entry": "M13",
+        "minutes": 2.3
+      },
+      {
+        "entry": "M14",
+        "minutes": 7.4
+      },
+      {
+        "entry": "M15",
+        "minutes": 33
+      },
+      {
+        "entry": "M16",
+        "minutes": 3
+      },
+      {
+        "entry": "M17",
+        "minutes": 2
+      },
+      {
+        "entry": "M18",
+        "minutes": 25
+      },
+      {
+        "entry": "M19",
+        "minutes": 30
+      },
+      {
+        "entry": "M20",
+        "minutes": 10
+      },
+      {
+        "entry": "X3",
+        "minutes": 4
+      },
+      {
+        "entry": "X5",
+        "minutes": 0.1
+      },
+      {
+        "entry": "X7",
+        "minutes": 2
+      }
+    ]
+  }
+}
