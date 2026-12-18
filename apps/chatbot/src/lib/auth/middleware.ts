@@ -35,7 +35,9 @@ export const guestSessionMiddleware: HttpMiddleware = async (ctx, next) => {
   const session = await auth();
 
   if (!session) {
-    return redirect(`/api/auth/guest?redirectUrl=${encodeURIComponent(pathname)}`);
+    return redirect(
+      `/api/auth/guest?redirectUrl=${encodeURIComponent(pathname)}`
+    );
   }
 
   const isGuest = guestRegex.test(session.user.email ?? "");

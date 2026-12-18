@@ -3,7 +3,6 @@
 import type { UseChatHelpers } from "@ai-sdk/react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { usePathname } from "@/lib/navigation";
 import {
   createContext,
   type Dispatch,
@@ -25,6 +24,7 @@ import { useAutoResume } from "@/hooks/use-auto-resume";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import type { Vote } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
+import { usePathname } from "@/lib/navigation";
 import type { ChatMessage } from "@/lib/types";
 import { fetcher, fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
 
@@ -83,9 +83,7 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
   const [showCreditCardAlert, setShowCreditCardAlert] = useState(false);
 
   const { data: chatData, isLoading } = useSWR(
-    isNewChat
-      ? null
-      : `/api/messages?chatId=${chatId}`,
+    isNewChat ? null : `/api/messages?chatId=${chatId}`,
     fetcher,
     { revalidateOnFocus: false }
   );
@@ -145,7 +143,7 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
       );
     },
     transport: new DefaultChatTransport({
-      api: `/api/chat`,
+      api: "/api/chat",
       fetch: fetchWithErrorHandlers as typeof fetch,
       prepareSendMessagesRequest(request) {
         const lastMessage = request.messages.at(-1);
@@ -225,11 +223,7 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
     const query = params.get("query");
     if (query && !hasAppendedQueryRef.current) {
       hasAppendedQueryRef.current = true;
-      window.history.replaceState(
-        {},
-        "",
-        `/chat/${chatId}`
-      );
+      window.history.replaceState({}, "", `/chat/${chatId}`);
       sendMessage({
         parts: [{ text: query, type: "text" }],
         role: "user" as const,
@@ -247,9 +241,7 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
   const isReadonly = isNewChat ? false : (chatData?.isReadonly ?? false);
 
   const { data: votes } = useSWR<Vote[]>(
-    !isReadonly && messages.length >= 2
-      ? `/api/vote?chatId=${chatId}`
-      : null,
+    !isReadonly && messages.length >= 2 ? `/api/vote?chatId=${chatId}` : null,
     fetcher,
     { revalidateOnFocus: false }
   );

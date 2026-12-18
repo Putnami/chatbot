@@ -25,6 +25,7 @@ export function usePathname(): string {
   const location = useLocation();
   const [pathname, setPathname] = useState(location.pathname);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-read the address bar after each router navigation
   useEffect(() => {
     setPathname(window.location.pathname);
   }, [location.pathname]);

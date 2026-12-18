@@ -2,10 +2,12 @@
   "name": "chatbot-workspace",
   "private": true,
   "scripts": {
+    "dev": "putnami serve chatbot",
+    "build": "putnami build --projects chatbot --types --compile",
     "check": "ultracite check",
     "fix": "ultracite fix",
     "prepare": "husky",
-    "test:e2e": "export PLAYWRIGHT=True && pnpm exec playwright test"
+    "test": "export PLAYWRIGHT=True ORACLE_SERVER_COMMAND=migration/oracle/serve-putnami.sh && pnpm exec playwright test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.2",

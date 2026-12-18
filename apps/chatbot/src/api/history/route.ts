@@ -49,4 +49,4 @@ async function handleDELETE() {
 }
 
 export const GET = endpoint().handle((ctx) => handleGET(ctx.req));
-export const DELETE = endpoint().handle((ctx) => handleDELETE());
+export const DELETE = endpoint().handle(() => handleDELETE());

@@ -43,7 +43,11 @@ export function useSession(): SessionContextValue {
 }
 
 /** next-auth/react's signOut: ends the session, then loads `redirectTo`. */
-export async function signOut({ redirectTo = "/" }: { redirectTo?: string } = {}) {
+export async function signOut({
+  redirectTo = "/",
+}: {
+  redirectTo?: string;
+} = {}) {
   await fetch("/api/auth/signout", { method: "POST" });
   window.location.href = redirectTo;
 }

@@ -3,12 +3,12 @@
 import { useMemo } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
-import { updateChatVisibility } from "@/lib/actions/chat";
 import {
   type ChatHistory,
   getChatHistoryPaginationKey,
 } from "@/components/chat/sidebar-history";
 import type { VisibilityType } from "@/components/chat/visibility-selector";
+import { updateChatVisibility } from "@/lib/actions/chat";
 
 export function useChatVisibility({
   chatId,
@@ -18,9 +18,7 @@ export function useChatVisibility({
   initialVisibilityType: VisibilityType;
 }) {
   const { mutate, cache } = useSWRConfig();
-  const history: ChatHistory = cache.get(
-    `/api/history`
-  )?.data;
+  const history: ChatHistory = cache.get("/api/history")?.data;
 
   const { data: localVisibility, mutate: setLocalVisibility } = useSWR(
     `${chatId}-visibility`,

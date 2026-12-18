@@ -2,8 +2,6 @@
 
 import { isToday, isYesterday, subMonths, subWeeks } from "date-fns";
 import { motion } from "framer-motion";
-import { usePathname, useRouter } from "@/lib/navigation";
-import type { SessionUser as User } from "@/lib/auth";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import useSWRInfinite from "swr/infinite";
@@ -24,7 +22,9 @@ import {
   SidebarMenu,
   useSidebar,
 } from "@/components/ui/sidebar";
+import type { SessionUser as User } from "@/lib/auth";
 import type { Chat } from "@/lib/db/schema";
+import { usePathname, useRouter } from "@/lib/navigation";
 import { fetcher } from "@/lib/utils";
 import { LoaderIcon } from "./icons";
 import { ChatItem } from "./sidebar-history-item";
@@ -146,10 +146,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
       }
     });
 
-    fetch(
-      `/api/chat?id=${chatToDelete}`,
-      { method: "DELETE" }
-    );
+    fetch(`/api/chat?id=${chatToDelete}`, { method: "DELETE" });
 
     toast.success("Chat deleted");
   }, [deleteId, mutate, pathname, router]);

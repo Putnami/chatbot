@@ -17,6 +17,8 @@ export type Session = {
 
 /** The session of the current request, as next-auth's `auth()` answered it. */
 export function auth(): Promise<Session | null> {
+  // useSession of @putnami/application reads the request's session: not a React hook.
+  // biome-ignore lint/correctness/useHookAtTopLevel: not a React hook
   const user = useSession<SessionUser>("user");
   return Promise.resolve(user ? { user } : null);
 }

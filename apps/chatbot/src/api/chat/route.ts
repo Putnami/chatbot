@@ -9,7 +9,6 @@ import {
   toUIMessageStream,
 } from "ai";
 import { createResumableStreamContext } from "resumable-stream";
-import { auth, type UserType } from "@/lib/auth";
 import { entitlementsByUserType } from "@/lib/ai/entitlements";
 import { generateTitleFromUserMessage } from "@/lib/ai/generate-title";
 import {
@@ -26,6 +25,8 @@ import { editDocument } from "@/lib/ai/tools/edit-document";
 import { getWeather } from "@/lib/ai/tools/get-weather";
 import { requestSuggestions } from "@/lib/ai/tools/request-suggestions";
 import { updateDocument } from "@/lib/ai/tools/update-document";
+import { auth, type UserType } from "@/lib/auth";
+import { type PostRequestBody, postRequestBodySchema } from "@/lib/chat-schema";
 import { isProductionEnvironment } from "@/lib/constants";
 import {
   createStreamId,
@@ -44,7 +45,6 @@ import { checkIpRateLimit } from "@/lib/ratelimit";
 import { geolocation, ipAddress } from "@/lib/request-info";
 import type { ChatMessage, WaitingStatusData } from "@/lib/types";
 import { convertToUIMessages, generateUUID } from "@/lib/utils";
-import { type PostRequestBody, postRequestBodySchema } from "@/lib/chat-schema";
 
 export const maxDuration = 60;
 
@@ -68,7 +68,6 @@ function getStreamContext() {
     return null;
   }
 }
-
 
 async function handlePOST(request: Request) {
   let requestBody: PostRequestBody;

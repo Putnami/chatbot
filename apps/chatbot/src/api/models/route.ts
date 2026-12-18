@@ -20,4 +20,4 @@ async function handleGET() {
   return Response.json(curatedCapabilities, { headers });
 }
 
-export const GET = endpoint().handle((ctx) => handleGET());
+export const GET = endpoint().handle(() => handleGET());

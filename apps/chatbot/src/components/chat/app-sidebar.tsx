@@ -6,13 +6,11 @@ import {
   PenSquareIcon,
   TrashIcon,
 } from "lucide-react";
-import Link from "@/components/app-link";
-import { useRouter } from "@/lib/navigation";
-import type { SessionUser as User } from "@/lib/auth";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
+import Link from "@/components/app-link";
 import {
   getChatHistoryPaginationKey,
   SidebarHistory,
@@ -32,6 +30,8 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
+import type { SessionUser as User } from "@/lib/auth";
+import { useRouter } from "@/lib/navigation";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -74,7 +74,7 @@ export function AppSidebar({ user }: { user: User | undefined }) {
       revalidate: false,
     });
 
-    fetch(`/api/history`, {
+    fetch("/api/history", {
       method: "DELETE",
     });
 

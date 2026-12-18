@@ -1,10 +1,6 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": [
-    "ultracite/biome/core",
-    "ultracite/biome/next",
-    "ultracite/biome/react"
-  ],
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"],
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2
@@ -12,11 +8,13 @@
   "files": {
     "includes": [
       "**/*",
-      "!components/ai-elements",
-      "!components/elements",
-      "!components/ui",
-      "!lib/utils.ts",
-      "!hooks/use-mobile.ts"
+      "!**/components/ai-elements",
+      "!**/components/elements",
+      "!**/components/ui",
+      "!**/src/lib/utils.ts",
+      "!**/hooks/use-mobile.ts",
+      "!.agents",
+      "!.claude"
     ]
   },
   "linter": {
