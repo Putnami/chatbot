@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
         protocol: "https",
       },
     ],
+    // Tests upload to a local blob stand-in, a host the optimizer refuses.
+    unoptimized: Boolean(process.env.PLAYWRIGHT),
   },
   logging: {
     fetches: {
