@@ -4,6 +4,7 @@ import {
   http,
   logger,
   securityHeaders,
+  staticFiles,
 } from "@putnami/application";
 import { storagePlugin, storageServer } from "@putnami/storage";
 import { react } from "@putnami/web";
@@ -31,4 +32,6 @@ export const app = () =>
     .use(storagePlugin())
     .use(storageServer())
     .use(api({ prefix: "/api" }))
+    // public/ (favicon, Open Graph images), which Next.js served by itself.
+    .use(staticFiles())
     .use(react({ securityHeaders: false }));

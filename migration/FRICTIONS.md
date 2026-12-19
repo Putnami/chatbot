@@ -164,3 +164,33 @@ Start: 2026-12-19 18:26 UTC. CLI: `putnami 0.7.2-20261219120029-c50acfb7f` (cana
 - Workaround: `react({ securityHeaders: false })` and `securityHeaders({ contentSecurityPolicy })`
   of `@putnami/application`, which still adds the page nonce to `script-src`.
 - Suggested fix: same as F7: match the skill to the resolved package version.
+
+## F13: modules no route imports are left behind without a word
+- When: 2026-12-19 19:40 UTC (turn ~170)
+- Category: tooling
+- What happened: `migrate` copies the modules each ported entry imports. Six files of the app
+  that nothing imports (`components/ai-elements/conversation.tsx`,
+  `components/chat/artifact-messages.tsx`, `sidebar-toggle.tsx`, `sign-out-form.tsx`,
+  `lib/editor/react-renderer.tsx`, `lib/ai/models.test.ts`) were never copied, and went with
+  `apps/chatbot`. `instrumentation.ts`, `lib/db/migrate.ts` and `public/` (no import either) were
+  missing from the plan too; the plan listed the oracle's helpers under `tests/` as shared modules
+  to port into `apps/web/src/tests/`.
+- Cost: 2 turns, 5 minutes (finding them in the reuse count; the dead code was deleted on purpose)
+- Workaround: moved `migrate.ts`, the migrations and `public/` by hand; checked the six were unused.
+- Suggested fix: list in the plan every file of the app that no entry reaches (dead code, build
+  scripts, framework files such as `instrumentation.ts`, `public/`), and leave test folders out.
+
+## F14: `putnami lint` fixes formatting but not import order, and rewrites ignored files
+- When: 2026-12-19 19:47 UTC (turn ~180)
+- Category: tooling
+- What happened: after `putnami lint --projects web` "rewrote 34 files", `putnami lint --no-fix`
+  still failed on `Sort these imports` in the 10 migrated route files; the fix pass had also
+  reformatted `apps/web/.data/storage/**.meta.json`, which `.gitignore` lists. A first run failed
+  on `Could not resolve ultracite/biome/core` (the app's Biome preset lived in the deleted Next.js
+  app's devDependencies) then on `Biome couldn't find an ignore file` until the project config
+  said `"root": false`.
+- Cost: 4 turns, 8 minutes
+- Workaround: `ultracite` added to the project's devDependencies, `"root": false`, then
+  `biome check --write src test` once.
+- Suggested fix: apply the assist actions (organize imports) in fix mode, honor the VCS ignore
+  file, and have `migrate`'s codemods emit sorted imports.
