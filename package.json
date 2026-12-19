@@ -3,8 +3,16 @@
   "packageManager": "pnpm@12.17.0",
   "private": true,
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "dotenv": "^17.4.2",
+    "ai": "7.0.15",
+    "date-fns": "^4.4.0",
+    "@types/node": "^24.13.2",
     "@biomejs/biome": "2.5.15",
     "@types/bun": "^1.4.0",
     "typescript": "^6.0.2"
+  },
+  "scripts": {
+    "test:e2e": "playwright test"
   }
 }

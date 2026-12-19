@@ -1,3 +1,4 @@
+import { endpoint } from "@putnami/application";
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -8,7 +9,6 @@ import {
   toUIMessageStream,
 } from "ai";
 import { createResumableStreamContext } from "resumable-stream";
-import { auth, type UserType } from "@/lib/auth";
 import { entitlementsByUserType } from "@/lib/ai/entitlements";
 import { generateTitleFromUserMessage } from "@/lib/ai/generate-title";
 import {
@@ -25,6 +25,7 @@ import { editDocument } from "@/lib/ai/tools/edit-document";
 import { getWeather } from "@/lib/ai/tools/get-weather";
 import { requestSuggestions } from "@/lib/ai/tools/request-suggestions";
 import { updateDocument } from "@/lib/ai/tools/update-document";
+import { auth, type UserType } from "@/lib/auth";
 import { isProductionEnvironment } from "@/lib/constants";
 import {
   createStreamId,
@@ -39,13 +40,15 @@ import {
 } from "@/lib/db/queries";
 import type { DBMessage } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
-import { checkIpRateLimit } from "@/lib/ratelimit";
-import type { ChatMessage, WaitingStatusData } from "@/lib/types";
-import { geolocation, ipAddress } from "@/lib/request-geo";
-import { convertToUIMessages, generateUUID } from "@/lib/utils";
-import { type PostRequestBody, postRequestBodySchema } from "../../lib/chat/api/chat/schema";
-import { endpoint } from "@putnami/application";
 import { toHttpResponse } from "@/lib/http-response";
+import { checkIpRateLimit } from "@/lib/ratelimit";
+import { geolocation, ipAddress } from "@/lib/request-geo";
+import type { ChatMessage, WaitingStatusData } from "@/lib/types";
+import { convertToUIMessages, generateUUID } from "@/lib/utils";
+import {
+  type PostRequestBody,
+  postRequestBodySchema,
+} from "../../lib/chat/api/chat/schema";
 
 const HEALTH_CHECK_DELAY_MS = 9000;
 
@@ -67,8 +70,6 @@ function getStreamContext() {
     return null;
   }
 }
-
-
 
 async function handlePOST(request: Request) {
   let requestBody: PostRequestBody;
@@ -466,5 +467,9 @@ async function handleDELETE(request: Request) {
   return Response.json(deletedChat, { status: 200 });
 }
 
-export const POST = endpoint().handle(async (ctx) => toHttpResponse(await handlePOST(ctx.req)));
-export const DELETE = endpoint().handle(async (ctx) => toHttpResponse(await handleDELETE(ctx.req)));
+export const POST = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handlePOST(ctx.req))
+);
+export const DELETE = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handleDELETE(ctx.req))
+);

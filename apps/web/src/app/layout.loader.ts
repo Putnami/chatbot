@@ -8,7 +8,6 @@ function readCookie(header: string | null, name: string) {
       return decodeURIComponent(rest.join("="));
     }
   }
-  return undefined;
 }
 
 export default loader(async (ctx) => {

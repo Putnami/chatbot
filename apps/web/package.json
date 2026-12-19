@@ -82,7 +82,9 @@
     "@types/bun": "^1.4.0",
     "@types/react": "^19.2.3",
     "@types/react-dom": "^19.2.3",
+    "drizzle-kit": "catalog:",
     "react-refresh": "^0.18.0",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.2",
+    "ultracite": "catalog:"
   }
 }

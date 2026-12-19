@@ -1,5 +1,4 @@
 packages:
-  - apps/chatbot
   - apps/web
 allowBuilds:
   bufferutil: false
@@ -70,6 +69,8 @@ catalog:
   '@types/papaparse': ^5.5.2
   '@types/d3-scale': ^4.0.9
   '@putnami/storage': ^0.7.1
+  ultracite: ^7.8.4
+  drizzle-kit: ^0.31.10
 overrides:
   '@types/react': ^19.2.3
   '@types/react-dom': ^19.2.3

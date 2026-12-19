@@ -152,3 +152,40 @@ Each entry says whether `putnami next plan` / `putnami next migrate` did it, or 
   (model logos), `data:` fonts (KaTeX); `react({ securityHeaders: false })`
 - Kind: guided
 - Cost: 1 turn, 4 minutes
+
+## M13: Drizzle migrations at build time → before the server starts
+- Files: `lib/db/migrate.ts`, `lib/db/migrations/`, `drizzle.config.ts`, the `build` script
+- Before: `"build": "tsx lib/db/migrate && next build"`
+- After: `src/lib/db/migrate.ts` exports `runMigrations()`, awaited in `src/serve.ts` before
+  `bootstrapServe(app)`; the folder is read from the project folder (`src/lib/db/migrations`),
+  where the executable is started.
+- Kind: guided (by hand; `plan` did not list `migrate.ts`, which no route imports)
+- Cost: 1 turn, 3 minutes
+
+## M14: tooling: Biome, TypeScript, Tailwind, the oracle, the commit hook
+- Files: `biome.jsonc`, `tsconfig.json`, `postcss.config.mjs`, `playwright.config.ts`, `.husky/`, `components.json`
+- Before: the app's Biome config with the `ultracite/biome/next` preset, `@/*` on `./*`,
+  Tailwind through PostCSS, `webServer: { command: "pnpm dev" }`, a lint-staged hook.
+- After: `apps/web/biome.jsonc` (`"root": false`, re-rooted on `src/`, Next preset dropped,
+  `schema`/`infra`/migrations excluded), `@/*` on `./src/*` with `allowJs` and three strict
+  flags off, `@types/react` 19 pinned in `pnpm-workspace.yaml` overrides, `bun-plugin-tailwind`
+  in place of PostCSS (the `@source` path re-rooted), the oracle at the repository root with
+  `PLAYWRIGHT_WEB_SERVER` (default `putnami serve web --port 3000`), the hook removed (it ran
+  `ultracite fix` of the Next.js app).
+- Kind: guided
+- Cost: 4 turns, 10 minutes
+- Notes: `putnami lint` (fix mode) formats but does not apply Biome's import sorting, which
+  `--no-fix` then reports; `biome check --write` did it. It also rewrote the ignored
+  `.data/storage/**.meta.json` files.
+
+## M15: one oracle test changed: the stop button test pinned a duration
+- Files: `tests/e2e/api.test.ts` ("shows stop button during generation")
+- Before: send, then `expect(stopButton).toBeVisible({ timeout: 5000 })`
+- After: the same, after `page.route("**/api/chat", ...)` holds the request for 1 s
+- Kind: guided
+- Cost: 2 turns, 6 minutes
+- Notes: on the production executable the mock model's 7-word reply streams in ~70 ms
+  (measured: the button shows at ~70 ms and hides at ~140 ms after the click), shorter than the
+  assertion's polling interval; the test failed 1 run in 3. Under `next dev` the same request took
+  long enough. No user sees the difference: the test pinned the server's speed. This is the only
+  change to the oracle since the oracle commit; the delay is set in the test, not in the app.

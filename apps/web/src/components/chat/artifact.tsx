@@ -172,18 +172,15 @@ function PureArtifact({
             return currentDocuments;
           }
 
-          await fetch(
-            `/api/document?id=${artifact.documentId}`,
-            {
-              body: JSON.stringify({
-                content: updatedContent,
-                isManualEdit: true,
-                kind: artifact.kind,
-                title: artifact.title,
-              }),
-              method: "POST",
-            }
-          );
+          await fetch(`/api/document?id=${artifact.documentId}`, {
+            body: JSON.stringify({
+              content: updatedContent,
+              isManualEdit: true,
+              kind: artifact.kind,
+              title: artifact.title,
+            }),
+            method: "POST",
+          });
 
           setIsContentDirty(false);
 

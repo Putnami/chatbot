@@ -1,6 +1,7 @@
+import { endpoint } from "@putnami/application";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
 import type { ArtifactKind } from "@/components/chat/artifact";
+import { auth } from "@/lib/auth";
 import {
   deleteDocumentsByIdAfterTimestamp,
   getDocumentsById,
@@ -8,7 +9,6 @@ import {
   updateDocumentContent,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
-import { endpoint } from "@putnami/application";
 import { toHttpResponse } from "@/lib/http-response";
 
 const documentSchema = z.object({
@@ -159,6 +159,12 @@ async function handleDELETE(request: Request) {
   return Response.json(documentsDeleted, { status: 200 });
 }
 
-export const GET = endpoint().handle(async (ctx) => toHttpResponse(await handleGET(ctx.req)));
-export const POST = endpoint().handle(async (ctx) => toHttpResponse(await handlePOST(ctx.req)));
-export const DELETE = endpoint().handle(async (ctx) => toHttpResponse(await handleDELETE(ctx.req)));
+export const GET = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handleGET(ctx.req))
+);
+export const POST = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handlePOST(ctx.req))
+);
+export const DELETE = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handleDELETE(ctx.req))
+);

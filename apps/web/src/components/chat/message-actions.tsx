@@ -44,17 +44,14 @@ export function PureMessageActions({
   }, [copyToClipboard, textFromParts]);
 
   const handleUpvote = useCallback(() => {
-    const upvote = fetch(
-      `/api/vote`,
-      {
-        body: JSON.stringify({
-          chatId,
-          messageId: message.id,
-          type: "up",
-        }),
-        method: "PATCH",
-      }
-    );
+    const upvote = fetch("/api/vote", {
+      body: JSON.stringify({
+        chatId,
+        messageId: message.id,
+        type: "up",
+      }),
+      method: "PATCH",
+    });
 
     toast.promise(upvote, {
       error: "Failed to upvote response.",
@@ -89,17 +86,14 @@ export function PureMessageActions({
   }, [chatId, message.id, mutate]);
 
   const handleDownvote = useCallback(() => {
-    const downvote = fetch(
-      `/api/vote`,
-      {
-        body: JSON.stringify({
-          chatId,
-          messageId: message.id,
-          type: "down",
-        }),
-        method: "PATCH",
-      }
-    );
+    const downvote = fetch("/api/vote", {
+      body: JSON.stringify({
+        chatId,
+        messageId: message.id,
+        type: "down",
+      }),
+      method: "PATCH",
+    });
 
     toast.promise(downvote, {
       error: "Failed to downvote response.",

@@ -1,6 +1,6 @@
 import { Link } from "@putnami/web";
-import type { ReactNode } from "react";
 import { ArrowLeftIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { SparklesIcon, VercelIcon } from "@/components/chat/icons";
 import { Preview } from "@/components/chat/preview";
 

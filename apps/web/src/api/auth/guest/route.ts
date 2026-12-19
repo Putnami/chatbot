@@ -1,6 +1,6 @@
 import { endpoint, redirect } from "@putnami/application";
-import { toHttpResponse } from "@/lib/http-response";
 import { auth, signInGuest } from "@/lib/auth";
+import { toHttpResponse } from "@/lib/http-response";
 
 async function handleGET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -18,4 +18,6 @@ async function handleGET(request: Request) {
   return redirect(redirectUrl, 307);
 }
 
-export const GET = endpoint().handle(async (ctx) => toHttpResponse(await handleGET(ctx.req)));
+export const GET = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handleGET(ctx.req))
+);

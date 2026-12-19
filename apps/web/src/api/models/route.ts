@@ -1,6 +1,6 @@
 import { endpoint } from "@putnami/application";
-import { toHttpResponse } from "@/lib/http-response";
 import { getAllGatewayModels, getCapabilities, isDemo } from "@/lib/ai/models";
+import { toHttpResponse } from "@/lib/http-response";
 
 async function handleGET() {
   const headers = {
@@ -21,4 +21,6 @@ async function handleGET() {
   return Response.json(curatedCapabilities, { headers });
 }
 
-export const GET = endpoint().handle(async () => toHttpResponse(await handleGET()));
+export const GET = endpoint().handle(async () =>
+  toHttpResponse(await handleGET())
+);

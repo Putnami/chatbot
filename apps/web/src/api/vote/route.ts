@@ -1,5 +1,4 @@
 import { endpoint } from "@putnami/application";
-import { toHttpResponse } from "@/lib/http-response";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import {
@@ -9,6 +8,7 @@ import {
   voteMessage,
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
+import { toHttpResponse } from "@/lib/http-response";
 
 const voteSchema = z.object({
   chatId: z.string(),
@@ -93,5 +93,9 @@ async function handlePATCH(request: Request) {
   return new Response("Message voted", { status: 200 });
 }
 
-export const GET = endpoint().handle(async (ctx) => toHttpResponse(await handleGET(ctx.req)));
-export const PATCH = endpoint().handle(async (ctx) => toHttpResponse(await handlePATCH(ctx.req)));
+export const GET = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handleGET(ctx.req))
+);
+export const PATCH = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handlePATCH(ctx.req))
+);

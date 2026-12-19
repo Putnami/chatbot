@@ -1,7 +1,7 @@
 import { endpoint } from "@putnami/application";
-import { toHttpResponse } from "@/lib/http-response";
 import { auth } from "@/lib/auth";
 import { getChatById, getMessagesByChatId } from "@/lib/db/queries";
+import { toHttpResponse } from "@/lib/http-response";
 import { convertToUIMessages } from "@/lib/utils";
 
 async function handleGET(request: Request) {
@@ -44,4 +44,6 @@ async function handleGET(request: Request) {
   });
 }
 
-export const GET = endpoint().handle(async (ctx) => toHttpResponse(await handleGET(ctx.req)));
+export const GET = endpoint().handle(async (ctx) =>
+  toHttpResponse(await handleGET(ctx.req))
+);

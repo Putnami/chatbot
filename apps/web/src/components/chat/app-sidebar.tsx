@@ -1,13 +1,12 @@
 "use client";
 
+import { Link } from "@putnami/web";
 import {
   MessageSquareIcon,
   PanelLeftIcon,
   PenSquareIcon,
   TrashIcon,
 } from "lucide-react";
-import { useRouter } from "@/lib/navigation";
-import type { User } from "@/lib/auth";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import { useSWRConfig } from "swr";
@@ -31,6 +30,8 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
+import type { User } from "@/lib/auth";
+import { useRouter } from "@/lib/navigation";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -42,7 +43,6 @@ import {
   AlertDialogTitle,
 } from "../ui/alert-dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-import { Link } from "@putnami/web";
 
 export function AppSidebar({ user }: { user: User | undefined }) {
   const router = useRouter();
@@ -74,7 +74,7 @@ export function AppSidebar({ user }: { user: User | undefined }) {
       revalidate: false,
     });
 
-    fetch(`/api/history`, {
+    fetch("/api/history", {
       method: "DELETE",
     });
 
@@ -93,7 +93,7 @@ export function AppSidebar({ user }: { user: User | undefined }) {
                   className="size-8 !px-0 items-center justify-center group-data-[collapsible=icon]:group-hover/logo:opacity-0"
                   tooltip="Chatbot"
                 >
-                  <Link to="/" onClick={closeMobile}>
+                  <Link onClick={closeMobile} to="/">
                     <MessageSquareIcon className="size-4 text-sidebar-foreground/50" />
                   </Link>
                 </SidebarMenuButton>

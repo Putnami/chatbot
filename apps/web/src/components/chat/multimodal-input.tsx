@@ -10,7 +10,6 @@ import {
   LockIcon,
   WrenchIcon,
 } from "lucide-react";
-import { useRouter } from "@/lib/navigation";
 import { useTheme } from "next-themes";
 import {
   type ChangeEvent,
@@ -43,7 +42,9 @@ import {
   DEFAULT_CHAT_MODEL,
   type ModelCapabilities,
 } from "@/lib/ai/models";
+import { useRouter } from "@/lib/navigation";
 import type { Attachment, ChatMessage } from "@/lib/types";
+import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
 import {
   PromptInput,
@@ -142,6 +143,7 @@ function PureMultimodalInput({
   }, [input, setLocalStorageInput]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const hydrated = useHydrated();
   const [uploadQueue, setUploadQueue] = useState<string[]>([]);
   const [slashOpen, setSlashOpen] = useState(false);
   const [slashQuery, setSlashQuery] = useState("");
@@ -192,10 +194,7 @@ function PureMultimodalInput({
             action: {
               label: "Delete",
               onClick: () => {
-                fetch(
-                  `/api/chat?id=${chatId}`,
-                  { method: "DELETE" }
-                );
+                fetch(`/api/chat?id=${chatId}`, { method: "DELETE" });
                 router.push("/");
                 toast.success("Chat deleted");
               },
@@ -207,12 +206,9 @@ function PureMultimodalInput({
             action: {
               label: "Delete all",
               onClick: () => {
-                fetch(
-                  `/api/history`,
-                  {
-                    method: "DELETE",
-                  }
-                );
+                fetch("/api/history", {
+                  method: "DELETE",
+                });
                 router.push("/");
                 toast.success("All chats deleted");
               },
@@ -227,11 +223,7 @@ function PureMultimodalInput({
   );
 
   const submitForm = useCallback(() => {
-    window.history.pushState(
-      {},
-      "",
-      `/chat/${chatId}`
-    );
+    window.history.pushState({}, "", `/chat/${chatId}`);
 
     sendMessage({
       parts: [
@@ -272,13 +264,10 @@ function PureMultimodalInput({
     formData.append("file", file);
 
     try {
-      const response = await fetch(
-        `/api/files/upload`,
-        {
-          body: formData,
-          method: "POST",
-        }
-      );
+      const response = await fetch("/api/files/upload", {
+        body: formData,
+        method: "POST",
+      });
 
       if (response.ok) {
         const data = await response.json();
@@ -481,14 +470,18 @@ function PureMultimodalInput({
           />
         )}
 
-      <input
-        className="pointer-events-none fixed -top-4 -left-4 size-0.5 opacity-0"
-        multiple
-        onChange={handleFileChange}
-        ref={fileInputRef}
-        tabIndex={-1}
-        type="file"
-      />
+      {/* Rendered once hydrated (Putnami gap, see the root layout): a file
+          chosen before React attached onChange would be lost. */}
+      {hydrated && (
+        <input
+          className="pointer-events-none fixed -top-4 -left-4 size-0.5 opacity-0"
+          multiple
+          onChange={handleFileChange}
+          ref={fileInputRef}
+          tabIndex={-1}
+          type="file"
+        />
+      )}
 
       <div className="relative">
         {slashOpen ? (
@@ -645,7 +638,7 @@ function PureAttachmentsButton({
   selectedModelId: string;
 }) {
   const { data: modelsResponse } = useSWR(
-    `/api/models`,
+    "/api/models",
     (url: string) => fetch(url).then((r) => r.json()),
     { dedupingInterval: 3_600_000, revalidateOnFocus: false }
   );
@@ -792,7 +785,7 @@ function PureModelSelectorCompact({
 }) {
   const [open, setOpen] = useState(false);
   const { data: modelsData } = useSWR(
-    `/api/models`,
+    "/api/models",
     (url: string) => fetch(url).then((r) => r.json()),
     { dedupingInterval: 3_600_000, revalidateOnFocus: false }
   );

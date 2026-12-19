@@ -1,10 +1,6 @@
 // next-auth replaced by Putnami cookie sessions: auth() keeps next-auth's
 // async signature and { user } shape, so its call sites do not change.
-import {
-  deleteSessionAll,
-  setSession,
-  useSession,
-} from "@putnami/application";
+import { deleteSessionAll, setSession, useSession } from "@putnami/application";
 import { compare } from "bcrypt-ts";
 import { DUMMY_PASSWORD } from "@/lib/constants";
 import { createGuestUser, getUser } from "@/lib/db/queries";
@@ -22,6 +18,9 @@ export type Session = { user: User };
 const SESSION_KEY = "user";
 
 export function auth(): Promise<Session | null> {
+  // useSession of @putnami/application reads the request's session; it is
+  // not a React hook.
+  // biome-ignore lint/correctness/useHookAtTopLevel: not a React hook
   const user = useSession<User>(SESSION_KEY);
   return Promise.resolve(user ? { user } : null);
 }
@@ -65,7 +64,11 @@ export async function verifyCredentials(
 /** The guest credentials provider: creates a guest user and signs it in. */
 export async function signInGuest() {
   const [guestUser] = await createGuestUser();
-  const user: User = { email: guestUser.email, id: guestUser.id, type: "guest" };
+  const user: User = {
+    email: guestUser.email,
+    id: guestUser.id,
+    type: "guest",
+  };
   signInUser(user);
   return user;
 }

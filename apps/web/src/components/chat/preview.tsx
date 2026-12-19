@@ -1,8 +1,8 @@
 "use client";
 
-import { useRouter } from "@/lib/navigation";
 import { useCallback } from "react";
 import { suggestions } from "@/lib/constants";
+import { useRouter } from "@/lib/navigation";
 import { SparklesIcon } from "./icons";
 
 function PreviewSuggestionButton({

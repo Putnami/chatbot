@@ -1,9 +1,6 @@
 "use client";
 
 import { ChevronUp } from "lucide-react";
-import { useRouter } from "@/lib/navigation";
-import type { User } from "@/lib/auth";
-import { signOut, useSession } from "@/lib/auth/client";
 import { useTheme } from "next-themes";
 import { useCallback } from "react";
 import {
@@ -18,7 +15,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import type { User } from "@/lib/auth";
+import { signOut, useSession } from "@/lib/auth/client";
 import { guestRegex } from "@/lib/constants";
+import { useRouter } from "@/lib/navigation";
 import { LoaderIcon } from "./icons";
 import { toast } from "./toast";
 

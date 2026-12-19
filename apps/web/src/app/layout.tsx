@@ -8,9 +8,9 @@ import {
   useLocation,
 } from "@putnami/web";
 import { useEffect } from "react";
-import { ThemeProvider } from "@/components/theme-provider";
 import { AuthLayout } from "@/components/layouts/auth-layout";
 import { ChatLayout } from "@/components/layouts/chat-layout";
+import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { User } from "@/lib/auth";
 import { SessionProvider } from "@/lib/auth/client";
@@ -55,7 +55,7 @@ export default layout().render(function RootLayout() {
   const { pathname } = useLocation();
   useThemeColor();
   const isAuthPage = pathname === "/login" || pathname === "/register";
-  const hydrated = useHydrated();
+  const hydrated = useHydrated({ settle: true });
 
   return (
     <>
@@ -65,9 +65,18 @@ export default layout().render(function RootLayout() {
         content="Next.js chatbot template using the AI SDK."
         name="description"
       />
-      <Meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport" />
-      <Meta content="https://chat.vercel.ai/opengraph-image.png" property="og:image" />
-      <Meta content="https://chat.vercel.ai/twitter-image.png" name="twitter:image" />
+      <Meta
+        content="width=device-width, initial-scale=1, maximum-scale=1"
+        name="viewport"
+      />
+      <Meta
+        content="https://chat.vercel.ai/opengraph-image.png"
+        property="og:image"
+      />
+      <Meta
+        content="https://chat.vercel.ai/twitter-image.png"
+        name="twitter:image"
+      />
       {/* Putnami gap: the client router hydrates only after the window load
           event (its route modules load through import()). Until then the
           controls are disabled, so a click is not lost on markup React has

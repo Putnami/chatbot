@@ -1,5 +1,5 @@
-import type { Geo } from "@/lib/request-geo";
 import type { ArtifactKind } from "@/components/chat/artifact";
+import type { Geo } from "@/lib/request-geo";
 
 export const artifactsPrompt = `
 Artifacts is a side panel that displays content alongside the conversation. It supports scripts (code), documents (text), and spreadsheets. Changes appear in real-time.

@@ -1,14 +1,13 @@
 "use client";
 
-import { useRouter } from "@/lib/navigation";
-import { useSession } from "@/lib/auth/client";
+import { Link, page } from "@putnami/web";
 import { useActionState, useEffect, useState } from "react";
-
 import { AuthForm } from "@/components/chat/auth-form";
 import { SubmitButton } from "@/components/chat/submit-button";
 import { toast } from "@/components/chat/toast";
+import { useSession } from "@/lib/auth/client";
+import { useRouter } from "@/lib/navigation";
 import { type LoginActionState, login } from "../../../lib/auth/actions";
-import { page, Link } from "@putnami/web";
 
 export default page().render(function Page() {
   const router = useRouter();
