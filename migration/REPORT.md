@@ -69,13 +69,13 @@ migrations run when the server starts.
 | Oracle fully green on Putnami: dev server | 19:26 (commit 19:27) |
 | Oracle fully green on Putnami: production executable, 3 runs | 19:53 (commit 19:54) |
 | `putnami lint,test,build` green | 19:58 |
-| End | 20:10 |
+| End | 20:05 |
 
 Wall time: **36 minutes for the characterization step** (oracle written and
 green on Next.js, from 18:26 to 19:02) and **52 minutes for the migration
 step** (19:02 to 19:54, of which 18 minutes to a green oracle on the dev
 server and 27 minutes for the finish: removing Next.js, lint, the production
-executable and its flaky tests), then about 15 minutes of report.
+executable and its flaky tests), then about 10 minutes of report.
 
 The spike came after the oracle, not before it: the brief of this run asked
 for the characterization tests first, then the migration with the tools, and
@@ -255,7 +255,7 @@ F10 are 0.7.1 gaps that the earlier runs, on 0.7.2 packages, did not meet.
 | Framework packages | 0.7.2 canary | 0.7.2 canary | 0.7.1 (npm `latest`) |
 | Migration driven by | hand, skills of `@putnami/typescript` | hand, skills of `@putnami/typescript` | `init --from next`, `next plan`, `next migrate`, `migrate-from-next` skill |
 | Turns (approximate) | ~140 | ~140 | ~200 |
-| Wall time, total | ~61 min | ~65 min | ~104 min |
+| Wall time, total | ~61 min | ~65 min | ~99 min |
 | Characterization step | 38 min | 32 min | 36 min |
 | Migration step (oracle commit to green on the production executable) | 16 min (+7 lint, tests, report) | 28 min (12 to green on the dev server) | 52 min (18 to green on the dev server) |
 | Frictions logged | 9 | 9 | 14 |
