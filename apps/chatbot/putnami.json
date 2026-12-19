@@ -1,0 +1,13 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-project.json",
+  "disable": {
+    "jobs": ["lint"]
+  },
+  "extensions": ["@putnami/next"],
+  "options": {
+    "@putnami/next": {
+      "filePatterns": ["../../pnpm-lock.yaml"]
+    }
+  },
+  "tags": ["next"]
+}

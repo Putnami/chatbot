@@ -1,3 +1,5 @@
+packages:
+  - apps/chatbot
 allowBuilds:
   bufferutil: false
   esbuild: false
