@@ -7,7 +7,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 
 // @vercel/blob replaced by a public bucket of @putnami/storage, served under
-// /_storage/files/. The size and type checks stay in the handler below.
+// /api/files/blob/. The size and type checks stay in the handler below.
 Bucket("files", { public: true });
 
 const FileSchema = z.object({
@@ -64,7 +64,7 @@ async function handlePOST(request: Request) {
         contentType: file.type,
         pathname,
         // Absolute, as Vercel Blob answered: the chat API validates it as a URL.
-        url: new URL(files.url(pathname), request.url).toString(),
+        url: new URL(`/api/files/blob/${pathname}`, request.url).toString(),
       };
 
       return Response.json(data);

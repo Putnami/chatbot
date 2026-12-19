@@ -100,3 +100,55 @@ Each entry says whether `putnami next plan` / `putnami next migrate` did it, or 
   4 files it copied (`artifact.tsx`, `message-actions.tsx`, ...) unguarded; one perl substitution
   removed both forms. `lib/constants.ts` and `lib/ai/models.ts` (imported by client code) read
   other variables at module level: guarded by hand.
+
+## M8: root, `(auth)` and `(chat)` layouts → `layout().render()` + `layout.loader.ts`, group shells
+- Files: `app/layout.tsx`, `app/(auth)/layout.tsx`, `app/(chat)/layout.tsx` (3)
+- Before: `export default function RootLayout({ children }) { return <html ...><body>...{children}</body></html> }`,
+  `async function SidebarShell() { const [session, cookieStore] = await Promise.all([auth(), cookies()]) ... }`
+- After: `export default layout().render(function RootLayout() { const { isCollapsed, user } = useLoaderData(); ... <Outlet /> })`,
+  `<Lang>`, `<Title>`, `<Meta>`; `layout.loader.ts` reads `auth()` and the `sidebar_state` cookie;
+  the group layouts are components the root layout picks by path (F8).
+- Kind: guided (by hand; `migrate` copied the three files unchanged and listed the rule)
+- Cost: 4 turns, 12 minutes
+- Notes: `next/font` dropped (no CSS rule reads `--font-geist`); the inline theme-color script
+  became an effect; `next/script` (pyodide, `lazyOnload`) became an effect that appends the script
+  on `load` (`Script` is not in 0.7.1); `<Suspense>` fallbacks around server reads dropped.
+  The session in the sidebar follows the session context, since `router.refresh()` does not
+  re-render the layout with the new user. Hydration gate: F11.
+
+## M9: pages → `page().render()`, plus loaders for the middleware redirect
+- Files: `(chat)/page.tsx`, `(chat)/chat/[id]/page.tsx`, `(auth)/login/page.tsx`, `(auth)/register/page.tsx` (4)
+- Before: `export default function Page() { return null; }`
+- After: `export default page().render(function Page() { return null; });`; `login`/`register` get
+  a `loader.ts` that throws `redirect("/")` for a signed-in user.
+- Kind: mechanical (migrate) + guided (the loaders)
+- Cost: 1 turn, 2 minutes
+- Notes: `next/link` → `Link to` done by migrate; two external links became `<a href>` by hand
+  (migrate listed them).
+
+## M10: `@vercel/blob` `put()` → public `Bucket` of `@putnami/storage` + a read endpoint
+- Files: `app/(chat)/api/files/upload/route.ts` (1)
+- Before: `const data = await put(safeName, fileBuffer, { access: "public" }); return NextResponse.json(data);`
+- After: `await (await storage("files")).put(`${randomUUID()}/${safeName}`, Buffer.from(fileBuffer), { contentType })`,
+  answer `{ url, pathname, contentType }` with an absolute `url` under `/api/files/blob/` (F10),
+  `endpoint().maxBodySize(10 MiB)`.
+- Kind: guided (by hand)
+- Cost: 3 turns, 10 minutes
+- Notes: the URL must stay absolute: the chat API validates attachment URLs with `z.url()`.
+
+## M11: `@vercel/functions`, `botid`, `after()`, `@vercel/analytics`, `@vercel/otel`, `instrumentation*.ts`
+- Files: `app/(chat)/api/chat/route.ts`, `lib/ai/prompts.ts`, `instrumentation.ts`, `instrumentation-client.ts`
+- Before: `geolocation(request)`, `ipAddress(request)`, `checkBotId()`, `createResumableStreamContext({ waitUntil: after })`, `registerOTel(...)`, `initBotId(...)`
+- After: `src/lib/request-geo.ts` reads `x-forwarded-for` and the `x-vercel-ip-*` headers; bot check
+  dropped (no counterpart); `waitUntil` lets the promise run; OpenTelemetry registration and
+  `@vercel/analytics` (never imported by the app) dropped.
+- Kind: guided (by hand; `migrate` listed the imports)
+- Cost: 1 turn, 4 minutes
+
+## M12: Content Security Policy
+- Files: `src/main.ts`
+- Before: none (Next.js sends no CSP)
+- After: `securityHeaders({ contentSecurityPolicy })` with jsDelivr (pyodide), `https:` images
+  (model logos), `data:` fonts (KaTeX); `react({ securityHeaders: false })`
+- Kind: guided
+- Cost: 1 turn, 4 minutes

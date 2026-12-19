@@ -24,7 +24,12 @@ export const proxy: HttpMiddleware = async (ctx, next) => {
     return new HttpResponse("pong", { status: 200 });
   }
 
-  if (pathname.startsWith("/api/auth") || isFrameworkPath(pathname)) {
+  if (
+    pathname.startsWith("/api/auth") ||
+    // Uploaded files are public, as Vercel Blob URLs were.
+    pathname.startsWith("/api/files/blob/") ||
+    isFrameworkPath(pathname)
+  ) {
     return next();
   }
 

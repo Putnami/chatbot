@@ -98,3 +98,69 @@ Start: 2026-12-19 18:26 UTC. CLI: `putnami 0.7.2-20261219120029-c50acfb7f` (cana
   64-character hex string for the Putnami runs.
 - Suggested fix: the extension should check the version of the framework packages the project
   resolves and either pin the catalog to its own channel or emit 0.7.1-compatible code.
+
+## F8: route group layouts all mount on `/`
+- When: 2026-12-19 19:20 UTC (turn ~115)
+- Category: missing-feature
+- What happened: with `src/app/layout.tsx`, `(auth)/layout.tsx` and `(chat)/layout.tsx`, the
+  generated client registers `.reactLayout('/', ...)` three times; the chat layout's
+  `Tooltip` rendered outside the root layout's `TooltipProvider` and every page answered 500
+  (`` `Tooltip` must be used within `TooltipProvider` ``). pages.md says group layouts "nest in
+  the root layout and wrap only the group's pages, as in Next.js": not in 0.7.1.
+- Cost: 2 turns, 6 minutes
+- Workaround: the group layouts became components (`AuthLayout`, `ChatLayout`); the root layout
+  picks one from the path. The (chat) layout loader merged into the root layout loader.
+- Suggested fix: ship group-layout nesting (or have `plan` list group layouts under "No
+  counterpart" for releases without it).
+
+## F9: endpoints answer a returned `Response` as `{}`
+- When: 2026-12-19 19:19 UTC (turn ~118)
+- Category: missing-feature
+- What happened: every migrated route handler returns a Fetch `Response`; 0.7.1 serialized it
+  as JSON: `POST /api/chat` answered `200 application/json {}`. Wrapping it in `HttpResponse`
+  with `headers: response.headers` streamed the body but silently dropped every header
+  (`text/plain` instead of `text/event-stream`).
+- Cost: 3 turns, 6 minutes
+- Workaround: `toHttpResponse()` (M1), headers passed as a plain object.
+- Suggested fix: send a returned `Response` as is (the extension's mapping already assumes it);
+  accept a `Headers` instance in `HttpResponse`'s init.
+
+## F10: file storage: `url()` answers a filesystem path, and the public read route misses
+- When: 2026-12-19 19:23 UTC (turn ~125)
+- Category: missing-feature
+- What happened: with `storage: { backend: file }`, `storage("files").url(key)` returned
+  `/home/user/chatbot/apps/web/.data/storage/files/<key>` (services.md: "a same-origin path
+  under `/_storage/`"). `GET /_storage/files/<key>` on a public bucket fell through to the
+  pages' 404: the storage server parses the path as `["", "_storage", "files", ...]` and takes
+  `_storage` for the bucket.
+- Cost: 3 turns, 8 minutes
+- Workaround: `GET /api/files/blob/:id/:name` reads the object with `storage("files").get()`;
+  the upload answers that absolute URL.
+- Suggested fix: make the file backend's `url()` answer `/_storage/<bucket>/<key>` and parse the
+  bucket from the segment after `_storage`.
+
+## F11: hydration starts after the `load` event, so early clicks are lost
+- When: 2026-12-19 19:26 UTC (turn ~130)
+- Category: missing-feature
+- What happened: 3 E2E tests and 1 characterization test that act right after `page.goto()`
+  failed (model selector never opened, file input change lost, stop button never shown).
+  Measured: `load` at 50–160 ms, React root attached at 160–450 ms: the generated client loads
+  each route module through `import()`, which does not delay `load`, and calls `hydrateRoot`
+  after. Next.js hydrated in time for the same tests.
+- Cost: 4 turns, 10 minutes
+- Workaround: the root layout wraps the page in `<fieldset disabled={!hydrated}>` (display:
+  contents), so controls are disabled until the first client effect; Playwright waits for them
+  to be enabled. Users cannot act before hydration anyway.
+- Suggested fix: modulepreload the route modules of the current URL and hydrate before `load`,
+  or attach the root first (React then hydrates synchronously on the first discrete event).
+
+## F12: `react({ securityHeaders })` takes only a boolean in 0.7.1
+- When: 2026-12-19 19:27 UTC (turn ~131)
+- Category: doc
+- What happened: services.md says "Set the page policy with `react({ securityHeaders: {
+  contentSecurityPolicy } })`"; in 0.7.1 the option is a boolean. The default CSP blocked
+  KaTeX's `data:` fonts, the models.dev logos and pyodide from jsDelivr.
+- Cost: 1 turn, 4 minutes
+- Workaround: `react({ securityHeaders: false })` and `securityHeaders({ contentSecurityPolicy })`
+  of `@putnami/application`, which still adds the page nonce to `script-src`.
+- Suggested fix: same as F7: match the skill to the resolved package version.

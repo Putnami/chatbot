@@ -179,6 +179,21 @@
       }
     },
     {
+      "match": "template",
+      "path": "/api/files/blob/{id}/{name}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "publicEdge": true,
+      "provenance": {
+        "project": "web",
+        "package": "@putnami/application",
+        "sourceKind": "typed-api",
+        "evidencePath": "src/api/files/blob/[id]/[name]/route.ts"
+      }
+    },
+    {
       "match": "exact",
       "path": "/api/files/upload",
       "methods": [

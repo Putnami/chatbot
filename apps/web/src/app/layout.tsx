@@ -14,6 +14,7 @@ import { ChatLayout } from "@/components/layouts/chat-layout";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { User } from "@/lib/auth";
 import { SessionProvider } from "@/lib/auth/client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import "../lib/globals.css";
 
@@ -54,6 +55,7 @@ export default layout().render(function RootLayout() {
   const { pathname } = useLocation();
   useThemeColor();
   const isAuthPage = pathname === "/login" || pathname === "/register";
+  const hydrated = useHydrated();
 
   return (
     <>
@@ -66,7 +68,14 @@ export default layout().render(function RootLayout() {
       <Meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport" />
       <Meta content="https://chat.vercel.ai/opengraph-image.png" property="og:image" />
       <Meta content="https://chat.vercel.ai/twitter-image.png" name="twitter:image" />
-      <div className="antialiased">
+      {/* Putnami gap: the client router hydrates only after the window load
+          event (its route modules load through import()). Until then the
+          controls are disabled, so a click is not lost on markup React has
+          not attached to yet. */}
+      <fieldset
+        className="contents m-0 min-w-0 border-0 p-0 antialiased"
+        disabled={!hydrated}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -87,7 +96,7 @@ export default layout().render(function RootLayout() {
             </TooltipProvider>
           </SessionProvider>
         </ThemeProvider>
-      </div>
+      </fieldset>
     </>
   );
 });
