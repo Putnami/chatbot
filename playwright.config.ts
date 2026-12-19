@@ -8,6 +8,7 @@ import { config } from "dotenv";
 
 config({
   path: ".env.local",
+  quiet: true,
 });
 
 /* Use process.env.PORT by default and fallback to port 3000 */
@@ -38,6 +39,20 @@ export default defineConfig({
       testMatch: /e2e\/.*.test.ts/,
       use: {
         ...devices["Desktop Chrome"],
+        launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH
+          ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }
+          : {},
+      },
+    },
+
+    {
+      name: "characterization",
+      testMatch: /characterization\/.*\.test\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH
+          ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }
+          : {},
       },
     },
 
@@ -72,7 +87,7 @@ export default defineConfig({
     // },
   ],
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  reporter: process.env.CI ? "html" : "list",
   /* Retry on CI only */
   retries: 0,
   testDir: "./tests",
@@ -89,8 +104,11 @@ export default defineConfig({
   },
 
   /* Run your local dev server before starting the tests */
+  // The same suite runs against any server: `putnami serve web --port 3000`
+  // by default, the production executable through PLAYWRIGHT_WEB_SERVER.
   webServer: {
-    command: "pnpm dev",
+    command:
+      process.env.PLAYWRIGHT_WEB_SERVER ?? "putnami serve web --port 3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
     url: `${baseURL}/ping`,

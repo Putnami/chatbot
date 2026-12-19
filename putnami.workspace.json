@@ -1,0 +1,13 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-workspace.json",
+  "name": "chatbot",
+  "extensions": {
+    "@putnami/typescript": "0.7.2-20261219120029-c50acfb7f"
+  },
+  "includes": [
+    "apps/web"
+  ],
+  "agentArtifacts": [
+    "extension:@putnami/typescript"
+  ]
+}

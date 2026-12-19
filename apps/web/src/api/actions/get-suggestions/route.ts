@@ -1,0 +1,19 @@
+import { endpoint } from "@putnami/application";
+import { auth } from "@/lib/auth";
+import { getDocumentById, getSuggestionsByDocumentId } from "@/lib/db/queries";
+
+export const POST = endpoint().handle(async (ctx) => {
+  const [{ documentId }] = (await ctx.req.json()) as [{ documentId: string }];
+  const session = await auth();
+  if (!session?.user?.id) {
+    return [];
+  }
+
+  const document = await getDocumentById({ id: documentId });
+  if (!document || document.userId !== session.user.id) {
+    return [];
+  }
+
+  const suggestions = await getSuggestionsByDocumentId({ documentId });
+  return suggestions ?? [];
+});
