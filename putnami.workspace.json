@@ -2,8 +2,15 @@
   "$schema": "https://putnami.dev/schemas/putnami-workspace.json",
   "name": "chatbot",
   "extensions": {
-    "@putnami/next": "0.7.2-20261219120029-c50acfb7f"
+    "@putnami/next": "0.7.2-20261219120029-c50acfb7f",
+    "@putnami/typescript": "0.7.2-20261219120029-c50acfb7f"
   },
-  "includes": ["apps/chatbot"],
-  "agentArtifacts": ["extension:@putnami/next"]
+  "includes": [
+    "apps/chatbot",
+    "apps/web"
+  ],
+  "agentArtifacts": [
+    "extension:@putnami/next",
+    "extension:@putnami/typescript"
+  ]
 }

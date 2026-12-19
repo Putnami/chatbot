@@ -1,0 +1,25 @@
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { createTestApp, type TestApp } from '@putnami/application/testing';
+import { react } from '@putnami/web';
+
+describe('web', () => {
+  let testApp: TestApp;
+
+  // Without the Putnami CLI, the first run generates the pages: leave it room.
+  beforeAll(async () => {
+    testApp = await createTestApp({ plugins: [react()] });
+  }, 120_000);
+
+  afterAll(async () => {
+    await testApp.stop();
+  });
+
+  it('should render the home page', async () => {
+    const res = await testApp.fetch('/');
+    expect(res.status).toBe(200);
+
+    // The heading of src/app/page.tsx: replace this check when you replace the page.
+    const html = await res.text();
+    expect(html).toContain('Welcome to Putnami');
+  });
+});

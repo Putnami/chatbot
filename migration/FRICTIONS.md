@@ -54,3 +54,47 @@ Start: 2026-12-19 18:26 UTC. CLI: `putnami 0.7.2-20261219120029-c50acfb7f` (cana
   `tsconfig` and the app folders reach), or list the move and ask; give the delegated
   Next.js `test` job a dependency on `build`, or a separate dist dir, so they do not share
   `.next`.
+
+## F5: creating the target project: the TypeScript extension is missing, then installing it drops `@putnami/next`
+- When: 2026-12-19 19:14 UTC (turn ~58)
+- Category: tooling
+- What happened: step 3 of the skill, `putnami projects create web --template typescript-web
+  --path apps/web --channel canary`, failed with `no loaded extension provides project-setup;
+  extension @putnami/typescript is not installed` (after creating `apps/web`). The skill says
+  "Its extension installs the Bun the next two commands run with", but nothing installed it.
+  `putnami extensions install @putnami/typescript --channel canary` then rewrote
+  `putnami.workspace.json` with `@putnami/typescript` *instead of* `@putnami/next`, and the next
+  `putnami install` failed: `putnami.workspace.json declares no extension @putnami/next; add it
+  to extensions before opting into its agent content`.
+- Cost: 4 turns, 5 minutes
+- Workaround: `--force` on the create, then put both extensions back in
+  `putnami.workspace.json` by hand, then `putnami install`.
+- Suggested fix: `projects create --template typescript-web` installs the template's extension;
+  `extensions install` adds to the map instead of replacing it.
+
+## F6: `putnami upgrade --channel canary` cannot move the npm packages: no `canary` dist-tag
+- When: 2026-12-19 19:16 UTC (turn ~60)
+- Category: tooling
+- What happened: the catalog written by `putnami install` pins `@putnami/*` to `latest`
+  (0.7.1). `putnami upgrade --channel canary` in the workspace failed its dependencies phase:
+  `dist-tag "canary" for @putnami/web: no dist-tag with that name (registry registry.npmjs.org)`.
+  The CLI and the extensions run 0.7.2 canary; the framework packages the app imports are 0.7.1.
+- Cost: 1 turn, 2 minutes
+- Workaround: none; run with the 0.7.1 packages and record it.
+- Suggested fix: publish the canary packages under a `canary` dist-tag, or make the upgrade
+  phase a warning that names the versions kept, not a failure.
+
+## F7: the skill and the codemods describe 0.7.2 packages, the workspace runs 0.7.1
+- When: 2026-12-19 19:18 UTC (turn ~110)
+- Category: tooling
+- What happened: two consequences of F6. (1) `putnami next migrate` turned `next/script` into
+  `import { Script } from "@putnami/web"`, which `@putnami/web` 0.7.1 does not export.
+  (2) auth.md says "any secret of 32 characters or more is accepted as is" for
+  `session.cookieSecret: ${AUTH_SECRET}`; 0.7.1 answers every session request with 500:
+  `Invalid session cookieSecret for aes-256-gcm: expected a 64-character hex string (32 bytes),
+  received 43 characters`.
+- Cost: 2 turns, 5 minutes
+- Workaround: pyodide loaded from an effect instead of `Script`; `AUTH_SECRET` set to a
+  64-character hex string for the Putnami runs.
+- Suggested fix: the extension should check the version of the framework packages the project
+  resolves and either pin the catalog to its own channel or emit 0.7.1-compatible code.
