@@ -12,7 +12,10 @@ Run with the Next.js migration tooling (`putnami init --from next`,
 - Cost: 1 turn; the characterization step was moved before the streaming
   spike, since the spike needs the canary framework.
 - Workaround: wrote and ran the oracle on Next.js first, then came back to
-  the upgrade.
+  the upgrade; the second attempt (13:26 UTC) was refused the same way.
+  `putnami 0.7.1` has no `init --from next` (its `--from` takes bazel, moon,
+  nx, pants, rush, turbo) and no `next` command, so the migration waits for
+  the upgrade to be allowed.
 - Suggested fix: none for the framework; the environment should preinstall
   the channel under test.
 
