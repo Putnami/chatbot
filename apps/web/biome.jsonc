@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": [
     "ultracite/biome/core",
-    "ultracite/biome/next",
+
     "ultracite/biome/react"
   ],
   "formatter": {
@@ -12,11 +12,14 @@
   "files": {
     "includes": [
       "**/*",
-      "!components/ai-elements",
-      "!components/elements",
-      "!components/ui",
-      "!lib/utils.ts",
-      "!hooks/use-mobile.ts"
+      "!src/components/ai-elements",
+      "!schema",
+      "!infra",
+      "!.gen",
+      "!.data",
+      "!src/components/ui",
+      "!src/lib/utils.ts",
+      "!src/hooks/use-mobile.ts"
     ]
   },
   "linter": {

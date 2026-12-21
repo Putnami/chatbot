@@ -104,7 +104,10 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: "pnpm dev",
+    // The Putnami app; set PLAYWRIGHT_SERVER_COMMAND to run the suite against
+    // another server, such as the production executable.
+    command:
+      process.env.PLAYWRIGHT_SERVER_COMMAND ?? "putnami serve web --port 3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
     url: `${baseURL}/ping`,

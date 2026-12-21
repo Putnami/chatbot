@@ -8,5 +8,11 @@
     "noImplicitReturns": false,
     "noImplicitOverride": false
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "test/**/*.ts", "test/**/*.tsx"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.js",
+    "test/**/*.ts",
+    "test/**/*.tsx"
+  ]
 }

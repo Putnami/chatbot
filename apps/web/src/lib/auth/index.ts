@@ -30,6 +30,7 @@ const SESSION_KEY = "user";
 
 /** The current session, with next-auth's shape, or null. */
 export function auth(): Promise<Session | null> {
+  // biome-ignore lint/correctness/useHookAtTopLevel: useSession of @putnami/application reads the request's session; it is no React hook.
   const user = useSession<User>(SESSION_KEY);
   return Promise.resolve(user ? { user } : null);
 }
@@ -77,7 +78,11 @@ export async function verifyCredentials(
 /** The guest provider: creates a guest user and signs it in. */
 export async function signInGuest(): Promise<User> {
   const [guestUser] = await createGuestUser();
-  const user: User = { email: guestUser.email, id: guestUser.id, type: "guest" };
+  const user: User = {
+    email: guestUser.email,
+    id: guestUser.id,
+    type: "guest",
+  };
   signInUser(user);
   return user;
 }

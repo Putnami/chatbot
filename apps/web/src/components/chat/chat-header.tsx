@@ -1,6 +1,5 @@
 "use client";
 
-import { Link } from "@putnami/web";
 import { PanelLeftIcon } from "lucide-react";
 import { memo } from "react";
 import { Button } from "@/components/ui/button";
@@ -34,14 +33,14 @@ function PureChatHeader({
         <PanelLeftIcon className="size-4" />
       </Button>
 
-      <Link
+      <a
         className="flex size-8 items-center justify-center rounded-lg md:hidden"
-        to="https://vercel.com/templates/next.js/chatbot"
+        href="https://vercel.com/templates/next.js/chatbot"
         rel="noopener noreferrer"
         target="_blank"
       >
         <VercelIcon size={14} />
-      </Link>
+      </a>
 
       {!isReadonly && (
         <VisibilitySelector
@@ -54,14 +53,14 @@ function PureChatHeader({
         asChild
         className="hidden rounded-lg bg-foreground px-4 text-background hover:bg-foreground/90 md:ml-auto md:flex"
       >
-        <Link
-          to="https://vercel.com/templates/next.js/chatbot"
+        <a
+          href="https://vercel.com/templates/next.js/chatbot"
           rel="noopener noreferrer"
           target="_blank"
         >
           <VercelIcon size={16} />
           Deploy with Vercel
-        </Link>
+        </a>
       </Button>
     </header>
   );

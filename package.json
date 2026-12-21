@@ -13,18 +13,6 @@
   "packageManager": "pnpm@12.17.0",
   "private": true,
   "scripts": {
-    "build": "pnpm --dir apps/chatbot run build",
-    "check": "pnpm --dir apps/chatbot run check",
-    "db:check": "pnpm --dir apps/chatbot run db:check",
-    "db:generate": "pnpm --dir apps/chatbot run db:generate",
-    "db:migrate": "pnpm --dir apps/chatbot run db:migrate",
-    "db:pull": "pnpm --dir apps/chatbot run db:pull",
-    "db:push": "pnpm --dir apps/chatbot run db:push",
-    "db:studio": "pnpm --dir apps/chatbot run db:studio",
-    "db:up": "pnpm --dir apps/chatbot run db:up",
-    "dev": "pnpm --dir apps/chatbot run dev",
-    "fix": "pnpm --dir apps/chatbot run fix",
-    "start": "pnpm --dir apps/chatbot run start",
     "test": "export PLAYWRIGHT=True && pnpm exec playwright test"
   }
 }

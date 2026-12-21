@@ -1,5 +1,8 @@
 /** Calls the endpoint a server action became, with its arguments as a JSON array. */
-export async function callAction<T>(name: string, ...args: unknown[]): Promise<T> {
+export async function callAction<T>(
+  name: string,
+  ...args: unknown[]
+): Promise<T> {
   const response = await fetch(`/api/actions/${name}`, {
     body: JSON.stringify(args),
     credentials: "same-origin",
