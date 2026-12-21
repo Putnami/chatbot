@@ -1,6 +1,12 @@
 packages:
   - apps/chatbot
+  - apps/web
 allowBuilds:
   bufferutil: false
   esbuild: false
   sharp: false
+catalog:
+  '@putnami/application': 0.8.0-20261221123246-15900aa5a
+  '@putnami/runtime': 0.8.0-20261221123246-15900aa5a
+  '@putnami/ui': 0.8.0-20261221123246-15900aa5a
+  '@putnami/web': 0.8.0-20261221123246-15900aa5a

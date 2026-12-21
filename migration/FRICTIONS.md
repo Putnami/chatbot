@@ -67,3 +67,48 @@ Run with the Next.js migration tooling (`putnami init --from next`,
 - Workaround: none; recorded as a known flake of the starting app. The
   oracle counts it as passing when it passes alone.
 - Suggested fix: none for the framework.
+
+## F6: `putnami init --from next` resolved the extension on `latest`, not canary
+- When: 2026-12-21 13:45 UTC (turn ~60)
+- Category: tooling
+- What happened: after `putnami upgrade --global --channel canary`
+  (CLI `0.8.0-20261221082107-f34c32b57`), `putnami init --from next` failed:
+  `download @putnami/next at latest for linux/amd64: HTTP 404`. The help
+  says the channel defaults to "the channel the CLI was installed from",
+  which was canary. The failed run left a half-written workspace
+  (`putnami.workspace.json` with an unpinned `@putnami/next`); rerunning
+  with `--channel canary` then refused: "no loaded extension provides
+  next-adopt-root; extension @putnami/next is not installed".
+- Cost: 3 turns, 5 minutes.
+- Workaround: `putnami extensions install @putnami/next --channel canary`
+  (installed `@putnami/next@0.7.2-20261221082107-f34c32b57` and
+  `@putnami/dev@0.8.0-20261221082107-f34c32b57`), then
+  `putnami init --from next --channel canary` (preview) and
+  `putnami init --from next --mode delegate --apply`.
+- Suggested fix: honor the install channel as the help says; when the
+  extension install fails, either roll back the workspace files or let the
+  rerun with `--channel` install the missing extension.
+
+## F7: The adoption moves `.env.local`, which the root suite reads
+- When: 2026-12-21 13:50 UTC (turn ~63)
+- Category: convention
+- What happened: the move took `.env.local` and `.env.example` to
+  `apps/chatbot`; the root `playwright.config.ts` loads `.env.local` from
+  the root. The CLI warned about it ("keep at the root what the suite
+  needs").
+- Cost: 1 turn.
+- Workaround: copied `.env.local` back to the root (it is ignored by git).
+  The root `.gitignore` anchors `/test-results/` and `/.next/` at the root,
+  so the moved copies of those folders showed as untracked: deleted them.
+- Suggested fix: leave the env files at the root as well, and move the
+  root-anchored ignore patterns with the app.
+
+## F8: `putnami upgrade --channel canary` in the workspace was refused
+- When: 2026-12-21 13:55 UTC (turn ~65)
+- Category: environment
+- What happened: the sandbox's command policy refused the workspace upgrade
+  as it had refused the global one (F1).
+- Cost: 1 turn.
+- Workaround: the extension was already installed from canary; the project
+  is created with `--channel canary`. The upgrade is retried at the end.
+- Suggested fix: none for the framework.
