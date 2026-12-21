@@ -1,19 +1,12 @@
-"use server";
+// Client stub of the former server action: it calls the endpoint under
+// src/api/actions/ that holds the action's body.
+import { callAction } from "@/lib/actions";
+import type { Suggestion } from "@/lib/db/schema";
 
-import { auth } from "@/app/(auth)/auth";
-import { getDocumentById, getSuggestionsByDocumentId } from "@/lib/db/queries";
-
-export async function getSuggestions({ documentId }: { documentId: string }) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return [];
-  }
-
-  const document = await getDocumentById({ id: documentId });
-  if (!document || document.userId !== session.user.id) {
-    return [];
-  }
-
-  const suggestions = await getSuggestionsByDocumentId({ documentId });
-  return suggestions ?? [];
+export function getSuggestions({
+  documentId,
+}: {
+  documentId: string;
+}): Promise<Suggestion[]> {
+  return callAction<Suggestion[]>("get-suggestions", { documentId });
 }

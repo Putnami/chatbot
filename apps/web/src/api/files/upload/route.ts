@@ -1,8 +1,8 @@
 import { endpoint } from "@putnami/application";
-import { put } from "@vercel/blob";
+import { storage } from "@putnami/storage";
 import { z } from "zod";
 
-import { auth } from "@/app/(auth)/auth";
+import { auth } from "@/lib/auth";
 
 const FileSchema = z.object({
   file: z
@@ -49,11 +49,20 @@ export async function handlePOST(request: Request) {
     const fileBuffer = await file.arrayBuffer();
 
     try {
-      const data = await put(`${safeName}`, fileBuffer, {
-        access: "public",
+      // Vercel Blob suffixed names at random; a uuid prefix keeps names apart.
+      const pathname = `${crypto.randomUUID()}/${safeName}`;
+      const files = await storage("files");
+      await files.put(pathname, Buffer.from(fileBuffer), {
+        contentType: file.type,
       });
+      const url = files.url(pathname);
 
-      return Response.json(data);
+      return Response.json({
+        contentType: file.type,
+        downloadUrl: url,
+        pathname,
+        url,
+      });
     } catch {
       return Response.json({ error: "Upload failed" }, { status: 500 });
     }
@@ -65,4 +74,7 @@ export async function handlePOST(request: Request) {
   }
 }
 
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+// The handler validates its own 5 MB limit: the endpoint takes a little more.
+export const POST = endpoint()
+  .maxBodySize(6 * 1024 * 1024)
+  .handle((ctx) => handlePOST(ctx.req));

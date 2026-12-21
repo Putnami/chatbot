@@ -1,40 +1,19 @@
-"use server";
-
-import { cookies } from "next/headers";
-import { auth } from "@/app/(auth)/auth";
+// Client stubs of the former server actions: each calls the endpoint under
+// src/api/actions/ that holds the action's body.
 import type { VisibilityType } from "@/components/chat/visibility-selector";
-import {
-  deleteMessagesByChatIdAfterTimestamp,
-  getChatById,
-  getMessageById,
-  updateChatVisibilityById,
-} from "@/lib/db/queries";
+import { callAction } from "@/lib/actions";
 
-export async function saveChatModelAsCookie(model: string) {
-  const cookieStore = await cookies();
-  cookieStore.set("chat-model", model);
+export function saveChatModelAsCookie(model: string): Promise<void> {
+  document.cookie = `chat-model=${encodeURIComponent(model)}; path=/`;
+  return Promise.resolve();
 }
 
-export async function deleteTrailingMessages({ id }: { id: string }) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    throw new Error("Unauthorized");
-  }
-
-  const [message] = await getMessageById({ id });
-  if (!message) {
-    throw new Error("Message not found");
-  }
-
-  const chat = await getChatById({ id: message.chatId });
-  if (!chat || chat.userId !== session.user.id) {
-    throw new Error("Unauthorized");
-  }
-
-  await deleteMessagesByChatIdAfterTimestamp({
-    chatId: message.chatId,
-    timestamp: message.createdAt,
-  });
+export async function deleteTrailingMessages({
+  id,
+}: {
+  id: string;
+}): Promise<void> {
+  await callAction("delete-trailing-messages", { id });
 }
 
 export async function updateChatVisibility({
@@ -43,16 +22,6 @@ export async function updateChatVisibility({
 }: {
   chatId: string;
   visibility: VisibilityType;
-}) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    throw new Error("Unauthorized");
-  }
-
-  const chat = await getChatById({ id: chatId });
-  if (!chat || chat.userId !== session.user.id) {
-    throw new Error("Unauthorized");
-  }
-
-  await updateChatVisibilityById({ chatId, visibility });
+}): Promise<void> {
+  await callAction("update-chat-visibility", { chatId, visibility });
 }

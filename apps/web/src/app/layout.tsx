@@ -1,86 +1,67 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Lang, layout, Meta, Outlet, Title, useLoaderData } from "@putnami/web";
+import { useEffect } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SessionProvider, type User } from "@/lib/auth/client";
 
 import "./globals.css";
-import { SessionProvider } from "next-auth/react";
-
-export const metadata: Metadata = {
-  description: "Next.js chatbot template using the AI SDK.",
-  metadataBase: new URL("https://chat.vercel.ai"),
-  title: "Next.js Chatbot Template",
-};
-
-export const viewport = {
-  maximumScale: 1,
-};
-
-const geist = Geist({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-geist",
-});
-
-const geistMono = Geist_Mono({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-});
 
 const LIGHT_THEME_COLOR = "hsl(0 0% 100%)";
 const DARK_THEME_COLOR = "hsl(240deg 10% 3.92%)";
-const THEME_COLOR_SCRIPT = `\
-(function() {
-  var html = document.documentElement;
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if (!meta) {
-    meta = document.createElement('meta');
-    meta.setAttribute('name', 'theme-color');
-    document.head.appendChild(meta);
-  }
-  function updateThemeColor() {
-    var isDark = html.classList.contains('dark');
-    meta.setAttribute('content', isDark ? '${DARK_THEME_COLOR}' : '${LIGHT_THEME_COLOR}');
-  }
-  var observer = new MutationObserver(updateThemeColor);
-  observer.observe(html, { attributes: true, attributeFilter: ['class'] });
-  updateThemeColor();
-})();`;
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// The inline theme-color script of the Next.js layout, as an effect.
+function useThemeColor() {
+  useEffect(() => {
+    const html = document.documentElement;
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    const themeMeta = meta;
+    const updateThemeColor = () => {
+      const isDark = html.classList.contains("dark");
+      themeMeta.setAttribute(
+        "content",
+        isDark ? DARK_THEME_COLOR : LIGHT_THEME_COLOR
+      );
+    };
+    const observer = new MutationObserver(updateThemeColor);
+    observer.observe(html, { attributeFilter: ["class"], attributes: true });
+    updateThemeColor();
+    return () => observer.disconnect();
+  }, []);
+}
+
+export default layout().render(function RootLayout() {
+  const { user } = useLoaderData<{ user: User | null }>();
+  useThemeColor();
+
   return (
-    <html
-      className={`${geist.variable} ${geistMono.variable}`}
-      lang="en"
-      suppressHydrationWarning
-    >
-      <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: "Required"
-          dangerouslySetInnerHTML={{
-            __html: THEME_COLOR_SCRIPT,
-          }}
-        />
-      </head>
-      <body className="antialiased">
+    <>
+      <Lang>en</Lang>
+      <Title>Next.js Chatbot Template</Title>
+      <Meta
+        content="Next.js chatbot template using the AI SDK."
+        name="description"
+      />
+      <Meta content="/opengraph-image.png" property="og:image" />
+      <Meta content="/twitter-image.png" name="twitter:image" />
+      <div className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           disableTransitionOnChange
           enableSystem
         >
-          <SessionProvider
-            basePath={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/auth`}
-          >
-            <TooltipProvider>{children}</TooltipProvider>
+          <SessionProvider user={user}>
+            <TooltipProvider>
+              <Outlet />
+            </TooltipProvider>
           </SessionProvider>
         </ThemeProvider>
-      </body>
-    </html>
+      </div>
+    </>
   );
-}
+});

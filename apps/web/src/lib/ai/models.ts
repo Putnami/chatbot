@@ -105,7 +105,9 @@ export async function getCapabilities(): Promise<
   return Object.fromEntries(results);
 }
 
-export const isDemo = process.env.IS_DEMO === "1";
+// A server value: Next.js left it undefined in the client bundle too.
+export const isDemo =
+  typeof process === "undefined" ? false : process.env.IS_DEMO === "1";
 
 type GatewayModel = {
   id: string;

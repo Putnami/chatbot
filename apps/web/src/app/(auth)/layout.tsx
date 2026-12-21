@@ -1,13 +1,9 @@
-import { Link } from "@putnami/web";
+import { Link, layout, Outlet } from "@putnami/web";
 import { ArrowLeftIcon } from "lucide-react";
 import { SparklesIcon, VercelIcon } from "@/components/chat/icons";
 import { Preview } from "@/components/chat/preview";
 
-export default function AuthLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default layout().render(function AuthLayout() {
   return (
     <div className="flex h-dvh w-screen bg-sidebar">
       <div className="flex w-full flex-col bg-background p-8 xl:w-[600px] xl:shrink-0 xl:rounded-r-2xl xl:border-r xl:border-border/40 md:p-16">
@@ -23,7 +19,7 @@ export default function AuthLayout({
             <div className="mb-2 flex size-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-border/50">
               <SparklesIcon size={14} />
             </div>
-            {children}
+            <Outlet />
           </div>
         </div>
       </div>
@@ -40,4 +36,4 @@ export default function AuthLayout({
       </div>
     </div>
   );
-}
+});
