@@ -195,3 +195,37 @@ replacement.
   type has `preconnect`), `Buffer.from` for the storage `put`.
 - Kind: mechanical
 - Cost: 3 turns.
+
+## M17: An app race that the faster server surfaces: autofocus vs. an open popover
+- Files: `components/chat/multimodal-input.tsx`
+- Before: `setTimeout(() => textareaRef.current?.focus(), 100)` after mount.
+- After: the timer skips the focus when another control already has it.
+- Kind: guided (manual, 4 lines)
+- Cost: 4 turns, 8 minutes (two 4-minute failing runs, a DOM probe).
+- Notes: `model-selector.test.ts › can select a different model` clicks the
+  selector right after `goto`; the textarea then takes the focus and Radix
+  closes the popover. It failed 2 of 3 full runs on Next.js too (F5), and 2
+  of 5 alone on the production executable. The fix is in the app, not the
+  test; it matches what an earlier run found (read after this run's oracle
+  passed, see the report).
+
+## M18: The oracle's one change: the stop-button test pinned the server's speed
+- Files: `tests/e2e/api.test.ts` ("shows stop button during generation")
+- Before: send, then `expect(stopButton).toBeVisible({ timeout: 5000 })`.
+- After: the same, after `page.route("**/api/chat", ...)` holds the request
+  for 1 s.
+- Kind: guided
+- Cost: 2 turns, 4 minutes.
+- Notes: on the production executable the mock's 7-word reply streams in
+  ~70 ms; the button showed and hid between two polls in 5 of 20 repeats.
+  Under `next dev` the request was slower. No user sees the difference. The
+  only test change since the oracle commit (`695e731`); the playwright
+  config's server command also changed (M19).
+
+## M19: The suite's server command
+- Files: `playwright.config.ts`
+- Before: `webServer.command: "pnpm dev"` (`next dev`).
+- After: `process.env.PLAYWRIGHT_SERVER_COMMAND ?? "putnami serve web --port 3000"`.
+- Kind: mechanical
+- Notes: the suite reuses a server already answering `/ping`, which is how
+  it ran against the production executable.

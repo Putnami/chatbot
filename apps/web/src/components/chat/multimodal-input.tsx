@@ -10,7 +10,6 @@ import {
   LockIcon,
   WrenchIcon,
 } from "lucide-react";
-import { useRouter } from "@/lib/navigation";
 import { useTheme } from "next-themes";
 import {
   type ChangeEvent,
@@ -43,6 +42,7 @@ import {
   DEFAULT_CHAT_MODEL,
   type ModelCapabilities,
 } from "@/lib/ai/models";
+import { useRouter } from "@/lib/navigation";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import {
@@ -117,8 +117,16 @@ function PureMultimodalInput({
   useEffect(() => {
     if (!hasAutoFocused.current && width) {
       const timer = setTimeout(() => {
-        textareaRef.current?.focus();
         hasAutoFocused.current = true;
+        // Do not steal the focus from a control the user already reached,
+        // such as the model selector opened right after the page loaded.
+        if (
+          document.activeElement &&
+          document.activeElement !== document.body
+        ) {
+          return;
+        }
+        textareaRef.current?.focus();
       }, 100);
       return () => clearTimeout(timer);
     }

@@ -161,3 +161,51 @@ Run with the Next.js migration tooling (`putnami init --from next`,
 - Cost: 1 turn.
 - Workaround: rerun; the final verdict uses the production executable.
 - Suggested fix: queue requests during a watch restart instead of a 503.
+
+## F13: `putnami extensions remove @putnami/next` leaves the app's include and the skill
+- When: 2026-12-21 14:03 UTC (turn ~120)
+- Category: tooling
+- What happened: after deleting `apps/chatbot` and removing the extension,
+  `putnami.workspace.json` still listed `"includes": ["apps/chatbot",
+  "apps/web"]`, every command warned `1 provider(s) recorded in
+  workspace-index.json did not resolve for this run (@putnami/next)`, and
+  `.agents/skills/migrate-from-next` and `.claude/skills/migrate-from-next`
+  stayed.
+- Cost: 2 turns.
+- Workaround: removed the include and the two skill folders by hand. The
+  index warning stayed on every later command.
+- Suggested fix: removing the extension should drop the includes it added,
+  its agent content and its index entries.
+
+## F14: A module `migrate` wrote fails the app's lint
+- When: 2026-12-21 14:04 UTC (turn ~124)
+- Category: tooling
+- What happened: `putnami lint` failed on `src/lib/fetch-cache.ts`, which
+  the `fetch` codemod wrote: `This callback passed to forEach() iterable
+  method should not return a value` (Ultracite's rules, the app's config).
+- Cost: 1 turn.
+- Workaround: braces around the callback body.
+- Suggested fix: write the module in a form common lint presets accept.
+
+## F15: The faster hydration surfaces an app race: autofocus closes the model popover
+- When: 2026-12-21 14:12 UTC (turn ~135)
+- Category: convention
+- What happened: on the production executable, `model-selector.test.ts ›
+  can select a different model` failed in 2 of 3 full runs and 2 of 5 runs
+  alone: the popover opened, then closed when the input's 100 ms autofocus
+  timer moved the focus. The same test was flaky on Next.js (F5).
+- Cost: 4 turns, 8 minutes.
+- Workaround: M17.
+- Suggested fix: none in the framework; the migration guide could warn that
+  timers racing early clicks show up more often after the move.
+
+## F16: The stop-button test pinned the server's speed
+- When: 2026-12-21 14:20 UTC (turn ~142)
+- Category: convention
+- What happened: `api.test.ts › shows stop button during generation` failed
+  1 run in 3 (5 of 20 repeats) on the production executable: the mock's
+  reply ends in ~70 ms, before the assertion sees the button.
+- Cost: 2 turns, 4 minutes.
+- Workaround: M18, the one oracle change.
+- Suggested fix: an oracle generator should hold streaming requests in UI
+  tests that assert on in-flight states.
