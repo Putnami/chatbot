@@ -112,3 +112,52 @@ Run with the Next.js migration tooling (`putnami init --from next`,
 - Workaround: the extension was already installed from canary; the project
   is created with `--channel canary`. The upgrade is retried at the end.
 - Suggested fix: none for the framework.
+
+## F9: `migrate` pulls in almost the whole app on the first route
+- When: 2026-12-21 13:49 UTC (turn ~75)
+- Category: tooling
+- What happened: `putnami next migrate /api/chat` copied 70 modules (UI
+  components included), since the route imports the artifact tools, which
+  import client components. That is correct by the import graph, and it
+  made route-by-route porting moot: the next 16 commands copied little.
+- Cost: none; it saved time.
+- Workaround: ported every entry in one pass, without the bridge middleware.
+- Suggested fix: say in the plan which entry pulls the most modules, so the
+  order can be chosen knowingly.
+
+## F10: The default page CSP stopped hydration without a word in the plan
+- When: 2026-12-21 13:57 UTC (turn ~105)
+- Category: missing-feature
+- What happened: the first page rendered on the server, but the UI tests
+  timed out: the browser console showed `process is not defined` (F11) and
+  CSP refusals for `https://models.dev` images, KaTeX's `data:` fonts and
+  next-themes' inline script. The plan and the migrate output do not list
+  hosts or inline scripts the app loads.
+- Cost: 2 turns, 4 minutes (found by a Playwright console probe).
+- Workaround: M13.
+- Suggested fix: `next plan` could list external image, script and font
+  hosts found in the code (`<img src="https://...">`, `next.config`
+  `images.remotePatterns`, `next/script` srcs) and the libraries known to
+  inject inline scripts, with a suggested policy.
+
+## F11: `migrate` guards `process.env` only in `"use client"` modules
+- When: 2026-12-21 13:58 UTC (turn ~107)
+- Category: tooling
+- What happened: `lib/constants.ts` and `lib/ai/models.ts` are shared, not
+  `"use client"`, yet the client bundle imports them; their
+  `process.env.PLAYWRIGHT` and `process.env.IS_DEMO` threw in the browser.
+  The serve log printed a precise warning with the file, line and fix.
+- Cost: 1 turn.
+- Workaround: `typeof process` guards.
+- Suggested fix: guard every module the client bundle reaches, or print the
+  serve warning in `migrate`'s "Left by hand".
+
+## F12: A 503 once while getting a guest session under `putnami serve`
+- When: 2026-12-21 14:00 UTC (turn ~111)
+- Category: tooling
+- What happened: one test of 76 got a 503 on `GET /`; the rerun passed
+  76/76. The serve log shows watch restarts after edits; the 503 is most
+  likely a request during one.
+- Cost: 1 turn.
+- Workaround: rerun; the final verdict uses the production executable.
+- Suggested fix: queue requests during a watch restart instead of a 503.
