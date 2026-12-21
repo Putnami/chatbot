@@ -1,4 +1,25 @@
+packages:
+  - apps/web
 allowBuilds:
   bufferutil: false
   esbuild: false
   sharp: false
+  bun: false
+catalog:
+  '@putnami/application': 0.8.0-20261221123246-15900aa5a
+  '@putnami/runtime': 0.8.0-20261221123246-15900aa5a
+  '@putnami/ui': 0.8.0-20261221123246-15900aa5a
+  '@putnami/web': 0.8.0-20261221123246-15900aa5a
+  '@putnami/storage': 0.8.0-20261221123246-15900aa5a
+  tailwindcss: 4.3.2
+  '@tailwindcss/typography': 0.5.20
+  tailwindcss-animate: 1.0.7
+  katex: 0.17.0
+  bun-plugin-tailwind: ^0.1.2
+  '@biomejs/biome': 2.5.2
+  ultracite: 7.9.0
+  lint-staged: 16.4.0
+  drizzle-kit: 0.31.10
+overrides:
+  '@types/react': ^19.2.3
+  '@types/react-dom': ^19.2.3

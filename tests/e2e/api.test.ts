@@ -43,6 +43,12 @@ test.describe("Chat API Integration", () => {
   });
 
   test("shows stop button during generation", async ({ page }) => {
+    // Hold the request for a second: the mock reply streams in ~70 ms on a
+    // production server, faster than the assertion polls.
+    await page.route("**/api/chat", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await route.continue();
+    });
     await page.goto("/");
     const input = page.getByTestId("multimodal-input");
     await input.fill("Test");
