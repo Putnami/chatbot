@@ -19,7 +19,8 @@ export const myProvider = isTestEnvironment
 
 export function getLanguageModel(modelId: string) {
   if (isTestEnvironment && myProvider) {
-    return myProvider.languageModel(modelId);
+    // The mock provider has a single chat model; every selectable id maps to it.
+    return myProvider.languageModel("chat-model");
   }
 
   return gateway.languageModel(modelId);
