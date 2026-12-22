@@ -5,8 +5,18 @@ allowBuilds:
   bufferutil: false
   esbuild: false
   sharp: false
+  bun: false
 catalog:
   '@putnami/application': 0.8.0-20261222135559-f2e743d7c
   '@putnami/runtime': 0.8.0-20261222135559-f2e743d7c
   '@putnami/ui': 0.8.0-20261222135559-f2e743d7c
   '@putnami/web': 0.8.0-20261222135559-f2e743d7c
+  '@putnami/storage': 0.8.0-20261222135559-f2e743d7c
+  tailwindcss: ^4.3.5
+  bun-plugin-tailwind: ^0.1.2
+  katex: 0.17.0
+  tailwindcss-animate: 1.0.7
+  '@tailwindcss/typography': 0.5.20
+overrides:
+  '@types/react': ^19.2.3
+  '@types/react-dom': ^19.2.3

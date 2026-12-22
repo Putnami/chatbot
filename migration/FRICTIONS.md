@@ -35,3 +35,43 @@ Start: 2026-12-22T14:05:02Z. Tooling: `putnami` CLI `0.8.0-20261222125010-ab2769
 - Cost: 4 turns, 12 minutes (most of it a 10-minute test run that hung).
 - Workaround: kill every Next.js process and `rm -rf .next`.
 - Suggested fix: none for Putnami; Next.js dev cache.
+
+## F5: After the adoption, nothing lints the files left at the root
+- When: 2026-12-22T14:50Z (turn ~60)
+- Category: tooling
+- What happened: `init --from next` moves `biome.jsonc` and the `lint-staged` config with the app's `package.json` into `apps/chatbot`. The root `.husky/pre-commit` still ran `pnpm exec lint-staged` at the root, where no config is left; once pointed at the app, lint-staged skips the root's `tests/` ("could not find any staged files matching configured tasks"). Running `ultracite fix -- ../../tests/...` from the app aborts with `fatal runtime error: stack overflow`.
+- Cost: 2 turns, 3 minutes.
+- Workaround: `.husky/pre-commit` runs `pnpm --dir apps/chatbot exec lint-staged` (the skill names this case); the root test files are formatted by the workspace's own `biome.json` from then on.
+- Suggested fix: have the adoption rewrite the hook itself, and say that the suite at the root leaves the app's lint config.
+
+## F6: `projects create` ends with a runtime error until `putnami install` runs
+- When: 2026-12-22T15:01Z (turn ~70)
+- Category: error-message
+- What happened: `putnami projects create web --template typescript-web` printed `runtime.prepare_failed: ... workspace lock has no exact "bun" pin: run putnami install` and `web is not listed as a package manager member yet (workspace-sync failed); run putnami install`, then "Created project web".
+- Cost: 1 turn, 1 minute.
+- Workaround: `putnami install`.
+- Suggested fix: run the install as part of `projects create` when the template adds the first TypeScript extension, or print one "next: putnami install" line instead of an error.
+
+## F7: Each `migrate` lists the same unrelated left-by-hand line
+- When: 2026-12-22T15:05Z (turn ~72)
+- Category: tooling
+- What happened: running `putnami next migrate --apply` on the 135 plan entries printed `apps/web/src/app/(auth)/auth.config.ts: reads NEXT_PUBLIC_BASE_PATH ...` in 134 of the 135 outputs, and the base-path line of a dozen other copied files in most of them: the "left by hand" list repeats every copied file's guided step, not those of the entry migrated.
+- Cost: 1 turn, 2 minutes to dedupe the log (`sort | uniq -c`).
+- Workaround: read the union of the outputs.
+- Suggested fix: list each guided step once, under the run that copied the file; or a `putnami next plan --left` that prints the remaining guided steps of the whole project.
+
+## F8: The `@types/react` pin goes in `pnpm-workspace.yaml`, not in the root `package.json`
+- When: 2026-12-22T15:08Z (turn ~80)
+- Category: doc
+- What happened: tooling.md says to pin `@types/react` 19 "in the version pins of the root `package.json` that its package manager reads". A `pnpm.overrides` block in the root `package.json` changed nothing under pnpm 12; the type check kept failing on `@types/react@18.3.31` (`Type 'React.ReactNode' is not assignable ...`, `bigint`).
+- Cost: 2 turns, 3 minutes.
+- Workaround: `overrides:` in `pnpm-workspace.yaml`.
+- Suggested fix: name the file per package manager (pnpm 10+: `pnpm-workspace.yaml` `overrides`), or have `migrate` write the pin.
+
+## F9: `migrate` writes the navigation module but not the `pushState` patch the app needs
+- When: 2026-12-22T15:12Z (turn ~85)
+- Category: tooling
+- What happened: the first oracle run on Putnami failed one test: after a chat starts, the app calls `window.history.pushState` to `/chat/<id>`; deleting that chat then calls `router.replace("/")`, which the router ignored, since it still believed it was on `/`. gaps.md and mapping.md describe the gap and the fix, but `migrate`, which wrote `src/lib/navigation.ts` and saw the app's three `history.pushState`/`replaceState` calls, did not apply it.
+- Cost: 3 turns, 4 minutes.
+- Workaround: in `src/lib/navigation.ts`, wrap `pushState` and `replaceState` so a call whose state carries no router `key` dispatches a `popstate` event, which the router listens to.
+- Suggested fix: write that patch into `navigation.ts` when the app calls `history.pushState` or `replaceState`, until the router follows them.
