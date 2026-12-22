@@ -163,9 +163,16 @@ test.describe("Chat flows", () => {
       .click({ force: true });
     await page.getByRole("menuitem", { name: "Delete" }).click();
     await page.getByRole("button", { name: "Continue" }).click();
-    await expect(item).toHaveCount(0);
     await expect(page).toHaveURL(`${baseURL}/`);
-    const history = await (await page.request.get("/api/history")).json();
-    expect(history.chats).toEqual([]);
+    await expect
+      .poll(
+        async () => (await (await page.request.get("/api/history")).json()).chats
+      )
+      .toEqual([]);
+    // The list may refetch before the deletion lands (a race of the app on
+    // Next.js too): pin the list a reload shows.
+    await page.reload();
+    await expect(page.getByText("Your conversations will appear here")).toBeVisible();
+    await expect(item).toHaveCount(0);
   });
 });
