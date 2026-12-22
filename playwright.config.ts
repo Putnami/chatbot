@@ -31,6 +31,9 @@ export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: true,
 
+  /* A local stand-in for the external blob store, see tests/support/fake-blob-store.ts */
+  globalSetup: "./tests/global-setup.ts",
+
   /* Configure projects */
   projects: [
     {
@@ -38,6 +41,9 @@ export default defineConfig({
       testMatch: /e2e\/.*.test.ts/,
       use: {
         ...devices["Desktop Chrome"],
+        launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH
+          ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }
+          : {},
       },
     },
 
@@ -90,7 +96,12 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: "pnpm dev",
+    /* The server under test is configurable, so the same suite runs against any build of the app */
+    command: process.env.E2E_SERVER_COMMAND ?? "pnpm dev",
+    env: {
+      BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_local_fake",
+      VERCEL_BLOB_API_URL: `http://localhost:${process.env.FAKE_BLOB_PORT || 3999}`,
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
     url: `${baseURL}/ping`,
