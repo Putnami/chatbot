@@ -1,11 +1,11 @@
 // Server side of the app's auth: Putnami cookie sessions in place of next-auth,
 // with next-auth's `auth()` signature and `{ user }` shape.
-import { deleteSessionAll, setSession, useSession } from "@putnami/application";
-import { compare } from "bcrypt-ts";
-import { DUMMY_PASSWORD } from "@/lib/constants";
-import { createGuestUser, getUser } from "@/lib/db/queries";
+import { deleteSessionAll, setSession, useSession } from '@putnami/application';
+import { compare } from 'bcrypt-ts';
+import { DUMMY_PASSWORD } from '@/lib/constants';
+import { createGuestUser, getUser } from '@/lib/db/queries';
 
-export type UserType = "guest" | "regular";
+export type UserType = 'guest' | 'regular';
 
 export type User = {
   id: string;
@@ -18,12 +18,12 @@ export type User = {
 export type Session = { user: User; expires?: string };
 
 export function auth(): Promise<Session | null> {
-  const user = useSession<User>("user");
+  const user = useSession<User>('user');
   return Promise.resolve(user ? { user } : null);
 }
 
 export function signInUser(user: User) {
-  setSession("user", { email: user.email ?? null, id: user.id, type: user.type });
+  setSession('user', { email: user.email ?? null, id: user.id, type: user.type });
 }
 
 export function signOut() {
@@ -52,13 +52,13 @@ export async function verifyCredentials(email: string, password: string): Promis
     return null;
   }
 
-  return { email: user.email, id: user.id, type: "regular" };
+  return { email: user.email, id: user.id, type: 'regular' };
 }
 
 /** The guest provider: creates a guest user and signs it in. */
 export async function signInGuest(): Promise<User> {
   const [guestUser] = await createGuestUser();
-  const user: User = { email: guestUser.email, id: guestUser.id, type: "guest" };
+  const user: User = { email: guestUser.email, id: guestUser.id, type: 'guest' };
   signInUser(user);
   return user;
 }

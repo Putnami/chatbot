@@ -1,15 +1,12 @@
-import { endpoint, redirect } from "@putnami/application";
-import { auth, signInGuest } from "@/lib/auth";
+import { endpoint, redirect } from '@putnami/application';
+import { auth, signInGuest } from '@/lib/auth';
 
 export async function handleGET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const rawRedirect = searchParams.get("redirectUrl") || "/";
-  const redirectUrl =
-    rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")
-      ? rawRedirect
-      : "/";
+  const rawRedirect = searchParams.get('redirectUrl') || '/';
+  const redirectUrl = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/';
 
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
   if (await auth()) {
     return redirect(`${base}/`, 307);

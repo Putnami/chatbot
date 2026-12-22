@@ -1,19 +1,17 @@
-"use client";
+'use client';
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { toast as sonnerToast } from "sonner";
-import { cn } from "@/lib/utils";
-import { CheckCircleFillIcon, WarningIcon } from "./icons";
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { toast as sonnerToast } from 'sonner';
+import { cn } from '@/lib/utils';
+import { CheckCircleFillIcon, WarningIcon } from './icons';
 
-const iconsByType: Record<"success" | "error", ReactNode> = {
+const iconsByType: Record<'success' | 'error', ReactNode> = {
   error: <WarningIcon />,
   success: <CheckCircleFillIcon />,
 };
 
-export function toast(props: Omit<ToastProps, "id">) {
-  return sonnerToast.custom((id) => (
-    <Toast description={props.description} id={id} type={props.type} />
-  ));
+export function toast(props: Omit<ToastProps, 'id'>) {
+  return sonnerToast.custom((id) => <Toast description={props.description} id={id} type={props.type} />);
 }
 
 function Toast(props: ToastProps) {
@@ -42,25 +40,22 @@ function Toast(props: ToastProps) {
   }, []);
 
   return (
-    <div className="flex toast-mobile:w-[356px] w-full justify-center">
+    <div className='flex toast-mobile:w-[356px] w-full justify-center'>
       <div
         className={cn(
-          "flex toast-mobile:w-fit w-full flex-row gap-3 rounded-lg bg-card border border-border/50 shadow-[var(--shadow-float)] p-3",
-          multiLine ? "items-start" : "items-center"
+          'flex toast-mobile:w-fit w-full flex-row gap-3 rounded-lg bg-card border border-border/50 shadow-[var(--shadow-float)] p-3',
+          multiLine ? 'items-start' : 'items-center',
         )}
-        data-testid="toast"
+        data-testid='toast'
         key={id}
       >
         <div
-          className={cn(
-            "data-[type=error]:text-red-600 data-[type=success]:text-green-600",
-            { "pt-1": multiLine }
-          )}
+          className={cn('data-[type=error]:text-red-600 data-[type=success]:text-green-600', { 'pt-1': multiLine })}
           data-type={type}
         >
           {iconsByType[type]}
         </div>
-        <div className="text-sm text-foreground" ref={descriptionRef}>
+        <div className='text-sm text-foreground' ref={descriptionRef}>
           {description}
         </div>
       </div>
@@ -70,6 +65,6 @@ function Toast(props: ToastProps) {
 
 type ToastProps = {
   id: string | number;
-  type: "success" | "error";
+  type: 'success' | 'error';
   description: string;
 };

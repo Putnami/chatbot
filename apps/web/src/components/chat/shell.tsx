@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,21 +10,17 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { useActiveChat } from "@/hooks/use-active-chat";
-import {
-  initialArtifactData,
-  useArtifact,
-  useArtifactSelector,
-} from "@/hooks/use-artifact";
-import type { Attachment, ChatMessage } from "@/lib/types";
-import { cn } from "@/lib/utils";
-import { Artifact } from "./artifact";
-import { ChatHeader } from "./chat-header";
-import { DataStreamHandler } from "./data-stream-handler";
-import { submitEditedMessage } from "./message-editor";
-import { Messages } from "./messages";
-import { MultimodalInput } from "./multimodal-input";
+} from '@/components/ui/alert-dialog';
+import { useActiveChat } from '@/hooks/use-active-chat';
+import { initialArtifactData, useArtifact, useArtifactSelector } from '@/hooks/use-artifact';
+import type { Attachment, ChatMessage } from '@/lib/types';
+import { cn } from '@/lib/utils';
+import { Artifact } from './artifact';
+import { ChatHeader } from './chat-header';
+import { DataStreamHandler } from './data-stream-handler';
+import { submitEditedMessage } from './message-editor';
+import { Messages } from './messages';
+import { MultimodalInput } from './multimodal-input';
 
 export function ChatShell() {
   const {
@@ -48,9 +44,7 @@ export function ChatShell() {
     setShowCreditCardAlert,
   } = useActiveChat();
 
-  const [editingMessage, setEditingMessage] = useState<ChatMessage | null>(
-    null
-  );
+  const [editingMessage, setEditingMessage] = useState<ChatMessage | null>(null);
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const isArtifactVisible = useArtifactSelector((state) => state.isVisible);
   const { setArtifact } = useArtifact();
@@ -72,18 +66,18 @@ export function ChatShell() {
   const handleEditMessage = useCallback(
     (msg: ChatMessage) => {
       const text = msg.parts
-        ?.filter((p) => p.type === "text")
+        ?.filter((p) => p.type === 'text')
         .map((p) => p.text)
-        .join("");
-      setInput(text ?? "");
+        .join('');
+      setInput(text ?? '');
       setEditingMessage(msg);
     },
-    [setInput]
+    [setInput],
   );
 
   const handleCancelEdit = useCallback(() => {
     setEditingMessage(null);
-    setInput("");
+    setInput('');
   }, [setInput]);
 
   const handleSendEditedMessage = useCallback(async () => {
@@ -99,33 +93,26 @@ export function ChatShell() {
       setMessages,
       text: input,
     });
-    setInput("");
+    setInput('');
   }, [editingMessage, input, regenerate, setInput, setMessages]);
 
   const handleActivateGateway = useCallback(() => {
-    window.open(
-      "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card",
-      "_blank"
-    );
-    window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
+    window.open('https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card', '_blank');
+    window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/`;
   }, []);
 
   return (
     <>
-      <div className="flex h-dvh w-full flex-row overflow-hidden">
+      <div className='flex h-dvh w-full flex-row overflow-hidden'>
         <div
           className={cn(
-            "flex min-w-0 flex-col bg-sidebar transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
-            isArtifactVisible ? "w-[40%]" : "w-full"
+            'flex min-w-0 flex-col bg-sidebar transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]',
+            isArtifactVisible ? 'w-[40%]' : 'w-full',
           )}
         >
-          <ChatHeader
-            chatId={chatId}
-            isReadonly={isReadonly}
-            selectedVisibilityType={visibilityType}
-          />
+          <ChatHeader chatId={chatId} isReadonly={isReadonly} selectedVisibilityType={visibilityType} />
 
-          <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-background md:rounded-tl-[12px] md:border-t md:border-l md:border-border/40">
+          <div className='relative flex min-h-0 flex-1 flex-col overflow-hidden bg-background md:rounded-tl-[12px] md:border-t md:border-l md:border-border/40'>
             <Messages
               addToolApprovalResponse={addToolApprovalResponse}
               chatId={chatId}
@@ -141,7 +128,7 @@ export function ChatShell() {
               votes={votes}
             />
 
-            <div className="sticky bottom-0 z-1 mx-auto flex w-full max-w-4xl gap-2 border-t-0 bg-background px-2 pb-3 md:px-4 md:pb-4">
+            <div className='sticky bottom-0 z-1 mx-auto flex w-full max-w-4xl gap-2 border-t-0 bg-background px-2 pb-3 md:px-4 md:pb-4'>
               {!isReadonly && (
                 <MultimodalInput
                   attachments={attachments}
@@ -154,9 +141,7 @@ export function ChatShell() {
                   onModelChange={setCurrentModelId}
                   selectedModelId={currentModelId}
                   selectedVisibilityType={visibilityType}
-                  sendMessage={
-                    editingMessage ? handleSendEditedMessage : sendMessage
-                  }
+                  sendMessage={editingMessage ? handleSendEditedMessage : sendMessage}
                   setAttachments={setAttachments}
                   setInput={setInput}
                   setMessages={setMessages}
@@ -190,24 +175,18 @@ export function ChatShell() {
 
       <DataStreamHandler />
 
-      <AlertDialog
-        onOpenChange={setShowCreditCardAlert}
-        open={showCreditCardAlert}
-      >
+      <AlertDialog onOpenChange={setShowCreditCardAlert} open={showCreditCardAlert}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Activate AI Gateway</AlertDialogTitle>
             <AlertDialogDescription>
-              This application requires{" "}
-              {process.env.NODE_ENV === "production" ? "the owner" : "you"} to
-              activate Vercel AI Gateway.
+              This application requires {process.env.NODE_ENV === 'production' ? 'the owner' : 'you'} to activate Vercel
+              AI Gateway.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleActivateGateway}>
-              Activate
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleActivateGateway}>Activate</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

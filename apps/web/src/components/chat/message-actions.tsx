@@ -1,15 +1,12 @@
-import equal from "fast-deep-equal";
-import { memo, useCallback } from "react";
-import { toast } from "sonner";
-import { useSWRConfig } from "swr";
-import { useCopyToClipboard } from "usehooks-ts";
-import type { Vote } from "@/lib/db/schema";
-import type { ChatMessage } from "@/lib/types";
-import {
-  MessageAction as Action,
-  MessageActions as Actions,
-} from "../ai-elements/message";
-import { CopyIcon, PencilEditIcon, ThumbDownIcon, ThumbUpIcon } from "./icons";
+import equal from 'fast-deep-equal';
+import { memo, useCallback } from 'react';
+import { toast } from 'sonner';
+import { useSWRConfig } from 'swr';
+import { useCopyToClipboard } from 'usehooks-ts';
+import type { Vote } from '@/lib/db/schema';
+import type { ChatMessage } from '@/lib/types';
+import { MessageAction as Action, MessageActions as Actions } from '../ai-elements/message';
+import { CopyIcon, PencilEditIcon, ThumbDownIcon, ThumbUpIcon } from './icons';
 
 export function PureMessageActions({
   chatId,
@@ -28,9 +25,9 @@ export function PureMessageActions({
   const [_, copyToClipboard] = useCopyToClipboard();
 
   const textFromParts = message.parts
-    ?.filter((part) => part.type === "text")
+    ?.filter((part) => part.type === 'text')
     .map((part) => part.text)
-    .join("\n")
+    .join('\n')
     .trim();
 
   const handleCopy = useCallback(async () => {
@@ -40,36 +37,31 @@ export function PureMessageActions({
     }
 
     await copyToClipboard(textFromParts);
-    toast.success("Copied to clipboard!");
+    toast.success('Copied to clipboard!');
   }, [copyToClipboard, textFromParts]);
 
   const handleUpvote = useCallback(() => {
-    const upvote = fetch(
-      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/vote`,
-      {
-        body: JSON.stringify({
-          chatId,
-          messageId: message.id,
-          type: "up",
-        }),
-        method: "PATCH",
-      }
-    );
+    const upvote = fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/vote`, {
+      body: JSON.stringify({
+        chatId,
+        messageId: message.id,
+        type: 'up',
+      }),
+      method: 'PATCH',
+    });
 
     toast.promise(upvote, {
-      error: "Failed to upvote response.",
-      loading: "Upvoting Response...",
+      error: 'Failed to upvote response.',
+      loading: 'Upvoting Response...',
       success: () => {
         mutate<Vote[]>(
-          `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/vote?chatId=${chatId}`,
+          `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/vote?chatId=${chatId}`,
           (currentVotes) => {
             if (!currentVotes) {
               return [];
             }
 
-            const votesWithoutCurrent = currentVotes.filter(
-              (currentVote) => currentVote.messageId !== message.id
-            );
+            const votesWithoutCurrent = currentVotes.filter((currentVote) => currentVote.messageId !== message.id);
 
             return [
               ...votesWithoutCurrent,
@@ -80,41 +72,36 @@ export function PureMessageActions({
               },
             ];
           },
-          { revalidate: false }
+          { revalidate: false },
         );
 
-        return "Upvoted Response!";
+        return 'Upvoted Response!';
       },
     });
   }, [chatId, message.id, mutate]);
 
   const handleDownvote = useCallback(() => {
-    const downvote = fetch(
-      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/vote`,
-      {
-        body: JSON.stringify({
-          chatId,
-          messageId: message.id,
-          type: "down",
-        }),
-        method: "PATCH",
-      }
-    );
+    const downvote = fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/vote`, {
+      body: JSON.stringify({
+        chatId,
+        messageId: message.id,
+        type: 'down',
+      }),
+      method: 'PATCH',
+    });
 
     toast.promise(downvote, {
-      error: "Failed to downvote response.",
-      loading: "Downvoting Response...",
+      error: 'Failed to downvote response.',
+      loading: 'Downvoting Response...',
       success: () => {
         mutate<Vote[]>(
-          `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/vote?chatId=${chatId}`,
+          `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/vote?chatId=${chatId}`,
           (currentVotes) => {
             if (!currentVotes) {
               return [];
             }
 
-            const votesWithoutCurrent = currentVotes.filter(
-              (currentVote) => currentVote.messageId !== message.id
-            );
+            const votesWithoutCurrent = currentVotes.filter((currentVote) => currentVote.messageId !== message.id);
 
             return [
               ...votesWithoutCurrent,
@@ -125,10 +112,10 @@ export function PureMessageActions({
               },
             ];
           },
-          { revalidate: false }
+          { revalidate: false },
         );
 
-        return "Downvoted Response!";
+        return 'Downvoted Response!';
       },
     });
   }, [chatId, message.id, mutate]);
@@ -137,25 +124,21 @@ export function PureMessageActions({
     return null;
   }
 
-  if (message.role === "user") {
+  if (message.role === 'user') {
     return (
-      <Actions className="-mr-0.5 justify-end opacity-0 transition-opacity duration-150 group-hover/message:opacity-100">
-        <div className="flex items-center gap-0.5">
+      <Actions className='-mr-0.5 justify-end opacity-0 transition-opacity duration-150 group-hover/message:opacity-100'>
+        <div className='flex items-center gap-0.5'>
           {onEdit ? (
             <Action
-              className="size-7 text-muted-foreground/50 hover:text-foreground"
-              data-testid="message-edit-button"
+              className='size-7 text-muted-foreground/50 hover:text-foreground'
+              data-testid='message-edit-button'
               onClick={onEdit}
-              tooltip="Edit"
+              tooltip='Edit'
             >
               <PencilEditIcon />
             </Action>
           ) : null}
-          <Action
-            className="size-7 text-muted-foreground/50 hover:text-foreground"
-            onClick={handleCopy}
-            tooltip="Copy"
-          >
+          <Action className='size-7 text-muted-foreground/50 hover:text-foreground' onClick={handleCopy} tooltip='Copy'>
             <CopyIcon />
           </Action>
         </div>
@@ -164,31 +147,27 @@ export function PureMessageActions({
   }
 
   return (
-    <Actions className="-ml-0.5 opacity-0 transition-opacity duration-150 group-hover/message:opacity-100">
-      <Action
-        className="text-muted-foreground/50 hover:text-foreground"
-        onClick={handleCopy}
-        tooltip="Copy"
-      >
+    <Actions className='-ml-0.5 opacity-0 transition-opacity duration-150 group-hover/message:opacity-100'>
+      <Action className='text-muted-foreground/50 hover:text-foreground' onClick={handleCopy} tooltip='Copy'>
         <CopyIcon />
       </Action>
 
       <Action
-        className="text-muted-foreground/50 hover:text-foreground"
-        data-testid="message-upvote"
+        className='text-muted-foreground/50 hover:text-foreground'
+        data-testid='message-upvote'
         disabled={vote?.isUpvoted}
         onClick={handleUpvote}
-        tooltip="Upvote Response"
+        tooltip='Upvote Response'
       >
         <ThumbUpIcon />
       </Action>
 
       <Action
-        className="text-muted-foreground/50 hover:text-foreground"
-        data-testid="message-downvote"
+        className='text-muted-foreground/50 hover:text-foreground'
+        data-testid='message-downvote'
         disabled={vote && !vote.isUpvoted}
         onClick={handleDownvote}
-        tooltip="Downvote Response"
+        tooltip='Downvote Response'
       >
         <ThumbDownIcon />
       </Action>
@@ -196,16 +175,13 @@ export function PureMessageActions({
   );
 }
 
-export const MessageActions = memo(
-  PureMessageActions,
-  (prevProps, nextProps) => {
-    if (!equal(prevProps.vote, nextProps.vote)) {
-      return false;
-    }
-    if (prevProps.isLoading !== nextProps.isLoading) {
-      return false;
-    }
-
-    return true;
+export const MessageActions = memo(PureMessageActions, (prevProps, nextProps) => {
+  if (!equal(prevProps.vote, nextProps.vote)) {
+    return false;
   }
-);
+  if (prevProps.isLoading !== nextProps.isLoading) {
+    return false;
+  }
+
+  return true;
+});

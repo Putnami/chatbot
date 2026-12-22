@@ -29,3 +29,6 @@ tsconfig.tsbuildinfo
 # Putnami
 .putnami/
 .gen/
+
+# Local storage of the file backend
+.data/

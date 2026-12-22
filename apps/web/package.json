@@ -9,7 +9,13 @@
   "scripts": {
     "dev": "putnami-dev",
     "build": "putnami-build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:studio": "drizzle-kit studio",
+    "db:push": "drizzle-kit push",
+    "db:pull": "drizzle-kit pull",
+    "db:check": "drizzle-kit check",
+    "db:up": "drizzle-kit up"
   },
   "dependencies": {
     "@ai-sdk/provider": "4.0.2",
@@ -78,6 +84,8 @@
     "@types/react": "^19.2.3",
     "@types/react-dom": "^19.2.3",
     "bun-plugin-tailwind": "catalog:",
+    "dotenv": "catalog:",
+    "drizzle-kit": "catalog:",
     "react-refresh": "^0.18.0",
     "tailwindcss": "catalog:",
     "typescript": "^6.0.2"

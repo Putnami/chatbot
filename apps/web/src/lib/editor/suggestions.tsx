@@ -1,7 +1,7 @@
-import type { Node } from "prosemirror-model";
-import { Plugin, PluginKey } from "prosemirror-state";
-import { DecorationSet } from "prosemirror-view";
-import type { Suggestion } from "@/lib/db/schema";
+import type { Node } from 'prosemirror-model';
+import { Plugin, PluginKey } from 'prosemirror-state';
+import { DecorationSet } from 'prosemirror-view';
+import type { Suggestion } from '@/lib/db/schema';
 
 export interface UISuggestion extends Suggestion {
   selectionEnd: number;
@@ -36,10 +36,7 @@ function findPositionsInDoc(doc: Node, searchText: string): Position | null {
   return positions;
 }
 
-export function projectWithPositions(
-  doc: Node,
-  suggestions: Suggestion[]
-): UISuggestion[] {
+export function projectWithPositions(doc: Node, suggestions: Suggestion[]): UISuggestion[] {
   return suggestions.map((suggestion) => {
     const positions = findPositionsInDoc(doc, suggestion.originalText);
 
@@ -59,7 +56,7 @@ export function projectWithPositions(
   });
 }
 
-export const suggestionsPluginKey = new PluginKey("suggestions");
+export const suggestionsPluginKey = new PluginKey('suggestions');
 export const suggestionsPlugin = new Plugin({
   key: suggestionsPluginKey,
   props: {
@@ -69,7 +66,7 @@ export const suggestionsPlugin = new Plugin({
     handleDOMEvents: {
       mousedown(_view, event) {
         const target = event.target as HTMLElement;
-        if (target.closest(".suggestion-highlight")) {
+        if (target.closest('.suggestion-highlight')) {
           event.preventDefault();
           return true;
         }

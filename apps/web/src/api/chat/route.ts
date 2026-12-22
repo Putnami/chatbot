@@ -1,4 +1,4 @@
-import { endpoint } from "@putnami/application";
+import { endpoint } from '@putnami/application';
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -7,26 +7,26 @@ import {
   isStepCount,
   streamText,
   toUIMessageStream,
-} from "ai";
-import { createResumableStreamContext } from "resumable-stream";
-import { auth, type UserType } from "@/lib/auth";
-import { entitlementsByUserType } from "@/lib/ai/entitlements";
-import { generateTitleFromUserMessage } from "@/lib/ai/generate-title";
+} from 'ai';
+import { createResumableStreamContext } from 'resumable-stream';
+import { auth, type UserType } from '@/lib/auth';
+import { entitlementsByUserType } from '@/lib/ai/entitlements';
+import { generateTitleFromUserMessage } from '@/lib/ai/generate-title';
 import {
   allowedModelIds,
   chatModels,
   DEFAULT_CHAT_MODEL,
   getCapabilities,
   getModelAvailability,
-} from "@/lib/ai/models";
-import { type RequestHints, systemPrompt } from "@/lib/ai/prompts";
-import { getLanguageModel } from "@/lib/ai/providers";
-import { createDocument } from "@/lib/ai/tools/create-document";
-import { editDocument } from "@/lib/ai/tools/edit-document";
-import { getWeather } from "@/lib/ai/tools/get-weather";
-import { requestSuggestions } from "@/lib/ai/tools/request-suggestions";
-import { updateDocument } from "@/lib/ai/tools/update-document";
-import { isProductionEnvironment } from "@/lib/constants";
+} from '@/lib/ai/models';
+import { type RequestHints, systemPrompt } from '@/lib/ai/prompts';
+import { getLanguageModel } from '@/lib/ai/providers';
+import { createDocument } from '@/lib/ai/tools/create-document';
+import { editDocument } from '@/lib/ai/tools/edit-document';
+import { getWeather } from '@/lib/ai/tools/get-weather';
+import { requestSuggestions } from '@/lib/ai/tools/request-suggestions';
+import { updateDocument } from '@/lib/ai/tools/update-document';
+import { isProductionEnvironment } from '@/lib/constants';
 import {
   createStreamId,
   deleteChatById,
@@ -37,21 +37,19 @@ import {
   saveMessages,
   updateChatTitleById,
   updateMessage,
-} from "@/lib/db/queries";
-import type { DBMessage } from "@/lib/db/schema";
-import { ChatbotError } from "@/lib/errors";
-import { geolocation, ipAddress } from "@/lib/request-info";
-import { checkIpRateLimit } from "@/lib/ratelimit";
-import type { ChatMessage, WaitingStatusData } from "@/lib/types";
-import { convertToUIMessages, generateUUID } from "@/lib/utils";
-import { type PostRequestBody, postRequestBodySchema } from "./schema";
+} from '@/lib/db/queries';
+import type { DBMessage } from '@/lib/db/schema';
+import { ChatbotError } from '@/lib/errors';
+import { geolocation, ipAddress } from '@/lib/request-info';
+import { checkIpRateLimit } from '@/lib/ratelimit';
+import type { ChatMessage, WaitingStatusData } from '@/lib/types';
+import { convertToUIMessages, generateUUID } from '@/lib/utils';
+import { type PostRequestBody, postRequestBodySchema } from './schema';
 
 const HEALTH_CHECK_DELAY_MS = 9000;
 
 function isModelStreamActivity(chunk: { type: string }) {
-  return !["start", "start-step", "finish-step", "finish", "raw"].includes(
-    chunk.type
-  );
+  return !['start', 'start-step', 'finish-step', 'finish', 'raw'].includes(chunk.type);
 }
 
 function getStreamContext() {
@@ -72,23 +70,20 @@ export async function handlePOST(request: Request) {
     const json = await request.json();
     requestBody = postRequestBodySchema.parse(json);
   } catch {
-    return new ChatbotError("bad_request:api").toResponse();
+    return new ChatbotError('bad_request:api').toResponse();
   }
 
   try {
-    const { id, message, messages, selectedChatModel, selectedVisibilityType } =
-      requestBody;
+    const { id, message, messages, selectedChatModel, selectedVisibilityType } = requestBody;
 
     // botid has no counterpart: the bot check is dropped.
     const session = await auth();
 
     if (!session?.user) {
-      return new ChatbotError("unauthorized:chat").toResponse();
+      return new ChatbotError('unauthorized:chat').toResponse();
     }
 
-    const chatModel = allowedModelIds.has(selectedChatModel)
-      ? selectedChatModel
-      : DEFAULT_CHAT_MODEL;
+    const chatModel = allowedModelIds.has(selectedChatModel) ? selectedChatModel : DEFAULT_CHAT_MODEL;
 
     await checkIpRateLimit(ipAddress(request));
 
@@ -100,7 +95,7 @@ export async function handlePOST(request: Request) {
     });
 
     if (messageCount > entitlementsByUserType[userType].maxMessagesPerHour) {
-      return new ChatbotError("rate_limit:chat").toResponse();
+      return new ChatbotError('rate_limit:chat').toResponse();
     }
 
     const isToolApprovalFlow = Boolean(messages);
@@ -111,13 +106,13 @@ export async function handlePOST(request: Request) {
 
     if (chat) {
       if (chat.userId !== session.user.id) {
-        return new ChatbotError("forbidden:chat").toResponse();
+        return new ChatbotError('forbidden:chat').toResponse();
       }
       messagesFromDb = await getMessagesByChatId({ id });
-    } else if (message?.role === "user") {
+    } else if (message?.role === 'user') {
       await saveChat({
         id,
-        title: "New chat",
+        title: 'New chat',
         userId: session.user.id,
         visibility: selectedVisibilityType,
       });
@@ -132,34 +127,21 @@ export async function handlePOST(request: Request) {
         messages.flatMap(
           (m) =>
             m.parts
-              ?.filter(
-                (p: Record<string, unknown>) =>
-                  p.state === "approval-responded" ||
-                  p.state === "output-denied"
-              )
-              .map((p: Record<string, unknown>) => [
-                String(p.toolCallId ?? ""),
-                p,
-              ]) ?? []
-        )
+              ?.filter((p: Record<string, unknown>) => p.state === 'approval-responded' || p.state === 'output-denied')
+              .map((p: Record<string, unknown>) => [String(p.toolCallId ?? ''), p]) ?? [],
+        ),
       );
       uiMessages = dbMessages.map((msg) => ({
         ...msg,
         parts: msg.parts.map((part) => {
-          if (
-            "toolCallId" in part &&
-            approvalStates.has(String(part.toolCallId))
-          ) {
+          if ('toolCallId' in part && approvalStates.has(String(part.toolCallId))) {
             return { ...part, ...approvalStates.get(String(part.toolCallId)) };
           }
           return part;
         }),
       })) as ChatMessage[];
     } else {
-      uiMessages = [
-        ...convertToUIMessages(messagesFromDb),
-        message as ChatMessage,
-      ];
+      uiMessages = [...convertToUIMessages(messagesFromDb), message as ChatMessage];
     }
 
     const { longitude, latitude, city, country } = geolocation(request);
@@ -171,7 +153,7 @@ export async function handlePOST(request: Request) {
       longitude,
     };
 
-    if (message?.role === "user") {
+    if (message?.role === 'user') {
       await saveMessages({
         messages: [
           {
@@ -180,7 +162,7 @@ export async function handlePOST(request: Request) {
             createdAt: new Date(),
             id: message.id,
             parts: message.parts,
-            role: "user",
+            role: 'user',
           },
         ],
       });
@@ -206,11 +188,8 @@ export async function handlePOST(request: Request) {
           }
         };
 
-        const writeWaitingStatus = (
-          phase: WaitingStatusData["phase"],
-          messageText: string
-        ) => {
-          if (hasModelActivity && phase !== "thinking") {
+        const writeWaitingStatus = (phase: WaitingStatusData['phase'], messageText: string) => {
+          if (hasModelActivity && phase !== 'thinking') {
             return;
           }
           dataStream.write({
@@ -221,26 +200,23 @@ export async function handlePOST(request: Request) {
               phase,
             },
             transient: true,
-            type: "data-waiting-status",
+            type: 'data-waiting-status',
           });
         };
 
-        writeWaitingStatus("waiting", "Waiting...");
+        writeWaitingStatus('waiting', 'Waiting...');
 
         healthCheckTimer = setTimeout(() => {
           getModelAvailability(chatModel)
             .then((availability) => {
-              if (availability === "impacted") {
-                writeWaitingStatus(
-                  "health",
-                  `${modelName} may be slow or unavailable right now...`
-                );
+              if (availability === 'impacted') {
+                writeWaitingStatus('health', `${modelName} may be slow or unavailable right now...`);
               } else {
-                writeWaitingStatus("still-waiting", "Still waiting...");
+                writeWaitingStatus('still-waiting', 'Still waiting...');
               }
             })
             .catch(() => {
-              writeWaitingStatus("still-waiting", "Still waiting...");
+              writeWaitingStatus('still-waiting', 'Still waiting...');
             });
         }, HEALTH_CHECK_DELAY_MS);
 
@@ -250,7 +226,7 @@ export async function handlePOST(request: Request) {
           }
           hasModelActivity = true;
           clearHealthCheckTimer();
-          writeWaitingStatus("thinking", "Thinking...");
+          writeWaitingStatus('thinking', 'Thinking...');
         };
 
         const stopWaitingStatus = () => {
@@ -262,13 +238,7 @@ export async function handlePOST(request: Request) {
           activeTools:
             isReasoningModel && !supportsTools
               ? []
-              : [
-                  "getWeather",
-                  "createDocument",
-                  "editDocument",
-                  "updateDocument",
-                  "requestSuggestions",
-                ],
+              : ['getWeather', 'createDocument', 'editDocument', 'updateDocument', 'requestSuggestions'],
           instructions: systemPrompt({ requestHints, supportsTools }),
           messages: modelMessages,
           model: getLanguageModel(chatModel),
@@ -296,7 +266,7 @@ export async function handlePOST(request: Request) {
           },
           stopWhen: isStepCount(5),
           telemetry: {
-            functionId: "stream-text",
+            functionId: 'stream-text',
             isEnabled: isProductionEnvironment,
           },
           tools: {
@@ -324,13 +294,13 @@ export async function handlePOST(request: Request) {
           toUIMessageStream({
             sendReasoning: isReasoningModel,
             stream: result.stream,
-          })
+          }),
         );
 
         if (titlePromise) {
           try {
             const title = await titlePromise;
-            dataStream.write({ data: title, type: "data-chat-title" });
+            dataStream.write({ data: title, type: 'data-chat-title' });
             updateChatTitleById({ chatId: id, title });
           } catch {
             /* non-fatal */
@@ -342,9 +312,7 @@ export async function handlePOST(request: Request) {
         if (isToolApprovalFlow) {
           await Promise.all(
             finishedMessages.map(async (finishedMsg) => {
-              const existingMsg = uiMessages.find(
-                (m) => m.id === finishedMsg.id
-              );
+              const existingMsg = uiMessages.find((m) => m.id === finishedMsg.id);
               if (existingMsg) {
                 await updateMessage({
                   id: finishedMsg.id,
@@ -365,7 +333,7 @@ export async function handlePOST(request: Request) {
                   },
                 ],
               });
-            })
+            }),
           );
         } else if (finishedMessages.length > 0) {
           await saveMessages({
@@ -383,13 +351,11 @@ export async function handlePOST(request: Request) {
       onError: (error) => {
         if (
           error instanceof Error &&
-          error.message?.includes(
-            "AI Gateway requires a valid credit card on file to service requests"
-          )
+          error.message?.includes('AI Gateway requires a valid credit card on file to service requests')
         ) {
-          return "AI Gateway requires a valid credit card on file to service requests. Please visit https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card to add a card and unlock your free credits.";
+          return 'AI Gateway requires a valid credit card on file to service requests. Please visit https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card to add a card and unlock your free credits.';
         }
-        return "Oops, an error occurred!";
+        return 'Oops, an error occurred!';
       },
       originalMessages: isToolApprovalFlow ? uiMessages : undefined,
     });
@@ -404,10 +370,7 @@ export async function handlePOST(request: Request) {
           if (streamContext) {
             const streamId = generateId();
             await createStreamId({ chatId: id, streamId });
-            await streamContext.createNewResumableStream(
-              streamId,
-              () => sseStream
-            );
+            await streamContext.createNewResumableStream(streamId, () => sseStream);
           }
         } catch {
           /* non-critical */
@@ -416,7 +379,7 @@ export async function handlePOST(request: Request) {
       stream,
     });
   } catch (error) {
-    const vercelId = request.headers.get("x-vercel-id");
+    const vercelId = request.headers.get('x-vercel-id');
 
     if (error instanceof ChatbotError) {
       return error.toResponse();
@@ -424,36 +387,34 @@ export async function handlePOST(request: Request) {
 
     if (
       error instanceof Error &&
-      error.message?.includes(
-        "AI Gateway requires a valid credit card on file to service requests"
-      )
+      error.message?.includes('AI Gateway requires a valid credit card on file to service requests')
     ) {
-      return new ChatbotError("bad_request:activate_gateway").toResponse();
+      return new ChatbotError('bad_request:activate_gateway').toResponse();
     }
 
-    console.error("Unhandled error in chat API:", error, { vercelId });
-    return new ChatbotError("offline:chat").toResponse();
+    console.error('Unhandled error in chat API:', error, { vercelId });
+    return new ChatbotError('offline:chat').toResponse();
   }
 }
 
 export async function handleDELETE(request: Request) {
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get("id");
+  const id = searchParams.get('id');
 
   if (!id) {
-    return new ChatbotError("bad_request:api").toResponse();
+    return new ChatbotError('bad_request:api').toResponse();
   }
 
   const session = await auth();
 
   if (!session?.user) {
-    return new ChatbotError("unauthorized:chat").toResponse();
+    return new ChatbotError('unauthorized:chat').toResponse();
   }
 
   const chat = await getChatById({ id });
 
   if (chat?.userId !== session.user.id) {
-    return new ChatbotError("forbidden:chat").toResponse();
+    return new ChatbotError('forbidden:chat').toResponse();
   }
 
   const deletedChat = await deleteChatById({ id });

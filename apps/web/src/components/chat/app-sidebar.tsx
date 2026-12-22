@@ -1,22 +1,14 @@
-"use client";
+'use client';
 
-import {
-  MessageSquareIcon,
-  PanelLeftIcon,
-  PenSquareIcon,
-  TrashIcon,
-} from "lucide-react";
-import { useRouter } from "@/lib/navigation";
-import type { User } from "@/lib/auth";
-import { useCallback, useState } from "react";
-import { toast } from "sonner";
-import { useSWRConfig } from "swr";
-import { unstable_serialize } from "swr/infinite";
-import {
-  getChatHistoryPaginationKey,
-  SidebarHistory,
-} from "@/components/chat/sidebar-history";
-import { SidebarUserNav } from "@/components/chat/sidebar-user-nav";
+import { MessageSquareIcon, PanelLeftIcon, PenSquareIcon, TrashIcon } from 'lucide-react';
+import { useRouter } from '@/lib/navigation';
+import type { User } from '@/lib/auth';
+import { useCallback, useState } from 'react';
+import { toast } from 'sonner';
+import { useSWRConfig } from 'swr';
+import { unstable_serialize } from 'swr/infinite';
+import { getChatHistoryPaginationKey, SidebarHistory } from '@/components/chat/sidebar-history';
+import { SidebarUserNav } from '@/components/chat/sidebar-user-nav';
 import {
   Sidebar,
   SidebarContent,
@@ -30,7 +22,7 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar";
+} from '@/components/ui/sidebar';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -40,9 +32,9 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "../ui/alert-dialog";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-import { Link } from "@putnami/web";
+} from '../ui/alert-dialog';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { Link } from '@putnami/web';
 
 export function AppSidebar({ user }: { user: User | undefined }) {
   const router = useRouter();
@@ -60,7 +52,7 @@ export function AppSidebar({ user }: { user: User | undefined }) {
 
   const handleNewChat = useCallback(() => {
     setOpenMobile(false);
-    router.push("/");
+    router.push('/');
   }, [router, setOpenMobile]);
 
   const handleShowDeleteAllDialog = useCallback(() => {
@@ -69,77 +61,77 @@ export function AppSidebar({ user }: { user: User | undefined }) {
 
   const handleDeleteAll = useCallback(() => {
     setShowDeleteAllDialog(false);
-    router.replace("/");
+    router.replace('/');
     mutate(unstable_serialize(getChatHistoryPaginationKey), [], {
       revalidate: false,
     });
 
-    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/history`, {
-      method: "DELETE",
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/history`, {
+      method: 'DELETE',
     });
 
-    toast.success("All chats deleted");
+    toast.success('All chats deleted');
   }, [mutate, router]);
 
   return (
     <>
-      <Sidebar collapsible="icon">
-        <SidebarHeader className="pb-0 pt-3">
+      <Sidebar collapsible='icon'>
+        <SidebarHeader className='pb-0 pt-3'>
           <SidebarMenu>
-            <SidebarMenuItem className="flex flex-row items-center justify-between">
-              <div className="group/logo relative flex items-center justify-center">
+            <SidebarMenuItem className='flex flex-row items-center justify-between'>
+              <div className='group/logo relative flex items-center justify-center'>
                 <SidebarMenuButton
                   asChild
-                  className="size-8 !px-0 items-center justify-center group-data-[collapsible=icon]:group-hover/logo:opacity-0"
-                  tooltip="Chatbot"
+                  className='size-8 !px-0 items-center justify-center group-data-[collapsible=icon]:group-hover/logo:opacity-0'
+                  tooltip='Chatbot'
                 >
-                  <Link to="/" onClick={closeMobile}>
-                    <MessageSquareIcon className="size-4 text-sidebar-foreground/50" />
+                  <Link to='/' onClick={closeMobile}>
+                    <MessageSquareIcon className='size-4 text-sidebar-foreground/50' />
                   </Link>
                 </SidebarMenuButton>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <SidebarMenuButton
-                      className="pointer-events-none absolute inset-0 size-8 opacity-0 group-data-[collapsible=icon]:pointer-events-auto group-data-[collapsible=icon]:group-hover/logo:opacity-100"
+                      className='pointer-events-none absolute inset-0 size-8 opacity-0 group-data-[collapsible=icon]:pointer-events-auto group-data-[collapsible=icon]:group-hover/logo:opacity-100'
                       onClick={handleToggleSidebar}
                     >
-                      <PanelLeftIcon className="size-4" />
+                      <PanelLeftIcon className='size-4' />
                     </SidebarMenuButton>
                   </TooltipTrigger>
-                  <TooltipContent className="hidden md:block" side="right">
+                  <TooltipContent className='hidden md:block' side='right'>
                     Open sidebar
                   </TooltipContent>
                 </Tooltip>
               </div>
-              <div className="group-data-[collapsible=icon]:hidden">
-                <SidebarTrigger className="text-sidebar-foreground/60 transition-colors duration-150 hover:text-sidebar-foreground" />
+              <div className='group-data-[collapsible=icon]:hidden'>
+                <SidebarTrigger className='text-sidebar-foreground/60 transition-colors duration-150 hover:text-sidebar-foreground' />
               </div>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarGroup className="pt-1">
+          <SidebarGroup className='pt-1'>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton
-                    className="h-8 rounded-lg border border-sidebar-border text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                    className='h-8 rounded-lg border border-sidebar-border text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground'
                     onClick={handleNewChat}
-                    tooltip="New Chat"
+                    tooltip='New Chat'
                   >
-                    <PenSquareIcon className="size-4" />
-                    <span className="font-medium">New chat</span>
+                    <PenSquareIcon className='size-4' />
+                    <span className='font-medium'>New chat</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 {user ? (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      className="rounded-lg text-sidebar-foreground/40 transition-colors duration-150 hover:bg-destructive/10 hover:text-destructive"
+                      className='rounded-lg text-sidebar-foreground/40 transition-colors duration-150 hover:bg-destructive/10 hover:text-destructive'
                       onClick={handleShowDeleteAllDialog}
-                      tooltip="Delete All Chats"
+                      tooltip='Delete All Chats'
                     >
-                      <TrashIcon className="size-4" />
-                      <span className="text-[13px]">Delete all</span>
+                      <TrashIcon className='size-4' />
+                      <span className='text-[13px]'>Delete all</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ) : null}
@@ -148,29 +140,24 @@ export function AppSidebar({ user }: { user: User | undefined }) {
           </SidebarGroup>
           <SidebarHistory user={user} />
         </SidebarContent>
-        <SidebarFooter className="border-t border-sidebar-border pt-2 pb-3">
+        <SidebarFooter className='border-t border-sidebar-border pt-2 pb-3'>
           {user ? <SidebarUserNav user={user} /> : null}
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
 
-      <AlertDialog
-        onOpenChange={setShowDeleteAllDialog}
-        open={showDeleteAllDialog}
-      >
+      <AlertDialog onOpenChange={setShowDeleteAllDialog} open={showDeleteAllDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete all chats?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete all
-              your chats and remove them from our servers.
+              This action cannot be undone. This will permanently delete all your chats and remove them from our
+              servers.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteAll}>
-              Delete All
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleDeleteAll}>Delete All</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

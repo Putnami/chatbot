@@ -1,21 +1,14 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import {
-  Reasoning,
-  ReasoningContent,
-  ReasoningTrigger,
-} from "../ai-elements/reasoning";
+import { useEffect, useState } from 'react';
+import { Reasoning, ReasoningContent, ReasoningTrigger } from '../ai-elements/reasoning';
 
 type MessageReasoningProps = {
   isLoading: boolean;
   reasoning: string;
 };
 
-export function MessageReasoning({
-  isLoading,
-  reasoning,
-}: MessageReasoningProps) {
+export function MessageReasoning({ isLoading, reasoning }: MessageReasoningProps) {
   const [hasBeenStreaming, setHasBeenStreaming] = useState(isLoading);
 
   useEffect(() => {
@@ -25,11 +18,7 @@ export function MessageReasoning({
   }, [isLoading]);
 
   return (
-    <Reasoning
-      data-testid="message-reasoning"
-      defaultOpen={hasBeenStreaming}
-      isStreaming={isLoading}
-    >
+    <Reasoning data-testid='message-reasoning' defaultOpen={hasBeenStreaming} isStreaming={isLoading}>
       <ReasoningTrigger />
       <ReasoningContent>{reasoning}</ReasoningContent>
     </Reasoning>

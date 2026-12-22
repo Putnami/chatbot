@@ -1,21 +1,10 @@
-import { useCallback } from "react";
-import { toast } from "sonner";
-import { CodeEditor } from "@/components/chat/code-editor";
-import {
-  Console,
-  type ConsoleOutput,
-  type ConsoleOutputContent,
-} from "@/components/chat/console";
-import { Artifact } from "@/components/chat/create-artifact";
-import {
-  CopyIcon,
-  LogsIcon,
-  MessageIcon,
-  PlayIcon,
-  RedoIcon,
-  UndoIcon,
-} from "@/components/chat/icons";
-import { generateUUID } from "@/lib/utils";
+import { useCallback } from 'react';
+import { toast } from 'sonner';
+import { CodeEditor } from '@/components/chat/code-editor';
+import { Console, type ConsoleOutput, type ConsoleOutputContent } from '@/components/chat/console';
+import { Artifact } from '@/components/chat/create-artifact';
+import { CopyIcon, LogsIcon, MessageIcon, PlayIcon, RedoIcon, UndoIcon } from '@/components/chat/icons';
+import { generateUUID } from '@/lib/utils';
 
 const OUTPUT_HANDLERS = {
   basic: `
@@ -54,10 +43,10 @@ const OUTPUT_HANDLERS = {
 };
 
 function detectRequiredHandlers(code: string): string[] {
-  const handlers: string[] = ["basic"];
+  const handlers: string[] = ['basic'];
 
-  if (code.includes("matplotlib") || code.includes("plt.")) {
-    handlers.push("matplotlib");
+  if (code.includes('matplotlib') || code.includes('plt.')) {
+    handlers.push('matplotlib');
   }
 
   return handlers;
@@ -67,37 +56,35 @@ type Metadata = {
   outputs: ConsoleOutput[];
 };
 
-const codeArtifactContent: Artifact<"code", Metadata>["content"] =
-  function CodeArtifactContent({ metadata, setMetadata, ...props }) {
-    const clearConsoleOutputs = useCallback(() => {
-      setMetadata((currentMetadata) => ({
-        ...currentMetadata,
-        outputs: [],
-      }));
-    }, [setMetadata]);
+const codeArtifactContent: Artifact<'code', Metadata>['content'] = function CodeArtifactContent({
+  metadata,
+  setMetadata,
+  ...props
+}) {
+  const clearConsoleOutputs = useCallback(() => {
+    setMetadata((currentMetadata) => ({
+      ...currentMetadata,
+      outputs: [],
+    }));
+  }, [setMetadata]);
 
-    return (
-      <>
-        <div className="relative min-h-[200px]">
-          <CodeEditor {...props} />
-        </div>
+  return (
+    <>
+      <div className='relative min-h-[200px]'>
+        <CodeEditor {...props} />
+      </div>
 
-        {metadata?.outputs ? (
-          <Console
-            consoleOutputs={metadata.outputs}
-            setConsoleOutputs={clearConsoleOutputs}
-          />
-        ) : null}
-      </>
-    );
-  };
+      {metadata?.outputs ? <Console consoleOutputs={metadata.outputs} setConsoleOutputs={clearConsoleOutputs} /> : null}
+    </>
+  );
+};
 
-export const codeArtifact = new Artifact<"code", Metadata>({
+export const codeArtifact = new Artifact<'code', Metadata>({
   actions: [
     {
-      description: "Execute code",
+      description: 'Execute code',
       icon: <PlayIcon size={18} />,
-      label: "Run",
+      label: 'Run',
       onClick: async ({ content, setMetadata }) => {
         const runId = generateUUID();
         const outputContent: ConsoleOutputContent[] = [];
@@ -109,7 +96,7 @@ export const codeArtifact = new Artifact<"code", Metadata>({
             {
               contents: [],
               id: runId,
-              status: "in_progress",
+              status: 'in_progress',
             },
           ],
         }));
@@ -117,15 +104,13 @@ export const codeArtifact = new Artifact<"code", Metadata>({
         try {
           // @ts-expect-error - loadPyodide is not defined
           const currentPyodideInstance = await globalThis.loadPyodide({
-            indexURL: "https://cdn.jsdelivr.net/pyodide/v0.23.4/full/",
+            indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.23.4/full/',
           });
 
           currentPyodideInstance.setStdout({
             batched: (output: string) => {
               outputContent.push({
-                type: output.startsWith("data:image/png;base64")
-                  ? "image"
-                  : "text",
+                type: output.startsWith('data:image/png;base64') ? 'image' : 'text',
                 value: output,
               });
             },
@@ -138,9 +123,9 @@ export const codeArtifact = new Artifact<"code", Metadata>({
                 outputs: [
                   ...metadata.outputs.filter((output) => output.id !== runId),
                   {
-                    contents: [{ type: "text", value: message }],
+                    contents: [{ type: 'text', value: message }],
                     id: runId,
-                    status: "loading_packages",
+                    status: 'loading_packages',
                   },
                 ],
               }));
@@ -148,26 +133,19 @@ export const codeArtifact = new Artifact<"code", Metadata>({
           });
 
           const requiredHandlers = detectRequiredHandlers(content);
-          await requiredHandlers.reduce<Promise<void>>(
-            async (previous, handler) => {
-              await previous;
+          await requiredHandlers.reduce<Promise<void>>(async (previous, handler) => {
+            await previous;
 
-              if (!OUTPUT_HANDLERS[handler as keyof typeof OUTPUT_HANDLERS]) {
-                return;
-              }
+            if (!OUTPUT_HANDLERS[handler as keyof typeof OUTPUT_HANDLERS]) {
+              return;
+            }
 
-              await currentPyodideInstance.runPythonAsync(
-                OUTPUT_HANDLERS[handler as keyof typeof OUTPUT_HANDLERS]
-              );
+            await currentPyodideInstance.runPythonAsync(OUTPUT_HANDLERS[handler as keyof typeof OUTPUT_HANDLERS]);
 
-              if (handler === "matplotlib") {
-                await currentPyodideInstance.runPythonAsync(
-                  "setup_matplotlib_output()"
-                );
-              }
-            },
-            Promise.resolve()
-          );
+            if (handler === 'matplotlib') {
+              await currentPyodideInstance.runPythonAsync('setup_matplotlib_output()');
+            }
+          }, Promise.resolve());
 
           await currentPyodideInstance.runPythonAsync(content);
 
@@ -178,7 +156,7 @@ export const codeArtifact = new Artifact<"code", Metadata>({
               {
                 contents: outputContent,
                 id: runId,
-                status: "completed",
+                status: 'completed',
               },
             ],
           }));
@@ -190,13 +168,12 @@ export const codeArtifact = new Artifact<"code", Metadata>({
               {
                 contents: [
                   {
-                    type: "text",
-                    value:
-                      error instanceof Error ? error.message : String(error),
+                    type: 'text',
+                    value: error instanceof Error ? error.message : String(error),
                   },
                 ],
                 id: runId,
-                status: "failed",
+                status: 'failed',
               },
             ],
           }));
@@ -204,7 +181,7 @@ export const codeArtifact = new Artifact<"code", Metadata>({
       },
     },
     {
-      description: "View Previous version",
+      description: 'View Previous version',
       icon: <UndoIcon size={18} />,
       isDisabled: ({ currentVersionIndex }) => {
         if (currentVersionIndex === 0) {
@@ -214,11 +191,11 @@ export const codeArtifact = new Artifact<"code", Metadata>({
         return false;
       },
       onClick: ({ handleVersionChange }) => {
-        handleVersionChange("prev");
+        handleVersionChange('prev');
       },
     },
     {
-      description: "View Next version",
+      description: 'View Next version',
       icon: <RedoIcon size={18} />,
       isDisabled: ({ isCurrentVersion }) => {
         if (isCurrentVersion) {
@@ -228,70 +205,69 @@ export const codeArtifact = new Artifact<"code", Metadata>({
         return false;
       },
       onClick: ({ handleVersionChange }) => {
-        handleVersionChange("next");
+        handleVersionChange('next');
       },
     },
     {
-      description: "Copy code to clipboard",
+      description: 'Copy code to clipboard',
       icon: <CopyIcon size={18} />,
       onClick: ({ content }) => {
         navigator.clipboard.writeText(content);
-        toast.success("Copied to clipboard!");
+        toast.success('Copied to clipboard!');
       },
     },
   ],
   content: codeArtifactContent,
-  description:
-    "Useful for code generation; Code execution is only available for python code.",
+  description: 'Useful for code generation; Code execution is only available for python code.',
   initialize: ({ setMetadata }) => {
     setMetadata({
       outputs: [],
     });
   },
-  kind: "code",
+  kind: 'code',
   onStreamPart: ({ streamPart, setArtifact }) => {
-    if (streamPart.type === "data-codeDelta") {
+    if (streamPart.type === 'data-codeDelta') {
       setArtifact((draftArtifact) => ({
         ...draftArtifact,
         content: streamPart.data,
         isVisible:
-          draftArtifact.status === "streaming" &&
+          draftArtifact.status === 'streaming' &&
           draftArtifact.content.length > 300 &&
           draftArtifact.content.length < 310
             ? true
             : draftArtifact.isVisible,
-        status: "streaming",
+        status: 'streaming',
       }));
     }
   },
   toolbar: [
     {
-      description: "Add comments",
+      description: 'Add comments',
       icon: <MessageIcon />,
       onClick: ({ sendMessage }) => {
         sendMessage({
           parts: [
             {
-              text: "Add comments to the code snippet for understanding",
-              type: "text",
+              text: 'Add comments to the code snippet for understanding',
+              type: 'text',
             },
           ],
-          role: "user",
+          role: 'user',
         });
       },
     },
     {
-      description: "Add logs",
+      description: 'Add logs',
       icon: <LogsIcon />,
       onClick: ({ sendMessage }) => {
         sendMessage({
           parts: [
             {
-              text: "Add logs to the code snippet for debugging",
-              type: "text",
+              text: 'Add logs to the code snippet for debugging',
+              type: 'text',
             },
           ],
-          role: "user",
+          role: 'user',
         });
       },
     },

@@ -80,3 +80,18 @@ or whether it was done by hand (manual), with the reason.
 - After: `images` and `reactCompiler` dropped (no counterpart); `NEXT_PUBLIC_BASE_PATH: ""` under `putnami.react.public` in `conf/.env.yaml`, so its 30 reads stay as written; `tailwindcss` and `bun-plugin-tailwind` added with `putnami deps add`, the `@source` path of `globals.css` re-rooted (`../../node_modules`), `katex`, `tailwindcss-animate`, `@tailwindcss/typography` added (CSS imports: the tool adds the packages code imports, not those CSS imports); `noPropertyAccessFromIndexSignature` and `noImplicitReturns` off, `allowJs` on; `@types/react` 19 pinned by `overrides` in `pnpm-workspace.yaml` (F8); 4 React 19 `RefObject` and `typeof fetch` type fixes.
 - Kind: guided
 - Cost: 4 turns, 8 minutes
+
+## M10: Oracle changes after the oracle commit (two, both logged)
+- Files: `tests/e2e/flows.test.ts` ("deletes a chat from the history"), `tests/e2e/api.test.ts` ("shows stop button during generation")
+- Before / After: the first pinned the sidebar list right after a deletion, which the app's own refetch race broke one run in three on Next.js: it now pins the list after a reload, once the API confirms the deletion (changed on Next.js, before any migration change). The second checked the stop button within a 170 ms window on Putnami: the test now holds the answer back one second with `page.route`, so it pins what a user sees while an answer is pending, not the server's speed.
+- Kind: guided
+- Cost: see F12.
+- Notes: both pin a duration, not a behavior; the brief and the skill allow such a change, said in the commit.
+
+## M11: Finish: the Next.js app, its scripts, its hooks and the extension removed (manual)
+- Files: `apps/chatbot/` (whole), `.husky/`, root `package.json`, `pnpm-workspace.yaml`, `putnami.workspace.json`
+- Before: root scripts `pnpm --dir apps/chatbot run <script>`; `lint-staged` + Husky in the app; `instrumentation.ts` (`@vercel/otel`, AI SDK telemetry) and `instrumentation-client.ts` (`botid`); `lib/db/migrate.ts` run by the build script.
+- After: root scripts `putnami serve web`, `putnami build --projects web --types --compile`, `start` runs the executable from `apps/web` with `NODE_ENV=production`; the Drizzle migrations run in a plugin's `migrate()` hook before the server starts (`src/lib/db/migrate.ts`), the migrations folder read from the project folder; `drizzle.config.ts` and the `db:*` scripts moved to `apps/web`; `putnami extensions remove @putnami/next`; `apps/chatbot` removed from the workspace `includes` by hand.
+- Kind: guided
+- Cost: 3 turns, 6 minutes
+- Notes: instrumentation dropped: Putnami's telemetry turns on with `OTEL_EXPORTER_OTLP_ENDPOINT`; the AI SDK's own OpenTelemetry registration was not carried over. `lib/ai/models.test.ts` was no test (mock models no module imports): dropped. Husky and lint-staged dropped with the app: `putnami lint` formats and checks. `putnami extensions remove` left `apps/chatbot` in `putnami.workspace.json` `includes`.

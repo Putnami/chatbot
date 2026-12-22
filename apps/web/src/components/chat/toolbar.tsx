@@ -1,9 +1,9 @@
-"use client";
-import type { UseChatHelpers } from "@ai-sdk/react";
-import cx from "classnames";
-import { motion, useMotionValue, useTransform } from "framer-motion";
-import { WrenchIcon, XIcon } from "lucide-react";
-import { nanoid } from "nanoid";
+'use client';
+import type { UseChatHelpers } from '@ai-sdk/react';
+import cx from 'classnames';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { WrenchIcon, XIcon } from 'lucide-react';
+import { nanoid } from 'nanoid';
 import {
   type Dispatch,
   isValidElement,
@@ -14,18 +14,13 @@ import {
   useEffect,
   useRef,
   useState,
-} from "react";
-import { useOnClickOutside } from "usehooks-ts";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import type { ChatMessage } from "@/lib/types";
-import { type ArtifactKind, artifactDefinitions } from "./artifact";
-import type { ArtifactToolbarItem } from "./create-artifact";
-import { ArrowUpIcon, StopIcon, SummarizeIcon } from "./icons";
+} from 'react';
+import { useOnClickOutside } from 'usehooks-ts';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import type { ChatMessage } from '@/lib/types';
+import { type ArtifactKind, artifactDefinitions } from './artifact';
+import type { ArtifactToolbarItem } from './create-artifact';
+import { ArrowUpIcon, StopIcon, SummarizeIcon } from './icons';
 
 type ToolProps = {
   description: string;
@@ -35,22 +30,11 @@ type ToolProps = {
   isToolbarVisible?: boolean;
   setIsToolbarVisible?: Dispatch<SetStateAction<boolean>>;
   isAnimating: boolean;
-  sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
-  onClick: ({
-    sendMessage,
-  }: {
-    sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
-  }) => void;
+  sendMessage: UseChatHelpers<ChatMessage>['sendMessage'];
+  onClick: ({ sendMessage }: { sendMessage: UseChatHelpers<ChatMessage>['sendMessage'] }) => void;
 };
 
-const READING_LEVELS = [
-  "Elementary",
-  "Middle School",
-  "Keep current level",
-  "High School",
-  "College",
-  "Graduate",
-];
+const READING_LEVELS = ['Elementary', 'Middle School', 'Keep current level', 'High School', 'College', 'Graduate'];
 
 const Tool = ({
   description,
@@ -89,15 +73,7 @@ const Tool = ({
     } else {
       setSelectedTool(description);
     }
-  }, [
-    description,
-    isToolbarVisible,
-    onClick,
-    selectedTool,
-    sendMessage,
-    setIsToolbarVisible,
-    setSelectedTool,
-  ]);
+  }, [description, isToolbarVisible, onClick, selectedTool, sendMessage, setIsToolbarVisible, setSelectedTool]);
 
   const handleHoverEnd = useCallback(() => {
     if (selectedTool !== description) {
@@ -111,11 +87,11 @@ const Tool = ({
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent) => {
-      if (event.key === "Enter") {
+      if (event.key === 'Enter') {
         handleSelect();
       }
     },
-    [handleSelect]
+    [handleSelect],
   );
 
   return (
@@ -123,8 +99,8 @@ const Tool = ({
       <TooltipTrigger asChild>
         <motion.div
           animate={{ opacity: 1, transition: { delay: 0.1 } }}
-          className={cx("rounded-full p-3", {
-            "bg-primary text-primary-foreground!": selectedTool === description,
+          className={cx('rounded-full p-3', {
+            'bg-primary text-primary-foreground!': selectedTool === description,
           })}
           exit={{
             opacity: 0,
@@ -139,18 +115,10 @@ const Tool = ({
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
         >
-          {selectedTool === description ? (
-            <ArrowUpIcon />
-          ) : isValidElement(icon) ? (
-            icon
-          ) : null}
+          {selectedTool === description ? <ArrowUpIcon /> : isValidElement(icon) ? icon : null}
         </motion.div>
       </TooltipTrigger>
-      <TooltipContent
-        className="rounded-2xl bg-foreground p-3 px-4 text-background"
-        side="left"
-        sideOffset={16}
-      >
+      <TooltipContent className='rounded-2xl bg-foreground p-3 px-4 text-background' side='left' sideOffset={16}>
         {description}
       </TooltipContent>
     </Tooltip>
@@ -166,18 +134,17 @@ const ReadingLevelSelector = ({
 }: {
   setSelectedTool: Dispatch<SetStateAction<string | null>>;
   isAnimating: boolean;
-  sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
+  sendMessage: UseChatHelpers<ChatMessage>['sendMessage'];
 }) => {
   const y = useMotionValue(-40 * 2);
   const dragConstraints = 5 * 40 + 2;
   const yToLevel = useTransform(y, [0, -dragConstraints], [0, 5]);
 
   const [currentLevel, setCurrentLevel] = useState(2);
-  const [hasUserSelectedLevel, setHasUserSelectedLevel] =
-    useState<boolean>(false);
+  const [hasUserSelectedLevel, setHasUserSelectedLevel] = useState<boolean>(false);
 
   useEffect(() => {
-    const unsubscribe = yToLevel.on("change", (latest) => {
+    const unsubscribe = yToLevel.on('change', (latest) => {
       const level = Math.min(5, Math.max(0, Math.round(Math.abs(latest))));
       setCurrentLevel(level);
     });
@@ -191,10 +158,10 @@ const ReadingLevelSelector = ({
         parts: [
           {
             text: `Please adjust the reading level to ${READING_LEVELS[currentLevel]} level.`,
-            type: "text",
+            type: 'text',
           },
         ],
-        role: "user",
+        role: 'user',
       });
 
       setSelectedTool(null);
@@ -214,17 +181,17 @@ const ReadingLevelSelector = ({
   }, []);
 
   return (
-    <div className="relative flex flex-col items-center justify-end">
+    <div className='relative flex flex-col items-center justify-end'>
       {randomArr.map((id) => (
         <motion.div
           animate={{ opacity: 1 }}
-          className="flex size-[40px] flex-row items-center justify-center"
+          className='flex size-[40px] flex-row items-center justify-center'
           exit={{ opacity: 0 }}
           initial={{ opacity: 0 }}
           key={id}
           transition={{ delay: 0.1 }}
         >
-          <div className="size-2 rounded-full bg-muted-foreground/40" />
+          <div className='size-2 rounded-full bg-muted-foreground/40' />
         </motion.div>
       ))}
 
@@ -232,14 +199,11 @@ const ReadingLevelSelector = ({
         <Tooltip open={!isAnimating}>
           <TooltipTrigger asChild>
             <motion.div
-              className={cx(
-                "absolute flex flex-row items-center rounded-full border bg-background p-3",
-                {
-                  "bg-background text-foreground": currentLevel === 2,
-                  "bg-primary text-primary-foreground": currentLevel !== 2,
-                }
-              )}
-              drag="y"
+              className={cx('absolute flex flex-row items-center rounded-full border bg-background p-3', {
+                'bg-background text-foreground': currentLevel === 2,
+                'bg-primary text-primary-foreground': currentLevel !== 2,
+              })}
+              drag='y'
               dragConstraints={{ bottom: 0, top: -dragConstraints }}
               dragElastic={0}
               dragMomentum={false}
@@ -255,8 +219,8 @@ const ReadingLevelSelector = ({
             </motion.div>
           </TooltipTrigger>
           <TooltipContent
-            className="rounded-2xl bg-foreground p-3 px-4 text-background text-sm"
-            side="left"
+            className='rounded-2xl bg-foreground p-3 px-4 text-background text-sm'
+            side='left'
             sideOffset={16}
           >
             {READING_LEVELS[currentLevel]}
@@ -276,13 +240,13 @@ export const Tools = ({
 }: {
   selectedTool: string | null;
   setSelectedTool: Dispatch<SetStateAction<string | null>>;
-  sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
+  sendMessage: UseChatHelpers<ChatMessage>['sendMessage'];
   isAnimating: boolean;
   tools: ArtifactToolbarItem[];
 }) => (
   <motion.div
     animate={{ opacity: 1, scale: 1 }}
-    className="flex flex-col gap-1.5"
+    className='flex flex-col gap-1.5'
     exit={{ opacity: 0, scale: 0.95 }}
     initial={{ opacity: 0, scale: 0.95 }}
   >
@@ -301,21 +265,18 @@ export const Tools = ({
   </motion.div>
 );
 
-const createFixErrorTool = (
-  consoleOutput: string,
-  documentId?: string
-): ArtifactToolbarItem => ({
-  description: "Fix error",
-  icon: <WrenchIcon className="size-4" />,
+const createFixErrorTool = (consoleOutput: string, documentId?: string): ArtifactToolbarItem => ({
+  description: 'Fix error',
+  icon: <WrenchIcon className='size-4' />,
   onClick: ({ sendMessage: send }) => {
     send({
       parts: [
         {
-          text: `Fix the error in the existing script${documentId ? ` (id: ${documentId})` : ""} using updateDocument. Do not create a new script. Console error:\n\n${consoleOutput}`,
-          type: "text",
+          text: `Fix the error in the existing script${documentId ? ` (id: ${documentId})` : ''} using updateDocument. Do not create a new script. Console error:\n\n${consoleOutput}`,
+          type: 'text',
         },
       ],
-      role: "user",
+      role: 'user',
     });
   },
 });
@@ -335,10 +296,10 @@ const PureToolbar = ({
 }: {
   isToolbarVisible: boolean;
   setIsToolbarVisible: Dispatch<SetStateAction<boolean>>;
-  status: UseChatHelpers<ChatMessage>["status"];
-  sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
-  stop: UseChatHelpers<ChatMessage>["stop"];
-  setMessages: UseChatHelpers<ChatMessage>["setMessages"];
+  status: UseChatHelpers<ChatMessage>['status'];
+  sendMessage: UseChatHelpers<ChatMessage>['sendMessage'];
+  stop: UseChatHelpers<ChatMessage>['stop'];
+  setMessages: UseChatHelpers<ChatMessage>['setMessages'];
   artifactKind: ArtifactKind;
   consoleError?: string;
   documentId?: string;
@@ -379,11 +340,11 @@ const PureToolbar = ({
         clearTimeout(timeoutRef.current);
       }
     },
-    []
+    [],
   );
 
   useEffect(() => {
-    if (status === "streaming") {
+    if (status === 'streaming') {
       setIsToolbarVisible(false);
     }
   }, [status, setIsToolbarVisible]);
@@ -397,7 +358,7 @@ const PureToolbar = ({
   }, []);
 
   const handleHoverEnd = useCallback(() => {
-    if (status === "streaming") {
+    if (status === 'streaming') {
       return;
     }
 
@@ -405,7 +366,7 @@ const PureToolbar = ({
   }, [startCloseTimer, status]);
 
   const handleHoverStart = useCallback(() => {
-    if (status === "streaming") {
+    if (status === 'streaming') {
       return;
     }
 
@@ -418,19 +379,14 @@ const PureToolbar = ({
     setMessages((messages) => messages);
   }, [setMessages, stop]);
 
-  const artifactDefinition = artifactDefinitions.find(
-    (definition) => definition.kind === artifactKind
-  );
+  const artifactDefinition = artifactDefinitions.find((definition) => definition.kind === artifactKind);
 
   if (!artifactDefinition) {
-    throw new Error("Artifact definition not found!");
+    throw new Error('Artifact definition not found!');
   }
 
   const toolsByArtifactKind = consoleError
-    ? [
-        createFixErrorTool(consoleError, documentId),
-        ...artifactDefinition.toolbar.slice(1),
-      ]
+    ? [createFixErrorTool(consoleError, documentId), ...artifactDefinition.toolbar.slice(1)]
     : artifactDefinition.toolbar;
 
   if (toolsByArtifactKind.length === 0) {
@@ -441,7 +397,7 @@ const PureToolbar = ({
     <TooltipProvider delayDuration={0}>
       <motion.div
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="fixed right-6 bottom-6 z-50 flex cursor-pointer flex-col items-center rounded-3xl border bg-background py-1 shadow-lg"
+        className='fixed right-6 bottom-6 z-50 flex cursor-pointer flex-col items-center rounded-3xl border bg-background py-1 shadow-lg'
         exit={{ opacity: 0, transition: { duration: 0.1 }, y: -20 }}
         initial={{ opacity: 0, scale: 1, y: -20 }}
         onAnimationComplete={handleAnimationComplete}
@@ -449,34 +405,34 @@ const PureToolbar = ({
         onHoverEnd={handleHoverEnd}
         onHoverStart={handleHoverStart}
         ref={toolbarRef}
-        transition={{ damping: 25, stiffness: 300, type: "spring" }}
+        transition={{ damping: 25, stiffness: 300, type: 'spring' }}
       >
         {onClose ? (
           <motion.div
             animate={{ opacity: 1 }}
-            className="p-3 text-muted-foreground transition-colors hover:text-foreground"
+            className='p-3 text-muted-foreground transition-colors hover:text-foreground'
             initial={{ opacity: 0 }}
             onClick={onClose}
           >
-            <XIcon className="size-4" />
+            <XIcon className='size-4' />
           </motion.div>
         ) : null}
 
-        {status === "streaming" ? (
+        {status === 'streaming' ? (
           <motion.div
             animate={{ scale: 1.4 }}
-            className="p-3"
+            className='p-3'
             exit={{ scale: 1 }}
             initial={{ scale: 1 }}
-            key="stop-icon"
+            key='stop-icon'
             onClick={handleStop}
           >
             <StopIcon />
           </motion.div>
-        ) : selectedTool === "adjust-reading-level" ? (
+        ) : selectedTool === 'adjust-reading-level' ? (
           <ReadingLevelSelector
             isAnimating={isAnimating}
-            key="reading-level-selector"
+            key='reading-level-selector'
             sendMessage={sendMessage}
             setSelectedTool={setSelectedTool}
           />
@@ -485,7 +441,7 @@ const PureToolbar = ({
             {artifactActions}
             <Tools
               isAnimating={isAnimating}
-              key="tools"
+              key='tools'
               selectedTool={selectedTool}
               sendMessage={sendMessage}
               setSelectedTool={setSelectedTool}

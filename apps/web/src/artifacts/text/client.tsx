@@ -1,27 +1,20 @@
-import { toast } from "sonner";
-import { Artifact } from "@/components/chat/create-artifact";
-import { DiffView } from "@/components/chat/diffview";
-import { DocumentSkeleton } from "@/components/chat/document-skeleton";
-import {
-  ClockRewind,
-  CopyIcon,
-  MessageIcon,
-  PenIcon,
-  RedoIcon,
-  UndoIcon,
-} from "@/components/chat/icons";
-import { Editor } from "@/components/chat/text-editor";
-import type { Suggestion } from "@/lib/db/schema";
-import { getSuggestions } from "../actions";
+import { toast } from 'sonner';
+import { Artifact } from '@/components/chat/create-artifact';
+import { DiffView } from '@/components/chat/diffview';
+import { DocumentSkeleton } from '@/components/chat/document-skeleton';
+import { ClockRewind, CopyIcon, MessageIcon, PenIcon, RedoIcon, UndoIcon } from '@/components/chat/icons';
+import { Editor } from '@/components/chat/text-editor';
+import type { Suggestion } from '@/lib/db/schema';
+import { getSuggestions } from '../actions';
 
 type TextArtifactMetadata = {
   suggestions: Suggestion[];
 };
 
-export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
+export const textArtifact = new Artifact<'text', TextArtifactMetadata>({
   actions: [
     {
-      description: "View changes",
+      description: 'View changes',
       icon: <ClockRewind size={18} />,
       isDisabled: ({ currentVersionIndex }) => {
         if (currentVersionIndex === 0) {
@@ -31,11 +24,11 @@ export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
         return false;
       },
       onClick: ({ handleVersionChange }) => {
-        handleVersionChange("toggle");
+        handleVersionChange('toggle');
       },
     },
     {
-      description: "View Previous version",
+      description: 'View Previous version',
       icon: <UndoIcon size={18} />,
       isDisabled: ({ currentVersionIndex }) => {
         if (currentVersionIndex === 0) {
@@ -45,11 +38,11 @@ export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
         return false;
       },
       onClick: ({ handleVersionChange }) => {
-        handleVersionChange("prev");
+        handleVersionChange('prev');
       },
     },
     {
-      description: "View Next version",
+      description: 'View Next version',
       icon: <RedoIcon size={18} />,
       isDisabled: ({ isCurrentVersion }) => {
         if (isCurrentVersion) {
@@ -59,15 +52,15 @@ export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
         return false;
       },
       onClick: ({ handleVersionChange }) => {
-        handleVersionChange("next");
+        handleVersionChange('next');
       },
     },
     {
-      description: "Copy to clipboard",
+      description: 'Copy to clipboard',
       icon: <CopyIcon size={18} />,
       onClick: ({ content }) => {
         navigator.clipboard.writeText(content);
-        toast.success("Copied to clipboard!");
+        toast.success('Copied to clipboard!');
       },
     },
   ],
@@ -83,25 +76,22 @@ export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
     metadata,
   }) => {
     if (isLoading) {
-      return <DocumentSkeleton artifactKind="text" />;
+      return <DocumentSkeleton artifactKind='text' />;
     }
 
-    if (mode === "diff") {
+    if (mode === 'diff') {
       const selectedContent = getDocumentContentById(currentVersionIndex);
-      const prevContent =
-        currentVersionIndex > 0
-          ? getDocumentContentById(currentVersionIndex - 1)
-          : selectedContent;
+      const prevContent = currentVersionIndex > 0 ? getDocumentContentById(currentVersionIndex - 1) : selectedContent;
 
       return (
-        <div className="flex flex-row px-4 py-8 md:px-16 md:py-12 lg:px-20">
+        <div className='flex flex-row px-4 py-8 md:px-16 md:py-12 lg:px-20'>
           <DiffView newContent={selectedContent} oldContent={prevContent} />
         </div>
       );
     }
 
     return (
-      <div className="flex flex-row px-4 py-8 md:px-16 md:py-12 lg:px-20">
+      <div className='flex flex-row px-4 py-8 md:px-16 md:py-12 lg:px-20'>
         <Editor
           content={content}
           currentVersionIndex={currentVersionIndex}
@@ -112,12 +102,12 @@ export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
         />
 
         {metadata?.suggestions && metadata.suggestions.length > 0 ? (
-          <div className="h-dvh w-12 shrink-0 md:hidden" />
+          <div className='h-dvh w-12 shrink-0 md:hidden' />
         ) : null}
       </div>
     );
   },
-  description: "Useful for text content, like drafting essays and emails.",
+  description: 'Useful for text content, like drafting essays and emails.',
   initialize: async ({ documentId, setMetadata }) => {
     const suggestions = await getSuggestions({ documentId });
 
@@ -125,56 +115,56 @@ export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
       suggestions,
     });
   },
-  kind: "text",
+  kind: 'text',
   onStreamPart: ({ streamPart, setMetadata, setArtifact }) => {
-    if (streamPart.type === "data-suggestion") {
+    if (streamPart.type === 'data-suggestion') {
       setMetadata((metadata) => ({
         suggestions: [...metadata.suggestions, streamPart.data],
       }));
     }
 
-    if (streamPart.type === "data-textDelta") {
+    if (streamPart.type === 'data-textDelta') {
       setArtifact((draftArtifact) => ({
         ...draftArtifact,
         content: draftArtifact.content + streamPart.data,
         isVisible:
-          draftArtifact.status === "streaming" &&
+          draftArtifact.status === 'streaming' &&
           draftArtifact.content.length > 400 &&
           draftArtifact.content.length < 450
             ? true
             : draftArtifact.isVisible,
-        status: "streaming",
+        status: 'streaming',
       }));
     }
   },
   toolbar: [
     {
-      description: "Add final polish",
+      description: 'Add final polish',
       icon: <PenIcon />,
       onClick: ({ sendMessage }) => {
         sendMessage({
           parts: [
             {
-              text: "Please add final polish and check for grammar, add section titles for better structure, and ensure everything reads smoothly.",
-              type: "text",
+              text: 'Please add final polish and check for grammar, add section titles for better structure, and ensure everything reads smoothly.',
+              type: 'text',
             },
           ],
-          role: "user",
+          role: 'user',
         });
       },
     },
     {
-      description: "Request suggestions",
+      description: 'Request suggestions',
       icon: <MessageIcon />,
       onClick: ({ sendMessage }) => {
         sendMessage({
           parts: [
             {
-              text: "Please add suggestions you have that could improve the writing.",
-              type: "text",
+              text: 'Please add suggestions you have that could improve the writing.',
+              type: 'text',
             },
           ],
-          role: "user",
+          role: 'user',
         });
       },
     },

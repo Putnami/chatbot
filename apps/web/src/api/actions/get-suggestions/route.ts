@@ -1,6 +1,6 @@
-import { endpoint } from "@putnami/application";
-import { auth } from "@/lib/auth";
-import { getDocumentById, getSuggestionsByDocumentId } from "@/lib/db/queries";
+import { endpoint } from '@putnami/application';
+import { auth } from '@/lib/auth';
+import { getDocumentById, getSuggestionsByDocumentId } from '@/lib/db/queries';
 
 // The getSuggestions server action of artifacts/actions.ts.
 export const POST = endpoint().handle(async (ctx) => {

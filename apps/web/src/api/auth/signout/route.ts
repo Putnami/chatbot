@@ -1,5 +1,5 @@
-import { endpoint } from "@putnami/application";
-import { signOut } from "@/lib/auth";
+import { endpoint } from '@putnami/application';
+import { signOut } from '@/lib/auth';
 
 export const POST = endpoint().handle(() => {
   signOut();

@@ -1,45 +1,37 @@
-import { endpoint } from "@putnami/application";
-import { z } from "zod";
-import { auth } from "@/lib/auth";
-import {
-  getChatById,
-  getMessageById,
-  getVotesByChatId,
-  voteMessage,
-} from "@/lib/db/queries";
-import { ChatbotError } from "@/lib/errors";
+import { endpoint } from '@putnami/application';
+import { z } from 'zod';
+import { auth } from '@/lib/auth';
+import { getChatById, getMessageById, getVotesByChatId, voteMessage } from '@/lib/db/queries';
+import { ChatbotError } from '@/lib/errors';
 
 const voteSchema = z.object({
   chatId: z.string(),
   messageId: z.string(),
-  type: z.enum(["up", "down"]),
+  type: z.enum(['up', 'down']),
 });
 
 export async function handleGET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const chatId = searchParams.get("chatId");
+  const chatId = searchParams.get('chatId');
 
   if (!chatId) {
-    return new ChatbotError(
-      "bad_request:api",
-      "Parameter chatId is required."
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Parameter chatId is required.').toResponse();
   }
 
   const session = await auth();
 
   if (!session?.user) {
-    return new ChatbotError("unauthorized:vote").toResponse();
+    return new ChatbotError('unauthorized:vote').toResponse();
   }
 
   const chat = await getChatById({ id: chatId });
 
   if (!chat) {
-    return new ChatbotError("not_found:chat").toResponse();
+    return new ChatbotError('not_found:chat').toResponse();
   }
 
   if (chat.userId !== session.user.id) {
-    return new ChatbotError("forbidden:vote").toResponse();
+    return new ChatbotError('forbidden:vote').toResponse();
   }
 
   const votes = await getVotesByChatId({ id: chatId });
@@ -50,37 +42,34 @@ export async function handleGET(request: Request) {
 export async function handlePATCH(request: Request) {
   let chatId: string;
   let messageId: string;
-  let type: "up" | "down";
+  let type: 'up' | 'down';
 
   try {
     ({ chatId, messageId, type } = voteSchema.parse(await request.json()));
   } catch {
-    return new ChatbotError(
-      "bad_request:api",
-      "Parameters chatId, messageId, and type are required."
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Parameters chatId, messageId, and type are required.').toResponse();
   }
 
   const session = await auth();
 
   if (!session?.user) {
-    return new ChatbotError("unauthorized:vote").toResponse();
+    return new ChatbotError('unauthorized:vote').toResponse();
   }
 
   const chat = await getChatById({ id: chatId });
 
   if (!chat) {
-    return new ChatbotError("not_found:vote").toResponse();
+    return new ChatbotError('not_found:vote').toResponse();
   }
 
   if (chat.userId !== session.user.id) {
-    return new ChatbotError("forbidden:vote").toResponse();
+    return new ChatbotError('forbidden:vote').toResponse();
   }
 
   const [message] = await getMessageById({ id: messageId });
 
   if (!message || message.chatId !== chatId) {
-    return new ChatbotError("not_found:vote").toResponse();
+    return new ChatbotError('not_found:vote').toResponse();
   }
 
   await voteMessage({
@@ -89,7 +78,7 @@ export async function handlePATCH(request: Request) {
     type,
   });
 
-  return new Response("Message voted", { status: 200 });
+  return new Response('Message voted', { status: 200 });
 }
 
 export const GET = endpoint().handle((ctx) => handleGET(ctx.req));

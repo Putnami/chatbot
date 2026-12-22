@@ -1,5 +1,5 @@
-import cn from "classnames";
-import { LoaderIcon } from "./icons";
+import cn from 'classnames';
+import { LoaderIcon } from './icons';
 
 type ImageEditorProps = {
   title: string;
@@ -10,23 +10,18 @@ type ImageEditorProps = {
   isInline: boolean;
 };
 
-export function ImageEditor({
-  title,
-  content,
-  status,
-  isInline,
-}: ImageEditorProps) {
+export function ImageEditor({ title, content, status, isInline }: ImageEditorProps) {
   return (
     <div
-      className={cn("flex w-full flex-row items-center justify-center", {
-        "h-[200px]": isInline,
-        "h-[calc(100dvh-60px)]": !isInline,
+      className={cn('flex w-full flex-row items-center justify-center', {
+        'h-[200px]': isInline,
+        'h-[calc(100dvh-60px)]': !isInline,
       })}
     >
-      {status === "streaming" ? (
-        <div className="flex flex-row items-center gap-4">
+      {status === 'streaming' ? (
+        <div className='flex flex-row items-center gap-4'>
           {!isInline && (
-            <div className="animate-spin">
+            <div className='animate-spin'>
               <LoaderIcon />
             </div>
           )}
@@ -36,8 +31,8 @@ export function ImageEditor({
         <picture>
           <img
             alt={title}
-            className={cn("h-fit w-full max-w-[800px]", {
-              "p-0 md:p-20": !isInline,
+            className={cn('h-fit w-full max-w-[800px]', {
+              'p-0 md:p-20': !isInline,
             })}
             src={`data:image/png;base64,${content}`}
           />

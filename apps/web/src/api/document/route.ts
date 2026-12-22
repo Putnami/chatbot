@@ -1,37 +1,34 @@
-import { endpoint } from "@putnami/application";
-import { z } from "zod";
-import { auth } from "@/lib/auth";
-import type { ArtifactKind } from "@/components/chat/artifact";
+import { endpoint } from '@putnami/application';
+import { z } from 'zod';
+import { auth } from '@/lib/auth';
+import type { ArtifactKind } from '@/components/chat/artifact';
 import {
   deleteDocumentsByIdAfterTimestamp,
   getDocumentsById,
   saveDocument,
   updateDocumentContent,
-} from "@/lib/db/queries";
-import { ChatbotError } from "@/lib/errors";
+} from '@/lib/db/queries';
+import { ChatbotError } from '@/lib/errors';
 
 const documentSchema = z.object({
   content: z.string(),
   isManualEdit: z.boolean().optional(),
-  kind: z.enum(["text", "code", "image", "sheet"]),
+  kind: z.enum(['text', 'code', 'image', 'sheet']),
   title: z.string(),
 });
 
 export async function handleGET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get("id");
+  const id = searchParams.get('id');
 
   if (!id) {
-    return new ChatbotError(
-      "bad_request:api",
-      "Parameter id is missing"
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Parameter id is missing').toResponse();
   }
 
   const session = await auth();
 
   if (!session?.user) {
-    return new ChatbotError("unauthorized:document").toResponse();
+    return new ChatbotError('unauthorized:document').toResponse();
   }
 
   const documents = await getDocumentsById({ id });
@@ -39,11 +36,11 @@ export async function handleGET(request: Request) {
   const [document] = documents;
 
   if (!document) {
-    return new ChatbotError("not_found:document").toResponse();
+    return new ChatbotError('not_found:document').toResponse();
   }
 
   if (document.userId !== session.user.id) {
-    return new ChatbotError("forbidden:document").toResponse();
+    return new ChatbotError('forbidden:document').toResponse();
   }
 
   return Response.json(documents, { status: 200 });
@@ -51,19 +48,16 @@ export async function handleGET(request: Request) {
 
 export async function handlePOST(request: Request) {
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get("id");
+  const id = searchParams.get('id');
 
   if (!id) {
-    return new ChatbotError(
-      "bad_request:api",
-      "Parameter id is required."
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Parameter id is required.').toResponse();
   }
 
   const session = await auth();
 
   if (!session?.user) {
-    return new ChatbotError("not_found:document").toResponse();
+    return new ChatbotError('not_found:document').toResponse();
   }
 
   let content: string;
@@ -72,14 +66,9 @@ export async function handlePOST(request: Request) {
   let isManualEdit: boolean | undefined;
 
   try {
-    ({ content, isManualEdit, kind, title } = documentSchema.parse(
-      await request.json()
-    ));
+    ({ content, isManualEdit, kind, title } = documentSchema.parse(await request.json()));
   } catch {
-    return new ChatbotError(
-      "bad_request:api",
-      "Invalid request body."
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Invalid request body.').toResponse();
   }
 
   const documents = await getDocumentsById({ id });
@@ -88,7 +77,7 @@ export async function handlePOST(request: Request) {
     const [doc] = documents;
 
     if (doc.userId !== session.user.id) {
-      return new ChatbotError("forbidden:document").toResponse();
+      return new ChatbotError('forbidden:document').toResponse();
     }
   }
 
@@ -110,27 +99,21 @@ export async function handlePOST(request: Request) {
 
 export async function handleDELETE(request: Request) {
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get("id");
-  const timestamp = searchParams.get("timestamp");
+  const id = searchParams.get('id');
+  const timestamp = searchParams.get('timestamp');
 
   if (!id) {
-    return new ChatbotError(
-      "bad_request:api",
-      "Parameter id is required."
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Parameter id is required.').toResponse();
   }
 
   if (!timestamp) {
-    return new ChatbotError(
-      "bad_request:api",
-      "Parameter timestamp is required."
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Parameter timestamp is required.').toResponse();
   }
 
   const session = await auth();
 
   if (!session?.user) {
-    return new ChatbotError("unauthorized:document").toResponse();
+    return new ChatbotError('unauthorized:document').toResponse();
   }
 
   const documents = await getDocumentsById({ id });
@@ -138,16 +121,13 @@ export async function handleDELETE(request: Request) {
   const [document] = documents;
 
   if (document.userId !== session.user.id) {
-    return new ChatbotError("forbidden:document").toResponse();
+    return new ChatbotError('forbidden:document').toResponse();
   }
 
   const parsedTimestamp = new Date(timestamp);
 
   if (Number.isNaN(parsedTimestamp.getTime())) {
-    return new ChatbotError(
-      "bad_request:api",
-      "Invalid timestamp."
-    ).toResponse();
+    return new ChatbotError('bad_request:api', 'Invalid timestamp.').toResponse();
   }
 
   const documentsDeleted = await deleteDocumentsByIdAfterTimestamp({

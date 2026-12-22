@@ -1,23 +1,23 @@
 // The hooks of next/navigation the app uses, over the router of
 // @putnami/web.
-import { useLocation, useNavigate, useParams as useRouteParams, useRevalidator } from "@putnami/web";
-import { useMemo } from "react";
+import { useLocation, useNavigate, useParams as useRouteParams, useRevalidator } from '@putnami/web';
+import { useMemo } from 'react';
 
 // Gap: the router does not follow history.pushState calls the app makes
 // itself, which Next.js followed. Patch pushState and replaceState so that a
 // call that is not the router's own (its state carries a `key`) emits the
 // popstate event the router listens to.
-if (typeof window !== "undefined") {
+if (typeof window !== 'undefined') {
   const patched = window as Window & { __appHistoryPatched?: boolean };
   if (!patched.__appHistoryPatched) {
     patched.__appHistoryPatched = true;
-    for (const method of ["pushState", "replaceState"] as const) {
+    for (const method of ['pushState', 'replaceState'] as const) {
       const original = window.history[method].bind(window.history);
       window.history[method] = (state: unknown, unused: string, url?: string | URL | null) => {
         original(state, unused, url);
-        const own = typeof state === "object" && state !== null && "key" in state;
+        const own = typeof state === 'object' && state !== null && 'key' in state;
         if (!own) {
-          window.dispatchEvent(new PopStateEvent("popstate", { state }));
+          window.dispatchEvent(new PopStateEvent('popstate', { state }));
         }
       };
     }
@@ -34,7 +34,7 @@ export type AppRouter = {
 };
 
 function isExternal(href: string): boolean {
-  return /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//");
+  return /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//');
 }
 
 export function useRouter(): AppRouter {

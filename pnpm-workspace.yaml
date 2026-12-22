@@ -1,5 +1,4 @@
 packages:
-  - apps/chatbot
   - apps/web
 allowBuilds:
   bufferutil: false
@@ -17,6 +16,8 @@ catalog:
   katex: 0.17.0
   tailwindcss-animate: 1.0.7
   '@tailwindcss/typography': 0.5.20
+  drizzle-kit: 0.31.10
+  dotenv: 17.4.2
 overrides:
   '@types/react': ^19.2.3
   '@types/react-dom': ^19.2.3

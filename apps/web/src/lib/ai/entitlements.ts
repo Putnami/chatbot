@@ -1,4 +1,4 @@
-import type { UserType } from "@/lib/auth";
+import type { UserType } from '@/lib/auth';
 
 type Entitlements = {
   maxMessagesPerHour: number;

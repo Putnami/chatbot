@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useCallback, useMemo } from "react";
-import useSWR from "swr";
-import type { UIArtifact } from "@/components/chat/artifact";
+import { useCallback, useMemo } from 'react';
+import useSWR from 'swr';
+import type { UIArtifact } from '@/components/chat/artifact';
 
 export const initialArtifactData: UIArtifact = {
   boundingBox: {
@@ -11,18 +11,18 @@ export const initialArtifactData: UIArtifact = {
     top: 0,
     width: 0,
   },
-  content: "",
-  documentId: "init",
+  content: '',
+  documentId: 'init',
   isVisible: false,
-  kind: "text",
-  status: "idle",
-  title: "",
+  kind: 'text',
+  status: 'idle',
+  title: '',
 };
 
 type Selector<T> = (state: UIArtifact) => T;
 
 export function useArtifactSelector<Selected>(selector: Selector<Selected>) {
-  const { data: localArtifact } = useSWR<UIArtifact>("artifact", null, {
+  const { data: localArtifact } = useSWR<UIArtifact>('artifact', null, {
     fallbackData: initialArtifactData,
   });
 
@@ -37,13 +37,9 @@ export function useArtifactSelector<Selected>(selector: Selector<Selected>) {
 }
 
 export function useArtifact() {
-  const { data: localArtifact, mutate: setLocalArtifact } = useSWR<UIArtifact>(
-    "artifact",
-    null,
-    {
-      fallbackData: initialArtifactData,
-    }
-  );
+  const { data: localArtifact, mutate: setLocalArtifact } = useSWR<UIArtifact>('artifact', null, {
+    fallbackData: initialArtifactData,
+  });
 
   const artifact = useMemo(() => {
     if (!localArtifact) {
@@ -57,25 +53,23 @@ export function useArtifact() {
       setLocalArtifact((currentArtifact) => {
         const artifactToUpdate = currentArtifact || initialArtifactData;
 
-        if (typeof updaterFn === "function") {
+        if (typeof updaterFn === 'function') {
           return updaterFn(artifactToUpdate);
         }
 
         return updaterFn;
       });
     },
-    [setLocalArtifact]
+    [setLocalArtifact],
   );
 
-  const { data: localArtifactMetadata, mutate: setLocalArtifactMetadata } =
-    useSWR<any>(
-      () =>
-        artifact.documentId ? `artifact-metadata-${artifact.documentId}` : null,
-      null,
-      {
-        fallbackData: null,
-      }
-    );
+  const { data: localArtifactMetadata, mutate: setLocalArtifactMetadata } = useSWR<any>(
+    () => (artifact.documentId ? `artifact-metadata-${artifact.documentId}` : null),
+    null,
+    {
+      fallbackData: null,
+    },
+  );
 
   return useMemo(
     () => ({
@@ -84,6 +78,6 @@ export function useArtifact() {
       setArtifact,
       setMetadata: setLocalArtifactMetadata,
     }),
-    [artifact, setArtifact, localArtifactMetadata, setLocalArtifactMetadata]
+    [artifact, setArtifact, localArtifactMetadata, setLocalArtifactMetadata],
   );
 }

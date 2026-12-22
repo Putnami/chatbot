@@ -1,4 +1,4 @@
-import { endpoint } from "@putnami/application";
+import { endpoint } from '@putnami/application';
 
 export function handleGET() {
   return new Response(null, { status: 204 });
