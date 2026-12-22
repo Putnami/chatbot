@@ -43,6 +43,13 @@ test.describe("Chat API Integration", () => {
   });
 
   test("shows stop button during generation", async ({ page }) => {
+    // The mock answer streams in about 150 ms: hold it back a second, so the
+    // check does not depend on how fast the server is.
+    await page.route("**/api/chat", async (route) => {
+      const response = await route.fetch();
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await route.fulfill({ response });
+    });
     await page.goto("/");
     const input = page.getByTestId("multimodal-input");
     await input.fill("Test");
@@ -51,6 +58,7 @@ test.describe("Chat API Integration", () => {
     // Stop button should appear during generation
     const stopButton = page.getByTestId("stop-button");
     await expect(stopButton).toBeVisible({ timeout: 5000 });
+    await page.unrouteAll({ behavior: "ignoreErrors" });
   });
 });
 

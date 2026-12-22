@@ -1,0 +1,83 @@
+{
+  "version": 5,
+  "toolchains": {
+    "bun": {
+      "version": "1.4.5",
+      "archives": {
+        "darwin/amd64": {
+          "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip",
+          "format": "zip",
+          "executable": "bun-darwin-x64/bun"
+        },
+        "darwin/arm64": {
+          "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
+          "format": "zip",
+          "executable": "bun-darwin-aarch64/bun"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip",
+          "format": "zip",
+          "executable": "bun-linux-x64/bun"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip",
+          "format": "zip",
+          "executable": "bun-linux-aarch64/bun"
+        },
+        "windows/amd64": {
+          "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip",
+          "format": "zip",
+          "executable": "bun-windows-x64/bun.exe"
+        },
+        "windows/arm64": {
+          "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-aarch64.zip",
+          "format": "zip",
+          "executable": "bun-windows-aarch64/bun.exe"
+        }
+      },
+      "integrities": {
+        "darwin/amd64": "a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd",
+        "darwin/arm64": "b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
+        "linux/amd64": "94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb",
+        "linux/arm64": "18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84",
+        "windows/amd64": "815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30",
+        "windows/arm64": "41f57d49c3c6811888d9633c569e40b4eb1f7e92b5e5336e3abd3af03187d77a"
+      }
+    }
+  },
+  "extensions": {
+    "@putnami/dev": {
+      "version": "0.8.0-20261222110823-4b1b7f687",
+      "integrities": {
+        "darwin/amd64": "edb0643218433354942b9892677dbd0b6b737eac31308d59478914189b364f70",
+        "darwin/arm64": "884acdb36b3b5a83ae84c89aa633c41366183d65b91fc6378090022430d38315",
+        "linux/amd64": "d675342dbe39ddbe05decc6286a2a887625bcecf7c19a8a49aeed8076dfd0b89",
+        "linux/arm64": "ce55da2ce3998001f6658c8c50177fb916b4775570e97555d55a8f8af8ebfd2e"
+      },
+      "manifestHash": "3e2fe81fcfcc550c52f5bc01e5fd17f3eb74ba5bc502e99aea806435602f74c3",
+      "source": "https://put.putnami.dev/putnami/dev/download?channel=0.8.0-20261222110823-4b1b7f687"
+    },
+    "@putnami/typescript": {
+      "version": "0.8.0-20261222135559-f2e743d7c",
+      "integrities": {
+        "darwin/amd64": "b91cfd92cb7a89674302a94c7a3e8f5eabe97e4a0128e39a72b1bbdb882880dc",
+        "darwin/arm64": "76b248194360c897e89cbdbdee1961330521b52ffff100e2b25a02f9b3bb6f9f",
+        "linux/amd64": "20c1b0236e6c7bc85430a8596bdc8e911f518f90c5565f622c1820fe3d97214d",
+        "linux/arm64": "cacd593cb3c385dde855da4617d59430d37a9c209158ae86b360a2205d782234"
+      },
+      "manifestHash": "0e1851b464966a22611181d20812504f9a610c767b4933ed0f4ea8727510b2a7",
+      "source": "https://put.putnami.dev/putnami/typescript/download?channel=0.8.0-20261222135559-f2e743d7c"
+    }
+  },
+  "templates": {
+    "typescript-web": {
+      "version": "0.8.0-20261222110823-4b1b7f687",
+      "integrity": "a925cded7ac1e36441e00196f5c864ac1fca3c09e48344e4b4c8df6d07795437",
+      "integrities": {
+        "linux/x64": "a925cded7ac1e36441e00196f5c864ac1fca3c09e48344e4b4c8df6d07795437"
+      },
+      "manifestHash": "fd123af040781773bc673203399450790d03832da0bd1e57eeff5473430cfc60",
+      "source": "https://put.putnami.dev/putnami/typescript-web/download?channel=0.8.0-20261222110823-4b1b7f687"
+    }
+  }
+}
