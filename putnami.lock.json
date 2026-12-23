@@ -1,0 +1,28 @@
+{
+  "version": 5,
+  "extensions": {
+    "@putnami/dev": {
+      "version": "0.8.0-20261223083045-8e44a2ade",
+      "integrities": {
+        "darwin/amd64": "5cd609a130f2a881459ade4a321ab46259341366dd5dc288bb743475a3c9f238",
+        "darwin/arm64": "8ba2dfb4d7023d2fcee2263d50b7f6a666e63388dbc50dc379e9bdf07583fd0d",
+        "linux/amd64": "17b9d783272d1daa26869faff042da450fd0737f94b66c592130a6fa945d7ece",
+        "linux/arm64": "fa691e8c4b211b2bf331a62ca8f28471d38368768b2185d601d2a376b4c17c94"
+      },
+      "manifestHash": "0c2647536082333a2970382d61d09d0e71b6d017fe04c93a41c061e93daadd25",
+      "source": "https://put.putnami.dev/putnami/dev/download?channel=0.8.0-20261223083045-8e44a2ade"
+    },
+    "@putnami/next": {
+      "version": "0.7.2-20261223100606-584b16fd7",
+      "integrities": {
+        "darwin/amd64": "75850875abc6a3315897ef74749b0d500f850327cf019226c22c5819debba2ed",
+        "darwin/arm64": "d768408d35677e68f8281736d28396f6ac65746ca549a4fe0fa3a4b3f3dd7d74",
+        "linux/amd64": "5fc15b8ce87e7d0824f19258afb22e711da7a84d1aaa1e66989d4052fcd0dab5",
+        "linux/arm64": "f8869882a8d894aef0f1ea7991a8fbb3d5906d4513d8f78e21b33a5bcd816f16"
+      },
+      "manifestHash": "4c93b23b5c4a72ae4ff62dd048820b5cbd65a3aa16b994bff58bf3c685f68f01",
+      "source": "https://put.putnami.dev/putnami/next/download?channel=0.7.2-20261223100606-584b16fd7"
+    }
+  },
+  "templates": {}
+}

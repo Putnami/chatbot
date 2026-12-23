@@ -42,3 +42,60 @@ Start: 11:29 UTC, 2026-12-23.
 - Cost: 2 turns, 8 minutes
 - Workaround: 60 s timeouts on UI assertions that wait for the server.
 - Suggested fix: none for Putnami.
+
+## F4: `init --from next` resolves the extension on `latest`, not the CLI's channel
+- When: 11:50 UTC (turn ~40)
+- Category: tooling
+- What happened: after `putnami upgrade --global --channel canary`, plain
+  `putnami init --from next` failed: "download @putnami/next at latest for
+  linux/amd64: HTTP 404 ... the registry serves no archive at this pin".
+  The help says the channel defaults to "PUTNAMI_CHANNEL, then the channel
+  the CLI was installed from, then latest"; the CLI was upgraded from canary,
+  yet init used latest. It rolled back cleanly.
+- Cost: 1 turn, 1 minute
+- Workaround: `putnami init --from next --channel canary`.
+- Suggested fix: remember the channel of `upgrade --global --channel`, or
+  say in the 404 that `@putnami/next` exists on canary only and suggest
+  `--channel canary`.
+
+## F5: The adoption moved build and test outputs into the app
+- When: 11:51 UTC (turn ~42)
+- Category: tooling
+- What happened: the move to `apps/chatbot` listed and moved `.next` and
+  `test-results` (outputs of the previous runs) with the app. `.next/` is
+  ignored anywhere, but the root `.gitignore` anchors `/test-results/`, so
+  `apps/chatbot/test-results` showed as untracked.
+- Cost: 1 turn, 1 minute
+- Workaround: deleted `apps/chatbot/test-results`.
+- Suggested fix: leave ignored outputs (`.next`, `test-results`,
+  `playwright-report`) at the root, or delete them, rather than moving them.
+
+## F6: The auth characterization was flaky on Next.js itself
+- When: 11:56 UTC (turn ~46)
+- Category: environment
+- What happened: after the adoption, a full run failed "register, sign
+  out, then log back in"; repeated runs failed the auth tests 2 to 4 times
+  out of 9 to 12, on the unchanged Next.js app. Two causes: a form submitted
+  before hydration is posted as a plain HTML form (the server action never
+  runs), and after a successful sign-up the sidebar keeps the stale client
+  session ("Guest") until the next page load.
+- Cost: 6 turns, 15 minutes
+- Workaround: the tests wait for `networkidle` before submitting and check
+  the signed-in state on the next page load (oracle fix commit, logged in
+  `MAPPING.md`). 12/12 green after.
+- Suggested fix: the skill's oracle reference says "run it twice on
+  Next.js"; it could also say "with `--repeat-each` on the auth and form
+  tests", which is where hydration races show.
+
+## F7: The Next.js production build cannot serve the oracle over http
+- When: 12:03 UTC (turn ~50)
+- Category: environment
+- What happened: the skill says to run the oracle against `next start`.
+  Under `NODE_ENV=production` the app reads the session with
+  `secureCookie: true` (the `__Secure-` cookie name) while Auth.js sets the
+  plain name over http: every page answered `ERR_TOO_MANY_REDIRECTS`.
+- Cost: 2 turns, 6 minutes (one production build)
+- Workaround: the Next.js baseline stays `next dev`; the Putnami app is
+  checked in both dev and production modes.
+- Suggested fix: the oracle reference could warn that an app which keys its
+  cookies on `NODE_ENV` may need HTTPS (or its auth URL) under `next start`.

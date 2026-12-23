@@ -25,3 +25,32 @@ it was done by hand.
   - Upload success needs a storage backend: on Next.js without a Vercel Blob
     token the route answers 500 `{ "error": "Upload failed" }`, which the test
     accepts; with a backend, it checks the stored bytes are served back.
+
+## M0b: Oracle fix after the adoption (the one allowed change)
+- Files: `tests/e2e/contract-auth.test.ts`, `playwright.config.ts`
+- Before: submit right after `goto`; expect the sidebar to show the email
+  right after sign-up.
+- After: wait for `networkidle` before submitting; poll that `/login`
+  redirects (signed in as a regular user), then load `/` and expect the
+  email. `E2E_SERVER_COMMAND` selects the server under test.
+- Kind: rewrite (tests)
+- Cost: 6 turns, 15 minutes
+- Notes: the change removes two hydration races of the Next.js app that no
+  user notices once the page settles (see F6). The assertions are the same
+  outcomes: signed in after sign-up and login, still a guest after a failed
+  attempt.
+
+## M1: Adoption: Next.js app at the root → `apps/chatbot` in a Putnami workspace
+- Files: the whole app (moved by `putnami init --from next --channel canary`)
+- Before: `app/`, `lib/`, `components/`, ... at the repository root.
+- After: the app under `apps/chatbot` (a project with the `@putnami/next`
+  extension, `putnami.json` disabling `lint` and `test`), the Playwright
+  suite and `migration/` kept at the root, root `package.json` scripts
+  forwarding to the app, `pnpm-workspace.yaml` listing `apps/chatbot`.
+- Kind: mechanical (done by `init --from next`)
+- Cost: 3 turns, 3 minutes
+- Notes: by hand: `.husky/pre-commit` runs `lint-staged` in the app
+  (`pnpm --dir apps/chatbot exec lint-staged`), as the skill's tooling
+  reference says; `apps/chatbot/test-results` deleted (F5). `putnami
+  build,test,lint` ran the app's Next.js build (49 s). Oracle green on the
+  moved app.

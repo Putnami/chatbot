@@ -1,0 +1,5 @@
+# Patterns the root .gitignore anchors at the root, which the app's files moved from
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/*
