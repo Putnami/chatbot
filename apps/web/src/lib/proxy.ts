@@ -1,51 +1,45 @@
-import { type NextRequest, NextResponse } from "next/server";
-import { getToken } from "next-auth/jwt";
-import { guestRegex, isDevelopmentEnvironment } from "./constants";
+import { type HttpMiddleware, HttpResponse, redirect } from "@putnami/application";
+import { auth } from "@/lib/auth";
+import { guestRegex } from "@/lib/constants";
 
-export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
-  if (pathname.startsWith("/ping")) {
-    return new Response("pong", { status: 200 });
+// The paths the Next.js matcher selected: every path but the framework's own
+// assets and a few static files.
+function isMatched(pathname: string): boolean {
+  if (
+    pathname.startsWith("/_putnami") ||
+    pathname.startsWith("/_storage/") ||
+    pathname.endsWith(".data") ||
+    pathname.includes("/__")
+  ) {
+    return false;
   }
-
-  if (pathname.startsWith("/api/auth")) {
-    return NextResponse.next();
-  }
-
-  const token = await getToken({
-    req: request,
-    secret: process.env.AUTH_SECRET,
-    secureCookie: !isDevelopmentEnvironment,
-  });
-
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-  if (!token) {
-    const redirectUrl = encodeURIComponent(new URL(request.url).pathname);
-
-    return NextResponse.redirect(
-      new URL(`${base}/api/auth/guest?redirectUrl=${redirectUrl}`, request.url)
-    );
-  }
-
-  const isGuest = guestRegex.test(token?.email ?? "");
-
-  if (token && !isGuest && ["/login", "/register"].includes(pathname)) {
-    return NextResponse.redirect(new URL(`${base}/`, request.url));
-  }
-
-  return NextResponse.next();
+  return !/^\/(favicon\.ico|sitemap\.xml|robots\.txt)$/.test(pathname) &&
+    !/\.(js|css|map|png|jpg|jpeg|svg|ico|woff2?|ttf|txt|json)$/.test(pathname);
 }
 
-export const config = {
-  matcher: [
-    "/",
-    "/chat/:id",
-    "/api/:path*",
-    "/login",
-    "/register",
+export const proxy: HttpMiddleware = async (ctx, next) => {
+  const { pathname } = new URL(ctx.req.url);
 
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
-  ],
+  if (pathname.startsWith("/ping")) {
+    return new HttpResponse("pong", { status: 200 });
+  }
+
+  if (pathname.startsWith("/api/auth") || !isMatched(pathname)) {
+    return next();
+  }
+
+  const session = await auth();
+
+  if (!session) {
+    const redirectUrl = encodeURIComponent(pathname);
+    redirect(`/api/auth/guest?redirectUrl=${redirectUrl}`, 307);
+  }
+
+  const isGuest = guestRegex.test(session.user.email ?? "");
+
+  if (!isGuest && ["/login", "/register"].includes(pathname)) {
+    redirect("/", 307);
+  }
+
+  return next();
 };

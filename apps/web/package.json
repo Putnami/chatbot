@@ -9,7 +9,16 @@
   "scripts": {
     "dev": "putnami-dev",
     "build": "putnami-build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "npx tsx src/lib/db/migrate.ts",
+    "db:studio": "drizzle-kit studio",
+    "db:push": "drizzle-kit push",
+    "db:pull": "drizzle-kit pull",
+    "db:check": "drizzle-kit check",
+    "db:up": "drizzle-kit up"
   },
   "dependencies": {
     "@ai-sdk/provider": "4.0.2",
@@ -20,6 +29,7 @@
     "@codemirror/view": "6.43.5",
     "@putnami/application": "catalog:",
     "@putnami/runtime": "catalog:",
+    "@putnami/storage": "catalog:",
     "@putnami/ui": "catalog:",
     "@putnami/web": "catalog:",
     "@radix-ui/react-use-controllable-state": "1.2.3",
@@ -27,8 +37,10 @@
     "@streamdown/code": "1.0.3",
     "@streamdown/math": "1.0.2",
     "@streamdown/mermaid": "1.0.2",
+    "@tailwindcss/typography": "catalog:",
     "ai": "7.0.15",
     "bcrypt-ts": "8.0.1",
+    "bun-plugin-tailwind": "catalog:",
     "class-variance-authority": "0.7.1",
     "classnames": "2.5.1",
     "clsx": "2.1.1",
@@ -36,9 +48,11 @@
     "codemirror": "6.0.2",
     "date-fns": "4.4.0",
     "diff-match-patch": "1.0.5",
+    "dotenv": "17.4.2",
     "drizzle-orm": "0.45.2",
     "fast-deep-equal": "3.1.3",
     "framer-motion": "12.42.2",
+    "katex": "catalog:",
     "lucide-react": "0.446.0",
     "motion": "12.42.2",
     "nanoid": "5.1.16",
@@ -65,6 +79,9 @@
     "streamdown": "2.3.0",
     "swr": "2.4.2",
     "tailwind-merge": "3.6.0",
+    "tailwindcss": "catalog:",
+    "tailwindcss-animate": "catalog:",
+    "use-stick-to-bottom": "1.1.6",
     "usehooks-ts": "3.1.1",
     "zod": "4.4.3"
   },
@@ -73,7 +90,10 @@
     "@types/papaparse": "5.5.2",
     "@types/react": "^19.2.3",
     "@types/react-dom": "^19.2.3",
+    "drizzle-kit": "0.31.10",
     "react-refresh": "^0.18.0",
-    "typescript": "^6.0.2"
+    "tsx": "4.23.0",
+    "typescript": "^6.0.2",
+    "ultracite": "7.9.0"
   }
 }

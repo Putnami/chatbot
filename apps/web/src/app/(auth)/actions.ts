@@ -1,44 +1,14 @@
-"use server";
-
+// Formerly a "use server" module: the functions keep their names and
+// signatures, and post to the endpoints under /api/actions.
 import { z } from "zod";
 
-import { createUser, getUser } from "@/lib/db/queries";
-
-import { signIn } from "./auth";
-
-const authFormSchema = z.object({
+export const authFormSchema = z.object({
   email: z.email(),
   password: z.string().min(6),
 });
 
 export type LoginActionState = {
   status: "idle" | "in_progress" | "success" | "failed" | "invalid_data";
-};
-
-export const login = async (
-  _: LoginActionState,
-  formData: FormData
-): Promise<LoginActionState> => {
-  try {
-    const validatedData = authFormSchema.parse({
-      email: formData.get("email"),
-      password: formData.get("password"),
-    });
-
-    await signIn("credentials", {
-      email: validatedData.email,
-      password: validatedData.password,
-      redirect: false,
-    });
-
-    return { status: "success" };
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      return { status: "invalid_data" };
-    }
-
-    return { status: "failed" };
-  }
 };
 
 export type RegisterActionState = {
@@ -51,34 +21,19 @@ export type RegisterActionState = {
     | "invalid_data";
 };
 
-export const register = async (
+async function postForm<T>(path: string, formData: FormData): Promise<T> {
+  const response = await fetch(path, { body: formData, method: "POST" });
+  return (await response.json()) as T;
+}
+
+export const login = (
+  _: LoginActionState,
+  formData: FormData
+): Promise<LoginActionState> =>
+  postForm<LoginActionState>("/api/actions/login", formData);
+
+export const register = (
   _: RegisterActionState,
   formData: FormData
-): Promise<RegisterActionState> => {
-  try {
-    const validatedData = authFormSchema.parse({
-      email: formData.get("email"),
-      password: formData.get("password"),
-    });
-
-    const [user] = await getUser(validatedData.email);
-
-    if (user) {
-      return { status: "user_exists" } as RegisterActionState;
-    }
-    await createUser(validatedData.email, validatedData.password);
-    await signIn("credentials", {
-      email: validatedData.email,
-      password: validatedData.password,
-      redirect: false,
-    });
-
-    return { status: "success" };
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      return { status: "invalid_data" };
-    }
-
-    return { status: "failed" };
-  }
-};
+): Promise<RegisterActionState> =>
+  postForm<RegisterActionState>("/api/actions/register", formData);

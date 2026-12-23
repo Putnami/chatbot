@@ -1,5 +1,4 @@
 import { endpoint } from "@putnami/application";
-import { geolocation, ipAddress } from "@vercel/functions";
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -9,10 +8,8 @@ import {
   streamText,
   toUIMessageStream,
 } from "ai";
-import { checkBotId } from "botid/server";
-import { after } from "next/server";
 import { createResumableStreamContext } from "resumable-stream";
-import { auth, type UserType } from "@/app/(auth)/auth";
+import { auth, type UserType } from "@/lib/auth";
 import { entitlementsByUserType } from "@/lib/ai/entitlements";
 import { generateTitleFromUserMessage } from "@/lib/ai/generate-title";
 import {
@@ -24,6 +21,7 @@ import {
 } from "@/lib/ai/models";
 import { type RequestHints, systemPrompt } from "@/lib/ai/prompts";
 import { getLanguageModel } from "@/lib/ai/providers";
+import { geolocation, ipAddress } from "@/lib/request-info";
 import { createDocument } from "@/lib/ai/tools/create-document";
 import { editDocument } from "@/lib/ai/tools/edit-document";
 import { getWeather } from "@/lib/ai/tools/get-weather";
@@ -58,7 +56,8 @@ function isModelStreamActivity(chunk: { type: string }) {
 
 function getStreamContext() {
   try {
-    return createResumableStreamContext({ waitUntil: after });
+    // A long-running server lets the promise run: no waitUntil needed.
+    return createResumableStreamContext({ waitUntil: () => undefined });
   } catch {
     return null;
   }
@@ -80,14 +79,8 @@ export async function handlePOST(request: Request) {
     const { id, message, messages, selectedChatModel, selectedVisibilityType } =
       requestBody;
 
-    const [botIdResult, session] = await Promise.all([
-      checkBotId().catch(() => null),
-      auth(),
-    ]);
-
-    if (botIdResult?.isBot) {
-      return new ChatbotError("forbidden:api").toResponse();
-    }
+    // botid has no counterpart outside Vercel: the bot check is dropped.
+    const session = await auth();
 
     if (!session?.user) {
       return new ChatbotError("unauthorized:chat").toResponse();

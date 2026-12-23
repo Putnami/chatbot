@@ -1,7 +1,5 @@
-import { endpoint } from "@putnami/application";
-import { getToken } from "next-auth/jwt";
-import { signIn } from "@/app/(auth)/auth";
-import { isDevelopmentEnvironment } from "@/lib/constants";
+import { endpoint, redirect } from "@putnami/application";
+import { auth, signInGuest } from "@/lib/auth";
 
 export async function handleGET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -11,18 +9,14 @@ export async function handleGET(request: Request) {
       ? rawRedirect
       : "/";
 
-  const token = await getToken({
-    req: request,
-    secret: process.env.AUTH_SECRET,
-    secureCookie: !isDevelopmentEnvironment,
-  });
+  const session = await auth();
 
-  if (token) {
-    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-    return new Response(null, { headers: { location: `${base}/` }, status: 307 });
+  if (session) {
+    redirect("/", 307);
   }
 
-  return signIn("guest", { redirect: true, redirectTo: redirectUrl });
+  await signInGuest();
+  redirect(redirectUrl, 307);
 }
 
 export const GET = endpoint().handle((ctx) => handleGET(ctx.req));

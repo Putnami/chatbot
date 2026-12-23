@@ -13,7 +13,6 @@ Counterparts in apps/web.
 - `assetPrefix` of `apps/chatbot/next.config.ts`: dropped with the base path: services.md#nextconfig-keys
 - `basePath` of `apps/chatbot/next.config.ts`: dropped with the base path: services.md#nextconfig-keys
 - `redirects` of `apps/chatbot/next.config.ts`: a middleware that answers the redirect: services.md#nextconfig-keys
-- `env` of `apps/chatbot/next.config.ts`: declare NEXT_PUBLIC_BASE_PATH under putnami.react.public in conf/.env.yaml: mapping.md#client-processenv-and-base-path
 
 ## Entries, in the order to port them
 
@@ -117,8 +116,8 @@ A route handler or a page moves: it leaves the Next.js app, with the files besid
 | shared | `apps/chatbot/lib/errors.ts` |  | `apps/web/src/lib/errors.ts` | mapping.md | 0 | yes |
 | shared | `apps/chatbot/lib/types.ts` |  | `apps/web/src/lib/types.ts` | mapping.md | 63 | yes |
 | shared | `apps/chatbot/lib/utils.ts` |  | `apps/web/src/lib/utils.ts` | mapping.md | 63 | yes |
-| auth | `apps/chatbot/app/(auth)/auth.config.ts` |  | `apps/web/src/app/(auth)/auth.config.ts` | auth.md | 0 | yes |
-| auth | `apps/chatbot/app/(auth)/auth.ts` |  | `apps/web/src/app/(auth)/auth.ts` | auth.md | 63 | yes |
+| auth | `apps/chatbot/app/(auth)/auth.config.ts` |  | `apps/web/src/app/(auth)/auth.config.ts` | auth.md | 0 | by hand |
+| auth | `apps/chatbot/app/(auth)/auth.ts` |  | `apps/web/src/app/(auth)/auth.ts` | auth.md | 63 | by hand |
 | auth | `apps/chatbot/components/chat/app-sidebar.tsx` |  | `apps/web/src/components/chat/app-sidebar.tsx` | auth.md | 66 | yes |
 | auth | `apps/chatbot/components/chat/sidebar-history.tsx` |  | `apps/web/src/components/chat/sidebar-history.tsx` | auth.md | 63 | yes |
 | auth | `apps/chatbot/components/chat/sidebar-user-nav.tsx` |  | `apps/web/src/components/chat/sidebar-user-nav.tsx` | auth.md | 65 | yes |
@@ -128,15 +127,13 @@ A route handler or a page moves: it leaves the Next.js app, with the files besid
 | auth | `apps/chatbot/lib/ai/tools/update-document.ts` |  | `apps/web/src/lib/ai/tools/update-document.ts` | auth.md | 63 | yes |
 | auth | `apps/chatbot/lib/artifacts/server.ts` |  | `apps/web/src/lib/artifacts/server.ts` | auth.md | 63 | yes |
 | middleware | `apps/chatbot/proxy.ts` |  | `apps/web/src/lib/proxy.ts` | middleware.md | 2 | yes |
-| route | `apps/chatbot/app/(auth)/api/auth/[...nextauth]/route.ts` | /api/auth/*nextauth (GET, POST) | `apps/web/src/api/auth/[...nextauth]/route.ts` | mapping.md#route-handlers | 64 | no |
+| route | `apps/chatbot/app/(auth)/api/auth/[...nextauth]/route.ts` | /api/auth/*nextauth (GET, POST) | `apps/web/src/api/auth/[...nextauth]/route.ts` | mapping.md#route-handlers | 64 | by hand |
 | action | `apps/chatbot/app/(auth)/actions.ts` |  | `apps/web/src/app/(auth)/actions.ts` | mapping.md#server-actions | 64 | yes |
 | action | `apps/chatbot/app/(chat)/actions.ts` |  | `apps/web/src/app/(chat)/actions.ts` | mapping.md#server-actions | 63 | yes |
 | action | `apps/chatbot/artifacts/actions.ts` |  | `apps/web/src/artifacts/actions.ts` | mapping.md#server-actions | 63 | yes |
 | layout | `apps/chatbot/app/(auth)/layout.tsx` | / | `apps/web/src/app/(auth)/layout.tsx` | pages.md#layouts | 4 | yes |
 | layout | `apps/chatbot/app/(chat)/layout.tsx` | / | `apps/web/src/app/(chat)/layout.tsx` | pages.md#layouts | 105 | yes |
 | layout | `apps/chatbot/app/layout.tsx` | / | `apps/web/src/app/layout.tsx` | pages.md#layouts | 66 | yes |
-
-Modules: the app modules an entry imports, transitively, which its migration copies. `apps/chatbot/app/(auth)/api/auth/[...nextauth]/route.ts` pulls the most, 64: migrated first, it copies most of the app at once.
 
 ## Content security policy
 
@@ -164,38 +161,36 @@ The app's `build` script runs `tsx lib/db/migrate` beside `next build`: run each
 
 ## Guided steps
 
-- `apps/chatbot/components/chat/artifact.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
 - `apps/chatbot/components/chat/chat-header.tsx`: imports next/link: mapping.md#nextnavigation-nextlink-and-friends
-- `apps/chatbot/components/chat/document-preview.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; reads process.env in client code: mapping.md#client-processenv-and-base-path
-- `apps/chatbot/components/chat/message-actions.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path
-- `apps/chatbot/components/chat/multimodal-input.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; reads process.env in client code: mapping.md#client-processenv-and-base-path
+- `apps/chatbot/components/chat/document-preview.tsx`: reads process.env in client code: mapping.md#client-processenv-and-base-path
+- `apps/chatbot/components/chat/multimodal-input.tsx`: imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; reads process.env in client code: mapping.md#client-processenv-and-base-path
 - `apps/chatbot/components/chat/preview-attachment.tsx`: imports next/image: mapping.md#nextnavigation-nextlink-and-friends
 - `apps/chatbot/components/chat/preview.tsx`: imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends
-- `apps/chatbot/components/chat/shell.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; reads process.env in client code: mapping.md#client-processenv-and-base-path
+- `apps/chatbot/components/chat/shell.tsx`: reads process.env in client code: mapping.md#client-processenv-and-base-path
 - `apps/chatbot/components/chat/sidebar-history-item.tsx`: imports next/link: mapping.md#nextnavigation-nextlink-and-friends
-- `apps/chatbot/components/chat/suggested-actions.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; reads process.env in client code: mapping.md#client-processenv-and-base-path
-- `apps/chatbot/components/chat/version-footer.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; reads process.env in client code: mapping.md#client-processenv-and-base-path
-- `apps/chatbot/hooks/use-active-chat.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; reads process.env in client code: mapping.md#client-processenv-and-base-path
-- `apps/chatbot/hooks/use-chat-visibility.ts`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; reads process.env in client code: mapping.md#client-processenv-and-base-path
+- `apps/chatbot/components/chat/suggested-actions.tsx`: reads process.env in client code: mapping.md#client-processenv-and-base-path
+- `apps/chatbot/components/chat/version-footer.tsx`: reads process.env in client code: mapping.md#client-processenv-and-base-path
+- `apps/chatbot/hooks/use-active-chat.tsx`: imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; reads process.env in client code: mapping.md#client-processenv-and-base-path
+- `apps/chatbot/hooks/use-chat-visibility.ts`: reads process.env in client code: mapping.md#client-processenv-and-base-path
 - `apps/chatbot/lib/ai/models.ts`: reads process.env.IS_DEMO when it loads: the build loads the route modules, so read it on first use, behind a function or a getter: services.md#runtime-reads-at-load; fetch with next options: mapping.md#fetch-cache
 - `apps/chatbot/lib/ai/prompts.ts`: imports @vercel/functions: services.md
 - `apps/chatbot/lib/constants.ts`: reads process.env.PLAYWRIGHT_TEST_BASE_URL, process.env.PLAYWRIGHT, process.env.CI_PLAYWRIGHT when it loads: the build loads the route modules, so read it on first use, behind a function or a getter: services.md#runtime-reads-at-load
 - `apps/chatbot/lib/db/queries.ts`: reads process.env.POSTGRES_URL when it loads: the build loads the route modules, so read it on first use, behind a function or a getter: services.md#runtime-reads-at-load; makes a postgres of postgres when it loads, which reads its variables: the build loads the route modules, so read it on first use, behind a function or a getter: services.md#runtime-reads-at-load; imports server-only: services.md
-- `apps/chatbot/app/(auth)/auth.config.ts`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; imports next-auth: auth.md
+- `apps/chatbot/app/(auth)/auth.config.ts`: imports next-auth: auth.md
 - `apps/chatbot/app/(auth)/auth.ts`: imports next-auth: auth.md; imports next-auth/jwt: auth.md; imports next-auth/providers/credentials: auth.md
-- `apps/chatbot/components/chat/app-sidebar.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; imports next/link: mapping.md#nextnavigation-nextlink-and-friends; imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; imports next-auth: auth.md
-- `apps/chatbot/components/chat/sidebar-history.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; imports next-auth: auth.md
+- `apps/chatbot/components/chat/app-sidebar.tsx`: imports next/link: mapping.md#nextnavigation-nextlink-and-friends; imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; imports next-auth: auth.md
+- `apps/chatbot/components/chat/sidebar-history.tsx`: imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; imports next-auth: auth.md
 - `apps/chatbot/components/chat/sidebar-user-nav.tsx`: imports next/navigation: mapping.md#nextnavigation-nextlink-and-friends; imports next-auth: auth.md; imports next-auth/react: auth.md
 - `apps/chatbot/lib/ai/tools/create-document.ts`: imports next-auth: auth.md
 - `apps/chatbot/lib/ai/tools/edit-document.ts`: imports next-auth: auth.md
 - `apps/chatbot/lib/ai/tools/request-suggestions.ts`: imports next-auth: auth.md
 - `apps/chatbot/lib/ai/tools/update-document.ts`: imports next-auth: auth.md
 - `apps/chatbot/lib/artifacts/server.ts`: imports next-auth: auth.md
-- `apps/chatbot/proxy.ts`: a middleware: make it an http() middleware that main.ts registers: middleware.md; reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; imports next/server: middleware.md; imports next-auth/jwt: auth.md
+- `apps/chatbot/proxy.ts`: a middleware: make it an http() middleware that main.ts registers: middleware.md; imports next/server: middleware.md; imports next-auth/jwt: auth.md
 - `apps/chatbot/app/(chat)/actions.ts`: imports next/headers: pages.md
 - `apps/chatbot/app/(auth)/layout.tsx`: imports next/link: mapping.md#nextnavigation-nextlink-and-friends; a layout: wrap its default export in layout().render() with <Outlet /> in place of children, its server reads in layout.loader.ts: pages.md#layouts
 - `apps/chatbot/app/(chat)/layout.tsx`: imports next/headers: pages.md; imports next/script: mapping.md#nextnavigation-nextlink-and-friends; a layout: wrap its default export in layout().render() with <Outlet /> in place of children, its server reads in layout.loader.ts: pages.md#layouts
-- `apps/chatbot/app/layout.tsx`: reads process.env.NEXT_PUBLIC_BASE_PATH, which Next.js inlined: declare it under putnami.react.public: mapping.md#client-processenv-and-base-path; imports next/font/google: services.md; imports next-auth/react: auth.md; a layout: wrap its default export in layout().render() with <Outlet /> in place of children, its server reads in layout.loader.ts: pages.md#layouts; exports metadata: render <Title> and <Meta> of @putnami/web: pages.md#layouts
+- `apps/chatbot/app/layout.tsx`: imports next/font/google: services.md; imports next-auth/react: auth.md; a layout: wrap its default export in layout().render() with <Outlet /> in place of children, its server reads in layout.loader.ts: pages.md#layouts; exports metadata: render <Title> and <Meta> of @putnami/web: pages.md#layouts
 
 ## Files no entry reaches
 

@@ -1,5 +1,4 @@
-import { layout, Outlet, Script } from "@putnami/web";
-import { cookies } from "next/headers";
+import { layout, Outlet, Script, useLoaderData } from "@putnami/web";
 import { Suspense } from "react";
 import { Toaster } from "sonner";
 import { AppSidebar } from "@/components/chat/app-sidebar";
@@ -7,30 +6,33 @@ import { DataStreamProvider } from "@/components/chat/data-stream-provider";
 import { ChatShell } from "@/components/chat/shell";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { ActiveChatProvider } from "@/hooks/use-active-chat";
-import { auth } from "../(auth)/auth";
+import type { SessionUser } from "@/lib/auth";
 
 export default layout().render(function Layout() {
   return (
     <>
       <Script
+        async
         src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"
       />
       <DataStreamProvider>
-        <Suspense fallback={<div className="flex h-dvh bg-sidebar" />}>
-          <SidebarShell><Outlet /></SidebarShell>
-        </Suspense>
+        <SidebarShell>
+          <Outlet />
+        </SidebarShell>
       </DataStreamProvider>
     </>
   );
 });
 
-async function SidebarShell({ children }: { children: React.ReactNode }) {
-  const [session, cookieStore] = await Promise.all([auth(), cookies()]);
-  const isCollapsed = cookieStore.get("sidebar_state")?.value !== "true";
+function SidebarShell({ children }: { children: React.ReactNode }) {
+  const { isCollapsed, user } = useLoaderData<{
+    isCollapsed: boolean;
+    user: SessionUser | null;
+  }>();
 
   return (
     <SidebarProvider defaultOpen={!isCollapsed}>
-      <AppSidebar user={session?.user} />
+      <AppSidebar user={user ?? undefined} />
       <SidebarInset>
         <Toaster
           position="top-center"

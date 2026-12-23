@@ -2,8 +2,8 @@
 
 import { ChevronUp } from "lucide-react";
 import { useRouter } from "@/lib/navigation";
-import type { User } from "next-auth";
-import { signOut, useSession } from "next-auth/react";
+import type { User } from "@/lib/auth";
+import { signOut, useSession } from "@/lib/auth/client";
 import { useTheme } from "next-themes";
 import { useCallback } from "react";
 import {

@@ -1,32 +1,18 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Lang,
+  layout,
+  Meta,
+  Outlet,
+  Script,
+  Title,
+  useLoaderData,
+} from "@putnami/web";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { type SessionUser } from "@/lib/auth";
+import { SessionProvider } from "@/lib/auth/client";
 
 import "./globals.css";
-import { SessionProvider } from "next-auth/react";
-
-export const metadata: Metadata = {
-  description: "Next.js chatbot template using the AI SDK.",
-  metadataBase: new URL("https://chat.vercel.ai"),
-  title: "Next.js Chatbot Template",
-};
-
-export const viewport = {
-  maximumScale: 1,
-};
-
-const geist = Geist({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-geist",
-});
-
-const geistMono = Geist_Mono({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-});
 
 const LIGHT_THEME_COLOR = "hsl(0 0% 100%)";
 const DARK_THEME_COLOR = "hsl(240deg 10% 3.92%)";
@@ -48,39 +34,35 @@ const THEME_COLOR_SCRIPT = `\
   updateThemeColor();
 })();`;
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default layout().render(function RootLayout() {
+  const { user } = useLoaderData<{ user: SessionUser | null }>();
   return (
-    <html
-      className={`${geist.variable} ${geistMono.variable}`}
-      lang="en"
-      suppressHydrationWarning
-    >
-      <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: "Required"
-          dangerouslySetInnerHTML={{
-            __html: THEME_COLOR_SCRIPT,
-          }}
-        />
-      </head>
-      <body className="antialiased">
+    <>
+      <Lang>en</Lang>
+      <Title>Next.js Chatbot Template</Title>
+      <Meta
+        content="Next.js chatbot template using the AI SDK."
+        name="description"
+      />
+      <Meta
+        content="width=device-width, initial-scale=1, maximum-scale=1"
+        name="viewport"
+      />
+      <Script>{THEME_COLOR_SCRIPT}</Script>
+      <div className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           disableTransitionOnChange
           enableSystem
         >
-          <SessionProvider
-            basePath={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/auth`}
-          >
-            <TooltipProvider>{children}</TooltipProvider>
+          <SessionProvider user={user}>
+            <TooltipProvider>
+              <Outlet />
+            </TooltipProvider>
           </SessionProvider>
         </ThemeProvider>
-      </body>
-    </html>
+      </div>
+    </>
   );
-}
+});

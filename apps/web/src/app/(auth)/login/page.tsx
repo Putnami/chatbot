@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "@/lib/navigation";
-import { useSession } from "next-auth/react";
+import { useSession } from "@/lib/auth/client";
 import { useActionState, useEffect, useState } from "react";
 
 import { AuthForm } from "@/components/chat/auth-form";

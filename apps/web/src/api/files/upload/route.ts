@@ -1,8 +1,9 @@
 import { endpoint } from "@putnami/application";
-import { put } from "@vercel/blob";
+import { storage } from "@putnami/storage";
 import { z } from "zod";
 
-import { auth } from "@/app/(auth)/auth";
+import { auth } from "@/lib/auth";
+import { FilesBucket } from "@/lib/storage/files";
 
 const FileSchema = z.object({
   file: z
@@ -49,11 +50,21 @@ export async function handlePOST(request: Request) {
     const fileBuffer = await file.arrayBuffer();
 
     try {
-      const data = await put(`${safeName}`, fileBuffer, {
-        access: "public",
+      // Vercel Blob suffixed names at random: a uuid prefix keeps keys apart.
+      const pathname = `${crypto.randomUUID()}/${safeName}`;
+      const files = await storage(FilesBucket.bucketName);
+      await files.put(pathname, Buffer.from(fileBuffer), {
+        contentType: file.type,
       });
+      const url = new URL(files.url(pathname), request.url).toString();
 
-      return Response.json(data);
+      return Response.json({
+        contentDisposition: `attachment; filename="${safeName}"`,
+        contentType: file.type,
+        downloadUrl: url,
+        pathname,
+        url,
+      });
     } catch {
       return Response.json({ error: "Upload failed" }, { status: 500 });
     }
@@ -65,4 +76,8 @@ export async function handlePOST(request: Request) {
   }
 }
 
-export const POST = endpoint().handle((ctx) => handlePOST(ctx.req));
+// The route validates files up to 5 MB itself: allow the multipart body
+// above the default 1 MiB limit.
+export const POST = endpoint()
+  .maxBodySize(10 * 1024 * 1024)
+  .handle((ctx) => handlePOST(ctx.req));

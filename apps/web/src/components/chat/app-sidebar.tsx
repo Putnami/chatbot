@@ -7,7 +7,7 @@ import {
   TrashIcon,
 } from "lucide-react";
 import { useRouter } from "@/lib/navigation";
-import type { User } from "next-auth";
+import type { User } from "@/lib/auth";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import { useSWRConfig } from "swr";

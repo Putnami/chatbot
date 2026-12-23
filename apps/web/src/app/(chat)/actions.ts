@@ -1,40 +1,32 @@
-"use server";
-
-import { cookies } from "next/headers";
-import { auth } from "@/app/(auth)/auth";
+// Formerly a "use server" module: the functions keep their names and
+// signatures, and post their arguments to the endpoints under /api/actions.
 import type { VisibilityType } from "@/components/chat/visibility-selector";
-import {
-  deleteMessagesByChatIdAfterTimestamp,
-  getChatById,
-  getMessageById,
-  updateChatVisibilityById,
-} from "@/lib/db/queries";
 
-export async function saveChatModelAsCookie(model: string) {
-  const cookieStore = await cookies();
-  cookieStore.set("chat-model", model);
+async function callAction<T>(path: string, args: unknown[]): Promise<T> {
+  const response = await fetch(path, {
+    body: JSON.stringify(args),
+    headers: { "content-type": "application/json" },
+    method: "POST",
+  });
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as {
+      error?: string;
+    } | null;
+    throw new Error(body?.error ?? `Action failed: ${response.status}`);
+  }
+  return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
 }
 
-export async function deleteTrailingMessages({ id }: { id: string }) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    throw new Error("Unauthorized");
-  }
+export async function saveChatModelAsCookie(model: string): Promise<void> {
+  await callAction("/api/actions/save-chat-model-as-cookie", [model]);
+}
 
-  const [message] = await getMessageById({ id });
-  if (!message) {
-    throw new Error("Message not found");
-  }
-
-  const chat = await getChatById({ id: message.chatId });
-  if (!chat || chat.userId !== session.user.id) {
-    throw new Error("Unauthorized");
-  }
-
-  await deleteMessagesByChatIdAfterTimestamp({
-    chatId: message.chatId,
-    timestamp: message.createdAt,
-  });
+export async function deleteTrailingMessages({
+  id,
+}: {
+  id: string;
+}): Promise<void> {
+  await callAction("/api/actions/delete-trailing-messages", [{ id }]);
 }
 
 export async function updateChatVisibility({
@@ -43,16 +35,8 @@ export async function updateChatVisibility({
 }: {
   chatId: string;
   visibility: VisibilityType;
-}) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    throw new Error("Unauthorized");
-  }
-
-  const chat = await getChatById({ id: chatId });
-  if (!chat || chat.userId !== session.user.id) {
-    throw new Error("Unauthorized");
-  }
-
-  await updateChatVisibilityById({ chatId, visibility });
+}): Promise<void> {
+  await callAction("/api/actions/update-chat-visibility", [
+    { chatId, visibility },
+  ]);
 }
