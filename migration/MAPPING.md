@@ -54,3 +54,122 @@ it was done by hand.
   reference says; `apps/chatbot/test-results` deleted (F5). `putnami
   build,test,lint` ran the app's Next.js build (49 s). Oracle green on the
   moved app.
+
+## M2: Target project and plan
+- Files: `apps/web` (from the `typescript-web` template), `migration/migration-plan.md`
+- Before: none.
+- After: `putnami projects create web --template typescript-web --path
+  apps/web`; example pages and tests deleted; `putnami next plan --to
+  apps/web` listed 143 entries (102 shared, 10 auth, 1 middleware, 11 route
+  handlers, 3 action modules, 3 layouts, 4 pages), 3 "no counterpart"
+  lines, the CSP hosts and the guided steps.
+- Kind: mechanical (CLI)
+- Cost: 3 turns, 3 minutes
+- Notes: the plan is long but ordered; porting the route handlers first
+  copied 66 shared modules with the first move.
+
+## M3: Route handlers (`app/**/route.ts`) → `endpoint()` in `src/api/**/route.ts`
+- Files: 10 route handlers moved by `putnami next migrate <url> --apply`
+- Before: `export async function GET(request: Request) { ... }`
+- After: `export async function handleGET(request: Request) { ...unchanged }`
+  and `export const GET = endpoint().handle((ctx) => handleGET(ctx.req));`;
+  `main.ts` mounts `api({ prefix: "/api" })` (by hand, listed).
+- Kind: mechanical (done by `migrate`)
+- Cost: 2 turns, 3 minutes for all ten
+- Notes: `NextResponse.json` → `Response.json` and `maxDuration` dropped by
+  the codemods. By hand: `api()` in `main.ts`; the upload route's
+  `.maxBodySize(10 MiB)` (listed); `@vercel/blob`, `@vercel/functions`,
+  `botid`, `after` (listed, see M8). The UI message stream `Response` is
+  sent as is: streaming worked on the first try (the spike of the brief).
+
+## M4: next-auth (credentials + guest, JWT) → cookie sessions
+- Files: `app/(auth)/auth.ts`, `auth.config.ts`, `api/auth/[...nextauth]`,
+  `api/auth/guest`, 2 pages and 3 components using `next-auth/react`, 6
+  modules importing `next-auth` types
+- Before: `NextAuth({ providers: [Credentials(...), Credentials({ id: "guest" })] })`, `getToken()`, `useSession()`
+- After: `src/lib/auth/index.ts` (`auth()`, `signInUser`, `signOut`,
+  `verifyCredentials`, `signInGuest`) over `useSession`/`setSession` of
+  `@putnami/application`; `src/lib/auth/client.tsx` (`SessionProvider` fed
+  by `layout.loader.ts`, `useSession()`, `signOut()`);
+  `/api/auth/session`, `/api/auth/signout`; `session.cookieSecret:
+  ${AUTH_SECRET}` in `conf/.env.yaml`.
+- Kind: rewrite (by hand; `migrate` only copied the module, F8)
+- Cost: 4 turns, 10 minutes
+- Notes: the import rewrite is a `sed` of three specifiers. The guest route
+  throws `redirect(path, 307)` after `setSession`; the cookie is set on the
+  redirect.
+
+## M5: Middleware (`proxy.ts`) → `HttpMiddleware` in `http().use(proxy)`
+- Files: `proxy.ts`
+- Before: `export async function proxy(request: NextRequest)` with a `matcher`
+- After: `export const proxy: HttpMiddleware = async (ctx, next) => {...}`;
+  the matcher became `isMatched(pathname)` (skips `/_putnami`, `/_storage/`,
+  `.data` and static extensions); `getToken()` → `await auth()`;
+  `NextResponse.redirect` → `redirect(path, 307)`; `NextResponse.next()` →
+  `next()`.
+- Kind: guided (by hand; `migrate` copied the file and listed the steps)
+- Cost: 1 turn, 3 minutes
+
+## M6: Server actions → endpoints under `src/api/actions/` + client modules
+- Files: `app/(auth)/actions.ts`, `app/(chat)/actions.ts`, `artifacts/actions.ts`
+- Before: `"use server"; export const login = async (_, formData) => { await signIn("credentials", ...) }`
+- After: `POST /api/actions/login` (verifies and calls `signInUser`), and
+  `export const login = (_, formData) => postForm("/api/actions/login", formData)`;
+  JSON-array bodies for the others.
+- Kind: guided (by hand, F9)
+- Cost: 2 turns, 8 minutes
+
+## M7: Layouts and pages
+- Files: `app/layout.tsx`, `app/(chat)/layout.tsx`, `app/(auth)/layout.tsx`, 4 pages
+- Before: async server layout reading `auth()` and `cookies()`; root layout with `<html>`, `next/font`, `metadata`
+- After: `layout().render()` with `<Outlet />` (by `migrate`);
+  `layout.loader.ts` for the root and `(chat)`, an `(auth)` loader that
+  redirects signed-in users; `<Lang>`, `<Title>`, `<Meta>`, `<Script>` (by
+  hand). Pages that render `null` were wrapped by `migrate` and needed
+  nothing else; `next/link` → `Link to`, `next/navigation` →
+  `src/lib/navigation.ts`, `history.pushState` → `src/lib/history.ts`,
+  `next/script` → `Script`, `next/image` → `<img>`, `next/form` → `<form>`
+  were all done by `migrate`.
+- Kind: mechanical for pages and links; guided for the three layouts
+- Cost: 2 turns, 8 minutes
+
+## M8: Vercel services
+- Files: `api/files/upload/route.ts`, `api/chat/route.ts`, `lib/ai/prompts.ts`, `instrumentation*.ts`
+- Before: `put()` of `@vercel/blob`; `geolocation`, `ipAddress` of
+  `@vercel/functions`; `checkBotId()`; `after()`; `registerOTel()`.
+- After: a public `Bucket("files")` of `@putnami/storage` with
+  `storagePlugin()`, `storageServer()` and a file backend
+  (`storage.backend: file`), answering `{ url, pathname, contentType,
+  downloadUrl, contentDisposition }`; `src/lib/request-info.ts` reading
+  `x-forwarded-for` and the geo headers; botid dropped (no counterpart);
+  `waitUntil` a no-op; `instrumentation.ts` (Vercel OTel and the AI SDK
+  telemetry registration) and `instrumentation-client.ts` (botid) deleted:
+  Putnami's own telemetry turns on with `OTEL_EXPORTER_OTLP_ENDPOINT`.
+  `@vercel/analytics` was a dependency no file imported.
+- Kind: guided (by hand)
+- Cost: 3 turns, 8 minutes
+
+## M9: Runtime reads at load, base path, CSP, Tailwind, the rest
+- Files: `lib/db/queries.ts`, `conf/.env.yaml`, `main.ts`, `globals.css`, `--rest`
+- Before: `const db = drizzle(postgres(process.env.POSTGRES_URL))` at module level; `NEXT_PUBLIC_BASE_PATH` read in 14 client modules; PostCSS Tailwind.
+- After: `getDb()` made on first use; `NEXT_PUBLIC_BASE_PATH: ""` under
+  `putnami.react.public` (the code stays as is); the page CSP with the
+  jsDelivr, models.dev and avatar hosts and the next-themes hashes;
+  `tailwindcss` and `bun-plugin-tailwind` added, `postcss.config.mjs` not
+  carried, `@source` path re-rooted; `migrate --rest` carried `public/`,
+  the migrations, `drizzle.config.ts` and the unit test, whose paths I
+  re-rooted on `src/` (listed).
+- Kind: guided
+- Cost: 4 turns, 8 minutes
+- Notes: `migrate` guards client `process.env` reads, but the guard on the
+  server-only `queries.ts` made no difference; the lazy client did.
+
+## M10: Oracle test change for a duration (`api.test.ts`, stop button)
+- Files: `tests/e2e/api.test.ts` (one test)
+- Before: click send, expect the stop button within 5 s.
+- After: the same, with `/api/chat` held back 1.5 s by `page.route` first.
+- Kind: rewrite (test)
+- Cost: see F14
+- Notes: the stop button lives until the first byte of the answer, a
+  duration no user relies on; the change makes the test independent of the
+  server's speed.

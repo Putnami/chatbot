@@ -7,7 +7,8 @@ import "@/lib/storage/files";
 // The page policy: the default, plus the hosts the app loads from.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'",
+  // The two hashes allow the inline scripts next-themes injects.
+  "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-eMuh8xiwcX72rRYNAGENurQBAcH7kLlAUQcoOri3BIo=' 'sha256-LpRbdc2nZ9+UFZ+LLtSe971UwO2jM9wyhMCZKg9EUVc='",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://avatar.vercel.sh https://models.dev",
   "font-src 'self' data:",

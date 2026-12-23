@@ -101,3 +101,110 @@ Start: 11:29 UTC, 2026-12-23.
   checked in both dev and production modes.
 - Suggested fix: the oracle reference could warn that an app which keys its
   cookies on `NODE_ENV` may need HTTPS (or its auth URL) under `next start`.
+
+## F8: `migrate` copies the next-auth module unchanged, then lists it as left by hand
+- When: 12:13 UTC (turn ~75)
+- Category: tooling
+- What happened: the first route ported (`/api/history`) copied
+  `app/(auth)/auth.ts` and `auth.config.ts` (`NextAuth(...)`) into the
+  project as they were; the import sites were not rewritten to a session
+  module. The plan's "auth" rows say `auth.md` (a rewrite), but nothing
+  wrote `src/lib/auth/`.
+- Cost: 4 turns, 10 minutes (writing `src/lib/auth/index.ts`,
+  `client.tsx`, the session and sign-out endpoints, the guest route, and
+  re-pointing 20 imports by `sed`)
+- Workaround: wrote the module by hand from `auth.md`, deleted the copies,
+  and recorded them with `putnami next plan --ported`.
+- Suggested fix: generate the skeleton `auth.md` describes (`auth()`,
+  `signInUser`, `signOut`, `verifyCredentials` with the bodies of the
+  credentials providers, the client provider, the two endpoints) and
+  rewrite the imports of `next-auth` and of the module that calls
+  `NextAuth(...)`; that is mechanical for a JWT session with credentials.
+
+## F9: Server actions are left entirely by hand
+- When: 12:15 UTC (turn ~78)
+- Category: tooling
+- What happened: `migrate` copies the three `"use server"` modules unchanged
+  and lists "port its functions as endpoints". The rule in `mapping.md` is
+  mechanical (one POST endpoint per export under `src/api/actions/`, a
+  client module of the same names that posts the `FormData` or a JSON
+  array of the arguments).
+- Cost: 2 turns, 8 minutes (6 endpoints, 3 client modules)
+- Workaround: wrote them by hand following the rule.
+- Suggested fix: a codemod for the plain cases (exported async functions
+  whose arguments and results are JSON, or a trailing `FormData`), leaving
+  `signIn`/`redirect` bodies as the only guided part.
+
+## F10: Root layout and the layout with server reads stay by hand
+- When: 12:16 UTC (turn ~80)
+- Category: tooling
+- What happened: the root layout (`<html>`, `next/font`, `metadata`,
+  `viewport`, inline `<script>`, `SessionProvider`) and the `(chat)` layout
+  (`auth()` and `cookies()` in an async component) were copied with only
+  the `layout().render()` wrapper; `next/headers` stayed imported.
+- Cost: 2 turns, 8 minutes
+- Workaround: wrote `layout.loader.ts` for the root (session) and `(chat)`
+  (session and the `sidebar_state` cookie), rendered `<Lang>`, `<Title>`,
+  `<Meta>` and the theme-color script with `<Script>`, dropped the Geist
+  fonts (no CSS rule reads their variables), and added an `(auth)`
+  `layout.loader.ts` that redirects a signed-in user, as the middleware
+  reference advises for revalidations.
+- Suggested fix: move the `auth()`/`cookies()` reads of an async layout
+  component to `layout.loader.ts` mechanically when they are at its top.
+
+## F11: The strict TypeScript flags fail on 50 lines of moved code
+- When: 12:17 UTC (turn ~84)
+- Category: convention
+- What happened: the first `putnami build --projects web` failed on
+  `noPropertyAccessFromIndexSignature` (every `process.env.X`),
+  `noImplicitReturns`, and React 18 `RefObject` types; `tooling.md`
+  predicts it.
+- Cost: 3 turns, 5 minutes
+- Workaround: as `tooling.md` says: the four flags off in
+  `apps/web/tsconfig.json`, `allowJs` on, `@types/react` 19 pinned in
+  `pnpm-workspace.yaml` `overrides`; three casts for `RefObject` and the
+  Bun `fetch` type.
+- Suggested fix: `migrate` could write those flags into the project's
+  `tsconfig.json` with its first move, since it knows the code came from
+  Next.js defaults.
+
+## F12: `networkidle` never comes under `putnami serve`
+- When: 12:30 UTC (turn ~92)
+- Category: tooling
+- What happened: the first oracle run against `putnami serve web` took
+  8.5 minutes and failed the 4 tests that wait for `networkidle`: the dev
+  server keeps `/_putnami/serve/events` (server-sent events) open on every
+  page.
+- Cost: 3 turns, 12 minutes (most of it the run waiting on timeouts)
+- Workaround: ran the oracle against the compiled production executable
+  (38 s, no such connection).
+- Suggested fix: the oracle reference could say that the dev server holds
+  an event stream open, so a suite that waits for `networkidle` must run
+  against the executable.
+
+## F13: next-themes' inline scripts are refused by the default CSP
+- When: 12:32 UTC (turn ~95)
+- Category: doc
+- What happened: the plan said so ("allow it by the hash the refusal
+  prints"); the browser console printed two hashes, one per inline script
+  next-themes injects.
+- Cost: 1 turn, 3 minutes
+- Workaround: both hashes in `script-src` of the page policy in `main.ts`.
+- Suggested fix: none; the plan predicted it. It could print the hash
+  itself for known packages at a known version.
+
+## F14: A test pinned the time to the first byte of the chat answer
+- When: 12:36 UTC (turn ~100)
+- Category: convention
+- What happened: "shows stop button during generation" failed 2 to 8 times
+  out of 8 against the executable. The stop button renders only while
+  `useChat` is `submitted`, i.e. until the first byte of the answer; the
+  Next.js dev server took long enough, the Putnami executable answers in
+  about 100 ms. I first chased two wrong causes (a slower mock, a
+  stream-resume race, a Suspense boundary) before reading the condition.
+- Cost: 8 turns, 14 minutes
+- Workaround: the test holds `/api/chat` back 1.5 s with `page.route`
+  before it continues (logged in `MAPPING.md` as the one change of that
+  test). App code unchanged.
+- Suggested fix: the oracle reference already warns of this class of
+  race; it could name "a UI state that lasts until the first byte".

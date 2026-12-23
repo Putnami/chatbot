@@ -25,6 +25,7 @@
     "dev": "pnpm --dir apps/chatbot run dev",
     "fix": "pnpm --dir apps/chatbot run fix",
     "start": "pnpm --dir apps/chatbot run start",
-    "test": "export PLAYWRIGHT=True && pnpm exec playwright test"
+    "test": "export PLAYWRIGHT=True && pnpm exec playwright test",
+    "start:web": "pnpm --dir apps/web run db:migrate && cd apps/web && NODE_ENV=production ../../.putnami/out/apps/web/~build/compile/serve.bundled-linux-x64"
   }
 }
