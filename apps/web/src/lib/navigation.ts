@@ -1,15 +1,20 @@
 // The hooks of next/navigation the app uses, over the router of
 // @putnami/web.
-import { useLocation, useNavigate, useParams as useRouteParams, useRevalidator } from "@putnami/web";
+import {
+  useLocation,
+  useNavigate,
+  useRevalidator,
+  useParams as useRouteParams,
+} from "@putnami/web";
 import { useMemo } from "react";
 
 export type AppRouter = {
-  push(href: string, options?: { scroll?: boolean }): void;
-  replace(href: string, options?: { scroll?: boolean }): void;
-  back(): void;
-  forward(): void;
-  refresh(): void;
-  prefetch(href: string): void;
+  push: (href: string, options?: { scroll?: boolean }) => void;
+  replace: (href: string, options?: { scroll?: boolean }) => void;
+  back: () => void;
+  forward: () => void;
+  refresh: () => void;
+  prefetch: (href: string) => void;
 };
 
 function isExternal(href: string): boolean {
@@ -29,21 +34,23 @@ export function useRouter(): AppRouter {
         }
         return;
       }
-      void navigate(href, { replace, preventScrollReset: !scroll });
+      Promise.resolve(
+        navigate(href, { preventScrollReset: !scroll, replace })
+      ).catch(() => undefined);
     };
     return {
-      push: (href, options) => go(href, false, options?.scroll),
-      replace: (href, options) => go(href, true, options?.scroll),
       back: () => {
-        void navigate(-1);
+        Promise.resolve(navigate(-1)).catch(() => undefined);
       },
       forward: () => {
-        void navigate(1);
-      },
-      refresh: () => {
-        void revalidator.revalidate();
+        Promise.resolve(navigate(1)).catch(() => undefined);
       },
       prefetch: () => undefined,
+      push: (href, options) => go(href, false, options?.scroll),
+      refresh: () => {
+        Promise.resolve(revalidator.revalidate()).catch(() => undefined);
+      },
+      replace: (href, options) => go(href, true, options?.scroll),
     };
   }, [navigate, revalidator]);
 }

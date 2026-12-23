@@ -1,7 +1,7 @@
 import { endpoint } from "@putnami/application";
 import { z } from "zod";
-import { signInUser, verifyCredentials } from "@/lib/auth";
 import { authFormSchema, type LoginActionState } from "@/app/(auth)/actions";
+import { signInUser, verifyCredentials } from "@/lib/auth";
 
 // The `login` server action, as an endpoint.
 export const POST = endpoint().handle(async (ctx) => {
@@ -23,7 +23,9 @@ export const POST = endpoint().handle(async (ctx) => {
     return Response.json({ status: "success" } satisfies LoginActionState);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return Response.json({ status: "invalid_data" } satisfies LoginActionState);
+      return Response.json({
+        status: "invalid_data",
+      } satisfies LoginActionState);
     }
     return Response.json({ status: "failed" } satisfies LoginActionState);
   }

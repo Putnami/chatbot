@@ -1,5 +1,4 @@
 packages:
-  - apps/chatbot
   - apps/web
 allowBuilds:
   bufferutil: false

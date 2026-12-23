@@ -1,7 +1,0 @@
-{
-  "ported": [
-    "app/(auth)/api/auth/[...nextauth]/route.ts",
-    "app/(auth)/auth.config.ts",
-    "app/(auth)/auth.ts"
-  ]
-}

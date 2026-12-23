@@ -1,4 +1,4 @@
-import { layout, Outlet, Link } from "@putnami/web";
+import { Link, layout, Outlet } from "@putnami/web";
 import { ArrowLeftIcon } from "lucide-react";
 import { SparklesIcon, VercelIcon } from "@/components/chat/icons";
 import { Preview } from "@/components/chat/preview";

@@ -14,7 +14,9 @@ async function callAction<T>(path: string, args: unknown[]): Promise<T> {
     } | null;
     throw new Error(body?.error ?? `Action failed: ${response.status}`);
   }
-  return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
+  return response.status === 204
+    ? (undefined as T)
+    : ((await response.json()) as T);
 }
 
 export async function saveChatModelAsCookie(model: string): Promise<void> {

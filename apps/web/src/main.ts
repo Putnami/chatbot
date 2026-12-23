@@ -1,4 +1,10 @@
-import { api, application, http, logger, staticFiles } from "@putnami/application";
+import {
+  api,
+  application,
+  http,
+  logger,
+  staticFiles,
+} from "@putnami/application";
 import { storagePlugin, storageServer } from "@putnami/storage";
 import { react } from "@putnami/web";
 import { proxy } from "@/lib/proxy";

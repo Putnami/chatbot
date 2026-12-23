@@ -208,3 +208,37 @@ Start: 11:29 UTC, 2026-12-23.
   test). App code unchanged.
 - Suggested fix: the oracle reference already warns of this class of
   race; it could name "a UI state that lasts until the first byte".
+
+## F15: The project's lint and test fail after the move until configured
+- When: 12:45 UTC (turn ~110)
+- Category: tooling
+- What happened: `putnami lint,test,build` failed on the lint of the app's
+  `biome.jsonc` (carried by `--rest`, with the `ultracite/biome/next`
+  preset and paths rooted at the app's root: 300 diagnostics, mostly
+  formatting), and on `putnami test`, which fails with zero tests: the
+  template's tests were deleted as the skill says, and the app's only
+  `*.test.ts` (`lib/ai/models.test.ts`) is a mock module no test imports.
+- Cost: 4 turns, 6 minutes
+- Workaround: re-rooted the Biome config on `src/`, dropped the Next preset,
+  excluded `schema/`, `infra/`, `.gen`; `putnami lint --projects web`
+  fixed the formatting; four rule violations in code `migrate` wrote
+  (`src/lib/navigation.ts`: method signatures, `void`) and in my auth module
+  (`useSession` read as a React hook) fixed by hand. Deleted the dead
+  mock module and wrote `test/app.test.ts` (4 tests through
+  `createTestApp`: `/ping`, the middleware redirects, the session endpoint).
+- Suggested fix: `--rest` could re-root the Biome `includes` and drop the
+  Next preset as `tooling.md` asks; the code `migrate` writes
+  (`navigation.ts`) should pass the app's own lint rules, or carry its
+  own ignore comments.
+
+## F16: Removing the extension also removes the skill being followed
+- When: 12:47 UTC (turn ~112)
+- Category: doc
+- What happened: `putnami extensions remove @putnami/next` (the last step
+  of the skill) deleted `.agents/skills/migrate-from-next/` and the plan's
+  tool. The skill's own "then `putnami lint,test,build --impacted`" and
+  the report still needed its references.
+- Cost: none (already read)
+- Workaround: none needed.
+- Suggested fix: say in the skill that the step removes it, or keep the
+  skill until the user removes it.

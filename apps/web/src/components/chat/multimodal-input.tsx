@@ -10,7 +10,6 @@ import {
   LockIcon,
   WrenchIcon,
 } from "lucide-react";
-import { useRouter } from "@/lib/navigation";
 import { useTheme } from "next-themes";
 import {
   type ChangeEvent,
@@ -43,6 +42,7 @@ import {
   DEFAULT_CHAT_MODEL,
   type ModelCapabilities,
 } from "@/lib/ai/models";
+import { useRouter } from "@/lib/navigation";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import {

@@ -1,4 +1,8 @@
-import { type HttpMiddleware, HttpResponse, redirect } from "@putnami/application";
+import {
+  type HttpMiddleware,
+  HttpResponse,
+  redirect,
+} from "@putnami/application";
 import { auth } from "@/lib/auth";
 import { guestRegex } from "@/lib/constants";
 
@@ -13,8 +17,10 @@ function isMatched(pathname: string): boolean {
   ) {
     return false;
   }
-  return !/^\/(favicon\.ico|sitemap\.xml|robots\.txt)$/.test(pathname) &&
-    !/\.(js|css|map|png|jpg|jpeg|svg|ico|woff2?|ttf|txt|json)$/.test(pathname);
+  return (
+    !/^\/(favicon\.ico|sitemap\.xml|robots\.txt)$/.test(pathname) &&
+    !/\.(js|css|map|png|jpg|jpeg|svg|ico|woff2?|ttf|txt|json)$/.test(pathname)
+  );
 }
 
 export const proxy: HttpMiddleware = async (ctx, next) => {

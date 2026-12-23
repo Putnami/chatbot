@@ -1,6 +1,10 @@
 // Cookie sessions of @putnami/application in place of next-auth: the same
 // `auth()` signature and `{ user }` shape, so its call sites do not change.
-import { deleteSessionAll, setSession, useSession } from "@putnami/application";
+import {
+  deleteSessionAll,
+  useSession as readSession,
+  setSession,
+} from "@putnami/application";
 import { compare } from "bcrypt-ts";
 import { DUMMY_PASSWORD } from "@/lib/constants";
 import { createGuestUser, getUser } from "@/lib/db/queries";
@@ -24,9 +28,9 @@ export type User = SessionUser;
 const SESSION_KEY = "user";
 
 /** The signed-in user of the current request, or null. */
-export async function auth(): Promise<Session | null> {
-  const user = useSession<SessionUser>(SESSION_KEY);
-  return user ? { user } : null;
+export function auth(): Promise<Session | null> {
+  const user = readSession<SessionUser>(SESSION_KEY);
+  return Promise.resolve(user ? { user } : null);
 }
 
 export function signInUser(user: SessionUser): void {

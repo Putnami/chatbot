@@ -36,9 +36,9 @@ function PureChatHeader({
 
       <Link
         className="flex size-8 items-center justify-center rounded-lg md:hidden"
-        to="https://vercel.com/templates/next.js/chatbot"
         rel="noopener noreferrer"
         target="_blank"
+        to="https://vercel.com/templates/next.js/chatbot"
       >
         <VercelIcon size={14} />
       </Link>
@@ -55,9 +55,9 @@ function PureChatHeader({
         className="hidden rounded-lg bg-foreground px-4 text-background hover:bg-foreground/90 md:ml-auto md:flex"
       >
         <Link
-          to="https://vercel.com/templates/next.js/chatbot"
           rel="noopener noreferrer"
           target="_blank"
+          to="https://vercel.com/templates/next.js/chatbot"
         >
           <VercelIcon size={16} />
           Deploy with Vercel

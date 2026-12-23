@@ -1,1 +1,1 @@
-corepack pnpm --dir apps/chatbot exec lint-staged
+corepack pnpm exec lint-staged

@@ -1,4 +1,4 @@
-import { error } from '@putnami/web';
+import { error } from "@putnami/web";
 
 export default error().render(function ErrorPage() {
   return (

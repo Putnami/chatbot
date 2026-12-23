@@ -1,7 +1,7 @@
 import { endpoint } from "@putnami/application";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
 import type { ArtifactKind } from "@/components/chat/artifact";
+import { auth } from "@/lib/auth";
 import {
   deleteDocumentsByIdAfterTimestamp,
   getDocumentsById,

@@ -7,14 +7,24 @@ if (typeof window !== "undefined") {
   if (!patched.__appHistoryFollowed) {
     patched.__appHistoryFollowed = true;
     const keyOf = (state: unknown) =>
-      typeof state === "object" && state !== null && "key" in state ? state.key : undefined;
+      typeof state === "object" && state !== null && "key" in state
+        ? state.key
+        : undefined;
     for (const method of ["pushState", "replaceState"] as const) {
       const original = window.history[method].bind(window.history);
-      window.history[method] = (state: unknown, unused: string, url?: string | URL | null) => {
+      window.history[method] = (
+        state: unknown,
+        unused: string,
+        url?: string | URL | null
+      ) => {
         const key = keyOf(state);
         const before = window.location.href;
         // the router gives each entry a new key; a copy of history.state holds the current one
-        if ((key !== undefined && key !== keyOf(window.history.state)) || url === undefined || url === null) {
+        if (
+          (key !== undefined && key !== keyOf(window.history.state)) ||
+          url === undefined ||
+          url === null
+        ) {
           original(state, unused, url);
           return;
         }
@@ -22,7 +32,10 @@ if (typeof window !== "undefined") {
           original(state, unused, url);
           return;
         }
-        const entry = { ...(typeof state === "object" ? state : {}), key: Math.random().toString(36).slice(2, 10) };
+        const entry = {
+          ...(typeof state === "object" ? state : {}),
+          key: Math.random().toString(36).slice(2, 10),
+        };
         original(entry, unused, url);
         window.dispatchEvent(new PopStateEvent("popstate", { state: entry }));
       };
