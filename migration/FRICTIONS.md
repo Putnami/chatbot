@@ -58,13 +58,15 @@ Start: 11:29 UTC, 2026-12-23.
   say in the 404 that `@putnami/next` exists on canary only and suggest
   `--channel canary`.
 
-## F5: The adoption moved build and test outputs into the app
+## F5: The adoption moved build and test outputs into the app (minor)
 - When: 11:51 UTC (turn ~42)
 - Category: tooling
 - What happened: the move to `apps/chatbot` listed and moved `.next` and
   `test-results` (outputs of the previous runs) with the app. `.next/` is
   ignored anywhere, but the root `.gitignore` anchors `/test-results/`, so
-  `apps/chatbot/test-results` showed as untracked.
+  `apps/chatbot/test-results` would have shown as untracked; the adoption
+  wrote `apps/chatbot/.gitignore` re-anchoring those patterns, which covers
+  it (seen after deleting the folder).
 - Cost: 1 turn, 1 minute
 - Workaround: deleted `apps/chatbot/test-results`.
 - Suggested fix: leave ignored outputs (`.next`, `test-results`,

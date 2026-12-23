@@ -1,0 +1,13 @@
+{
+  "$schema": "https://putnami.dev/schemas/putnami-project.json",
+  "name": "web",
+  "type": "application",
+  "main": "src/main.ts",
+  "extensions": ["@putnami/typescript"],
+  "exports": {
+    "./serve": "./src/serve.ts"
+  },
+  "options": {
+    "@putnami/typescript": { "imports-through-index": true }
+  }
+}

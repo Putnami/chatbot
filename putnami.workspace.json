@@ -1,7 +1,7 @@
 {
   "$schema": "https://putnami.dev/schemas/putnami-workspace.json",
   "name": "chatbot",
-  "extensions": ["@putnami/next"],
+  "extensions": ["@putnami/next", "@putnami/typescript"],
   "registries": {
     "npm": {
       "scopes": {
@@ -9,6 +9,6 @@
       }
     }
   },
-  "includes": ["apps/chatbot"],
+  "includes": ["apps/chatbot", "apps/web"],
   "agentArtifacts": ["extension:@putnami/next"]
 }
