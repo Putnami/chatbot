@@ -43,6 +43,14 @@ test.describe("Chat API Integration", () => {
   });
 
   test("shows stop button during generation", async ({ page }) => {
+    // The stop button shows until the first byte of the answer. Hold the
+    // answer back, so the test does not depend on how fast the server
+    // answers (the Next.js dev server took long enough; a production server
+    // does not).
+    await page.route("**/api/chat", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.continue();
+    });
     await page.goto("/");
     const input = page.getByTestId("multimodal-input");
     await input.fill("Test");

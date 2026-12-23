@@ -1,0 +1,62 @@
+# web
+
+A React web application with server-side rendering, created from Putnami's
+`typescript-web` template.
+
+## Commands
+
+```bash
+bun install        # install it
+bun dev            # serve it, restarting on a change under src/
+bun test           # run its tests
+bun run typecheck  # type-check it, tests included: Bun runs a type error, tsc reports it
+bun run build      # type-check it, then build it
+```
+
+Inside a Putnami workspace:
+
+```bash
+putnami serve web            # run it locally, reloading on change
+putnami lint,test,build web  # check it the way CI does
+bun test                                    # run the tests without the CLI, from this directory
+```
+
+The address a test runner takes is in
+`node_modules/@putnami/web/doc/build-a-web-app.md#reach-the-app-from-a-test`.
+
+## Example pages
+
+The app's shell is plain HTML: the root layout, the home page, and the error
+and not-found pages under `src/app/`. `test/app.test.ts` checks the home page
+by its heading, `Welcome to Putnami`: when you replace the page, change that
+check with it. The example pages, `/about` and
+`/guestbook`, sit apart in the `src/app/(examples)/` route group, each wrapped
+in the group's own `ExamplesShell`, and are the only files that use the
+`@putnami/ui` component kit. To
+start from the shell alone, remove the examples, their test and the kit
+together, from this directory:
+
+```bash
+rm -rf 'src/app/(examples)' test/examples.test.ts
+putnami deps remove @putnami/ui --projects web
+```
+
+Outside a workspace, the second command is `bun remove @putnami/ui`.
+
+To keep the kit for your own pages, move its `ThemeProvider`
+from `src/app/(examples)/examples-shell.tsx` to the root layout: a `@putnami/ui`
+component renders only inside one.
+
+## Imports between folders
+
+Once a folder of `src/` has an `index.ts`, `putnami lint` has other folders
+import it through that file. To turn this off, remove `imports-through-index`
+from `putnami.json`.
+
+## Documentation
+
+To build on the shell, with a table, forms and their tests, follow
+`node_modules/@putnami/web/doc/build-a-web-app.md`.
+
+Put longer pages under `doc/` and link them from here. Putnami itself is
+documented at <https://putnami.dev/docs>.
